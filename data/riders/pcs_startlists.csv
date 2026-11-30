@@ -1,0 +1,721 @@
+﻿year,rider_number,rider_name,rider_url,team_name,team_url,nationality
+2025,1,POGAČAR Tadej,rider/tadej-pogacar,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2025,SI
+2025,2,ALMEIDA João,rider/joao-almeida,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2025,PT
+2025,3,NARVÁEZ Jhonatan,rider/jhonatan-narvaez,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2025,EC
+2025,4,POLITT Nils,rider/nils-politt,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2025,DE
+2025,5,SIVAKOV Pavel,rider/pavel-sivakov,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2025,FR
+2025,6,SOLER Marc,rider/marc-soler,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2025,ES
+2025,7,WELLENS Tim,rider/tim-wellens,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2025,BE
+2025,8,YATES Adam,rider/adam-yates,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2025,GB
+2025,11,VINGEGAARD Jonas,rider/jonas-vingegaard,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2025,DK
+2025,12,AFFINI Edoardo,rider/edoardo-affini,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2025,IT
+2025,13,BENOOT Tiesj,rider/tiesj-benoot,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2025,BE
+2025,14,CAMPENAERTS Victor,rider/victor-campenaerts,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2025,BE
+2025,15,JORGENSON Matteo,rider/matteo-jorgenson,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2025,US
+2025,16,KUSS Sepp,rider/sepp-kuss,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2025,US
+2025,17,VAN AERT Wout,rider/wout-van-aert,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2025,BE
+2025,18,YATES Simon,rider/simon-yates,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2025,GB
+2025,21,EVENEPOEL Remco,rider/remco-evenepoel,Soudal Quick-Step (WT),team/soudal-quick-step-2025,BE
+2025,22,CATTANEO Mattia,rider/mattia-cattaneo,Soudal Quick-Step (WT),team/soudal-quick-step-2025,IT
+2025,23,EENKHOORN Pascal,rider/pascal-eenkhoorn,Soudal Quick-Step (WT),team/soudal-quick-step-2025,NL
+2025,24,MERLIER Tim,rider/tim-merlier,Soudal Quick-Step (WT),team/soudal-quick-step-2025,BE
+2025,25,PARET-PEINTRE Valentin,rider/valentin-paret-peintre,Soudal Quick-Step (WT),team/soudal-quick-step-2025,FR
+2025,26,SCHACHMANN Maximilian,rider/maximilian-schachmann,Soudal Quick-Step (WT),team/soudal-quick-step-2025,DE
+2025,27,VAN LERBERGHE Bert,rider/bert-van-lerberghe,Soudal Quick-Step (WT),team/soudal-quick-step-2025,BE
+2025,28,VAN WILDER Ilan,rider/ilan-van-wilder,Soudal Quick-Step (WT),team/soudal-quick-step-2025,BE
+2025,31,HEALY Ben,rider/ben-healy,EF Education - EasyPost (WT),team/ef-education-easypost-2025,IE
+2025,32,ALBANESE Vincenzo,rider/vincenzo-albanese,EF Education - EasyPost (WT),team/ef-education-easypost-2025,IT
+2025,33,ASGREEN Kasper,rider/kasper-asgreen,EF Education - EasyPost (WT),team/ef-education-easypost-2025,DK
+2025,34,BAUDIN Alex,rider/alex-baudin,EF Education - EasyPost (WT),team/ef-education-easypost-2025,FR
+2025,35,POWLESS Neilson,rider/neilson-powless,EF Education - EasyPost (WT),team/ef-education-easypost-2025,US
+2025,36,SWEENY Harry,rider/harry-sweeny,EF Education - EasyPost (WT),team/ef-education-easypost-2025,AU
+2025,37,VALGREN Michael,rider/michael-valgren-andersen,EF Education - EasyPost (WT),team/ef-education-easypost-2025,DK
+2025,38,VAN DEN BERG Marijn,rider/marijn-van-den-berg,EF Education - EasyPost (WT),team/ef-education-easypost-2025,NL
+2025,41,GIRMAY Biniam,rider/biniam-girmay,Intermarché - Wanty (WT),team/intermarche-wanty-2025,ER
+2025,42,BARRÉ Louis,rider/louis-barre,Intermarché - Wanty (WT),team/intermarche-wanty-2025,FR
+2025,43,BRAET Vito,rider/vito-braet,Intermarché - Wanty (WT),team/intermarche-wanty-2025,BE
+2025,44,PAGE Hugo,rider/hugo-page,Intermarché - Wanty (WT),team/intermarche-wanty-2025,FR
+2025,45,REX Laurenz,rider/laurenz-rex,Intermarché - Wanty (WT),team/intermarche-wanty-2025,BE
+2025,46,RUTSCH Jonas,rider/jonas-rutsch,Intermarché - Wanty (WT),team/intermarche-wanty-2025,DE
+2025,47,VAN SINTMAARTENSDIJK Roel,rider/roel-van-sintmaartensdijk,Intermarché - Wanty (WT),team/intermarche-wanty-2025,NL
+2025,48,ZIMMERMANN Georg,rider/georg-zimmermann,Intermarché - Wanty (WT),team/intermarche-wanty-2025,DE
+2025,51,BUITRAGO Santiago,rider/santiago-buitrago-sanchez,Bahrain Victorious (WT),team/bahrain-victorious-2025,CO
+2025,52,BAUHAUS Phil,rider/phil-bauhaus,Bahrain Victorious (WT),team/bahrain-victorious-2025,DE
+2025,53,GRADEK Kamil,rider/kamil-gradek,Bahrain Victorious (WT),team/bahrain-victorious-2025,PL
+2025,54,HAIG Jack,rider/jack-haig,Bahrain Victorious (WT),team/bahrain-victorious-2025,AU
+2025,55,MARTINEZ Lenny,rider/lenny-martinez,Bahrain Victorious (WT),team/bahrain-victorious-2025,FR
+2025,56,MOHORIČ Matej,rider/matej-mohoric,Bahrain Victorious (WT),team/bahrain-victorious-2025,SI
+2025,57,STANNARD Robert,rider/robert-stannard,Bahrain Victorious (WT),team/bahrain-victorious-2025,AU
+2025,58,WRIGHT Fred,rider/alfred-wright,Bahrain Victorious (WT),team/bahrain-victorious-2025,GB
+2025,61,THOMAS Geraint,rider/geraint-thomas,INEOS Grenadiers (WT),team/ineos-grenadiers-2025,GB
+2025,62,ARENSMAN Thymen,rider/thymen-arensman,INEOS Grenadiers (WT),team/ineos-grenadiers-2025,NL
+2025,63,FOSS Tobias,rider/tobias-foss,INEOS Grenadiers (WT),team/ineos-grenadiers-2025,NO
+2025,64,GANNA Filippo,rider/filippo-ganna,INEOS Grenadiers (WT),team/ineos-grenadiers-2025,IT
+2025,65,LAURANCE Axel,rider/axel-laurance,INEOS Grenadiers (WT),team/ineos-grenadiers-2025,FR
+2025,66,RODRÍGUEZ Carlos,rider/carlos-rodriguez-cano,INEOS Grenadiers (WT),team/ineos-grenadiers-2025,ES
+2025,67,SWIFT Connor,rider/connor-swift,INEOS Grenadiers (WT),team/ineos-grenadiers-2025,GB
+2025,68,WATSON Samuel,rider/samuel-watson,INEOS Grenadiers (WT),team/ineos-grenadiers-2025,GB
+2025,71,ROGLIČ Primož,rider/primoz-roglic,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2025,SI
+2025,72,LIPOWITZ Florian,rider/florian-lipowitz,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2025,DE
+2025,73,MEEUS Jordi,rider/jordi-meeus,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2025,BE
+2025,74,MOSCON Gianni,rider/gianni-moscon,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2025,IT
+2025,75,PITHIE Laurence,rider/laurence-pithie,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2025,NZ
+2025,76,VAN DIJKE Mick,rider/mick-van-dijke,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2025,NL
+2025,77,VAN POPPEL Danny,rider/danny-van-poppel,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2025,NL
+2025,78,VLASOV Aleksandr,rider/aleksandr-vlasov,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2025,RU
+2025,81,MILAN Jonathan,rider/jonathan-milan,Lidl - Trek (WT),team/lidl-trek-2025,IT
+2025,82,CONSONNI Simone,rider/simone-consonni,Lidl - Trek (WT),team/lidl-trek-2025,IT
+2025,83,NYS Thibau,rider/thibau-nys,Lidl - Trek (WT),team/lidl-trek-2025,BE
+2025,84,SIMMONS Quinn,rider/quinn-simmons,Lidl - Trek (WT),team/lidl-trek-2025,US
+2025,85,SKJELMOSE Mattias,rider/mattias-skjelmose-jensen,Lidl - Trek (WT),team/lidl-trek-2025,DK
+2025,86,SKUJIŅŠ Toms,rider/toms-skujins,Lidl - Trek (WT),team/lidl-trek-2025,LV
+2025,87,STUYVEN Jasper,rider/jasper-stuyven,Lidl - Trek (WT),team/lidl-trek-2025,BE
+2025,88,THEUNS Edward,rider/edward-theuns,Lidl - Trek (WT),team/lidl-trek-2025,BE
+2025,91,MARTIN Guillaume,rider/guillaume-martin,Groupama - FDJ (WT),team/groupama-fdj-2025,FR
+2025,92,ASKEY Lewis,rider/lewis-askey,Groupama - FDJ (WT),team/groupama-fdj-2025,GB
+2025,93,BARTHE Cyril,rider/cyril-barthe,Groupama - FDJ (WT),team/groupama-fdj-2025,FR
+2025,94,GRÉGOIRE Romain,rider/romain-gregoire,Groupama - FDJ (WT),team/groupama-fdj-2025,FR
+2025,95,MADOUAS Valentin,rider/valentin-madouas,Groupama - FDJ (WT),team/groupama-fdj-2025,FR
+2025,96,PACHER Quentin,rider/quentin-pacher,Groupama - FDJ (WT),team/groupama-fdj-2025,FR
+2025,97,PENHOËT Paul,rider/paul-penhoet,Groupama - FDJ (WT),team/groupama-fdj-2025,FR
+2025,98,RUSSO Clément,rider/clement-russo,Groupama - FDJ (WT),team/groupama-fdj-2025,FR
+2025,101,PHILIPSEN Jasper,rider/jasper-philipsen,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2025,BE
+2025,102,DILLIER Silvan,rider/silvan-dillier,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2025,CH
+2025,103,GROVES Kaden,rider/kaden-groves,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2025,AU
+2025,104,MEURISSE Xandro,rider/xandro-meurisse,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2025,BE
+2025,105,RICKAERT Jonas,rider/jonas-rickaert,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2025,BE
+2025,106,VAN DER POEL Mathieu,rider/mathieu-van-der-poel,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2025,NL
+2025,107,VERMEERSCH Gianni,rider/gianni-vermeersch,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2025,BE
+2025,108,VERSTRYNGE Emiel,rider/emiel-verstrynge,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2025,BE
+2025,111,ALAPHILIPPE Julian,rider/julian-alaphilippe,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2025,FR
+2025,112,DAINESE Alberto,rider/alberto-dainese,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2025,IT
+2025,113,HALLER Marco,rider/marco-haller,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2025,AT
+2025,114,HIRSCHI Marc,rider/marc-hirschi,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2025,CH
+2025,115,LIENHARD Fabian,rider/fabian-lienhard,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2025,CH
+2025,116,MAYRHOFER Marius,rider/marius-mayrhofer,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2025,DE
+2025,117,STORER Michael,rider/michael-storer,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2025,AU
+2025,118,TRENTIN Matteo,rider/matteo-trentin,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2025,IT
+2025,121,O'CONNOR Ben,rider/ben-o-connor,Team Jayco AlUla (WT),team/team-jayco-alula-2025,AU
+2025,122,DUNBAR Eddie,rider/edward-irl-dunbar,Team Jayco AlUla (WT),team/team-jayco-alula-2025,IE
+2025,123,DURBRIDGE Luke,rider/luke-durbridge,Team Jayco AlUla (WT),team/team-jayco-alula-2025,AU
+2025,124,GROENEWEGEN Dylan,rider/dylan-groenewegen,Team Jayco AlUla (WT),team/team-jayco-alula-2025,NL
+2025,125,MEZGEC Luka,rider/luka-mezgec,Team Jayco AlUla (WT),team/team-jayco-alula-2025,SI
+2025,126,PLAPP Luke,rider/luke-plapp,Team Jayco AlUla (WT),team/team-jayco-alula-2025,AU
+2025,127,REINDERS Elmar,rider/elmar-reinders,Team Jayco AlUla (WT),team/team-jayco-alula-2025,NL
+2025,128,SCHMID Mauro,rider/mauro-schmid,Team Jayco AlUla (WT),team/team-jayco-alula-2025,CH
+2025,131,VAUQUELIN Kévin,rider/kevin-vauquelin,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2025,FR
+2025,132,CAPIOT Amaury,rider/amaury-capiot,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2025,BE
+2025,133,COSTIOU Ewen,rider/ewen-costiou,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2025,FR
+2025,134,DÉMARE Arnaud,rider/arnaud-demare,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2025,FR
+2025,135,GARCÍA PIERNA Raúl,rider/raul-garcia-pierna,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2025,ES
+2025,136,LE BERRE Mathis,rider/mathis-le-berre,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2025,FR
+2025,137,RODRÍGUEZ Cristián,rider/cristian-rodriguez,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2025,ES
+2025,138,VENTURINI Clément,rider/clement-venturini,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2025,FR
+2025,141,MAS Enric,rider/enric-mas,Movistar Team (WT),team/movistar-team-2025,ES
+2025,142,BARTA Will,rider/william-barta,Movistar Team (WT),team/movistar-team-2025,US
+2025,143,CASTRILLO Pablo,rider/pablo-castrillo-zapater,Movistar Team (WT),team/movistar-team-2025,ES
+2025,144,OLIVEIRA Nelson,rider/nelson-oliveira,Movistar Team (WT),team/movistar-team-2025,PT
+2025,145,GARCÍA CORTINA Iván,rider/ivan-garcia-cortina,Movistar Team (WT),team/movistar-team-2025,ES
+2025,146,MÜHLBERGER Gregor,rider/gregor-muhlberger,Movistar Team (WT),team/movistar-team-2025,AT
+2025,147,ROMEO Iván,rider/ivan-romeo,Movistar Team (WT),team/movistar-team-2025,ES
+2025,148,RUBIO Einer,rider/einer-rubio,Movistar Team (WT),team/movistar-team-2025,CO
+2025,151,GALL Felix,rider/felix-gall,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2025,AT
+2025,152,ARMIRAIL Bruno,rider/bruno-armirail,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2025,FR
+2025,153,BERTHET Clément,rider/clement-berthet,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2025,FR
+2025,154,BISSEGGER Stefan,rider/stefan-bissegger,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2025,CH
+2025,155,NAESEN Oliver,rider/oliver-naesen,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2025,BE
+2025,156,PARET-PEINTRE Aurélien,rider/aurelien-paret-peintre,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2025,FR
+2025,157,SCOTSON Callum,rider/callum-scotson,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2025,AU
+2025,158,TRONCHON Bastien,rider/bastien-tronchon,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2025,FR
+2025,161,BUCHMANN Emanuel,rider/emanuel-buchmann,Cofidis (WT),team/cofidis-2025,DE
+2025,162,ARANBURU Alex,rider/alex-aranburu,Cofidis (WT),team/cofidis-2025,ES
+2025,163,COQUARD Bryan,rider/bryan-coquard,Cofidis (WT),team/cofidis-2025,FR
+2025,164,IZAGIRRE Ion,rider/ion-izagirre,Cofidis (WT),team/cofidis-2025,ES
+2025,165,RENARD Alexis,rider/alexis-renard,Cofidis (WT),team/cofidis-2025,FR
+2025,166,TEUNS Dylan,rider/dylan-teuns,Cofidis (WT),team/cofidis-2025,BE
+2025,167,THOMAS Benjamin,rider/benjamin-thomas-2,Cofidis (WT),team/cofidis-2025,FR
+2025,168,TOUZÉ Damien,rider/damien-touze,Cofidis (WT),team/cofidis-2025,FR
+2025,171,TEJADA Harold,rider/harold-tejada,XDS Astana Team (WT),team/xds-astana-team-2025,CO
+2025,172,BALLERINI Davide,rider/davide-ballerini,XDS Astana Team (WT),team/xds-astana-team-2025,IT
+2025,173,BOL Cees,rider/cees-bol,XDS Astana Team (WT),team/xds-astana-team-2025,NL
+2025,174,CHAMPOUSSIN Clément,rider/clement-champoussin,XDS Astana Team (WT),team/xds-astana-team-2025,FR
+2025,175,FEDOROV Yevgeniy,rider/yevgeniy-fedorov,XDS Astana Team (WT),team/xds-astana-team-2025,KZ
+2025,176,HIGUITA Sergio,rider/sergio-higuita,XDS Astana Team (WT),team/xds-astana-team-2025,CO
+2025,177,TEUNISSEN Mike,rider/mike-teunissen,XDS Astana Team (WT),team/xds-astana-team-2025,NL
+2025,178,VELASCO Simone,rider/simone-velasco,XDS Astana Team (WT),team/xds-astana-team-2025,IT
+2025,181,CRAS Steff,rider/steff-cras,TotalEnergies (PRT),team/totalenergies-2025,BE
+2025,182,BURGAUDEAU Mathieu,rider/mathieu-burgaudeau,TotalEnergies (PRT),team/totalenergies-2025,FR
+2025,183,DELETTRE Alexandre,rider/alexandre-delettre,TotalEnergies (PRT),team/totalenergies-2025,FR
+2025,184,GACHIGNARD Thomas,rider/thomas-gachignard,TotalEnergies (PRT),team/totalenergies-2025,FR
+2025,185,JEANNIÈRE Emilien,rider/emilien-jeanniere,TotalEnergies (PRT),team/totalenergies-2025,FR
+2025,186,JEGAT Jordan,rider/jordan-jegat,TotalEnergies (PRT),team/totalenergies-2025,FR
+2025,187,TURGIS Anthony,rider/anthony-turgis,TotalEnergies (PRT),team/totalenergies-2025,FR
+2025,188,VERCHER Mattéo,rider/matheo-vercher,TotalEnergies (PRT),team/totalenergies-2025,FR
+2025,191,ONLEY Oscar,rider/oscar-onley,Team Picnic PostNL (WT),team/team-picnic-postnl-2025,GB
+2025,192,BARGUIL Warren,rider/warren-barguil,Team Picnic PostNL (WT),team/team-picnic-postnl-2025,FR
+2025,193,BITTNER Pavel,rider/pavel-bittner,Team Picnic PostNL (WT),team/team-picnic-postnl-2025,CZ
+2025,194,FLYNN Sean,rider/sean-flynn,Team Picnic PostNL (WT),team/team-picnic-postnl-2025,GB
+2025,195,ANDRESEN Tobias Lund,rider/tobias-lund-andresen,Team Picnic PostNL (WT),team/team-picnic-postnl-2025,DK
+2025,196,MÄRKL Niklas,rider/niklas-markl,Team Picnic PostNL (WT),team/team-picnic-postnl-2025,DE
+2025,197,NABERMAN Tim,rider/tim-naberman,Team Picnic PostNL (WT),team/team-picnic-postnl-2025,NL
+2025,198,VAN DEN BROEK Frank,rider/frank-van-den-broek,Team Picnic PostNL (WT),team/team-picnic-postnl-2025,NL
+2025,201,WOODS Michael,rider/michael-woods,Israel - Premier Tech (PRT),team/israel-premier-tech-2025,CA
+2025,202,ACKERMANN Pascal,rider/pascal-ackermann,Israel - Premier Tech (PRT),team/israel-premier-tech-2025,DE
+2025,203,BLACKMORE Joseph,rider/joseph-blackmore,Israel - Premier Tech (PRT),team/israel-premier-tech-2025,GB
+2025,204,BOIVIN Guillaume,rider/guillaume-boivin,Israel - Premier Tech (PRT),team/israel-premier-tech-2025,CA
+2025,205,LOUVEL Matis,rider/matis-louvel,Israel - Premier Tech (PRT),team/israel-premier-tech-2025,FR
+2025,206,LUTSENKO Alexey,rider/aleksey-lutsenko,Israel - Premier Tech (PRT),team/israel-premier-tech-2025,KZ
+2025,207,NEILANDS Krists,rider/krists-neilands,Israel - Premier Tech (PRT),team/israel-premier-tech-2025,LV
+2025,208,STEWART Jake,rider/jake-stewart,Israel - Premier Tech (PRT),team/israel-premier-tech-2025,GB
+2025,211,DE LIE Arnaud,rider/arnaud-de-lie,Lotto (PRT),team/lotto-2025,BE
+2025,212,BERCKMOES Jenno,rider/jenno-berckmoes,Lotto (PRT),team/lotto-2025,BE
+2025,213,DE BUYST Jasper,rider/jasper-de-buyst,Lotto (PRT),team/lotto-2025,BE
+2025,214,DRIZNERS Jarrad,rider/jarrad-drizners,Lotto (PRT),team/lotto-2025,AU
+2025,215,GRIGNARD Sébastien,rider/sebastien-grignard,Lotto (PRT),team/lotto-2025,BE
+2025,216,SEPÚLVEDA Eduardo,rider/eduardo-sepulveda,Lotto (PRT),team/lotto-2025,AR
+2025,217,VAN EETVELT Lennert,rider/lennert-van-eetvelt,Lotto (PRT),team/lotto-2025,BE
+2025,218,VAN MOER Brent,rider/brent-van-moer,Lotto (PRT),team/lotto-2025,BE
+2025,221,JOHANNESSEN Tobias Halland,rider/tobias-halland-johannessen,Uno-X Mobility (PRT),team/uno-x-mobility-2025,NO
+2025,222,ABRAHAMSEN Jonas,rider/jonas-abrahamsen,Uno-X Mobility (PRT),team/uno-x-mobility-2025,NO
+2025,223,CORT Magnus,rider/magnus-cort-nielsen,Uno-X Mobility (PRT),team/uno-x-mobility-2025,DK
+2025,224,EDVARDSEN-FREDHEIM Stian,rider/stian-fredheim,Uno-X Mobility (PRT),team/uno-x-mobility-2025,NO
+2025,225,HOELGAARD Markus,rider/markus-hoelgaard,Uno-X Mobility (PRT),team/uno-x-mobility-2025,NO
+2025,226,JOHANNESSEN Anders Halland,rider/anders-halland-johannessen,Uno-X Mobility (PRT),team/uno-x-mobility-2025,NO
+2025,227,LEKNESSUND Andreas,rider/andreas-leknessund,Uno-X Mobility (PRT),team/uno-x-mobility-2025,NO
+2025,228,WÆRENSKJOLD Søren,rider/soren-waerenskjold,Uno-X Mobility (PRT),team/uno-x-mobility-2025,NO
+2024,1,VINGEGAARD Jonas,rider/jonas-vingegaard,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2024,DK
+2024,2,BENOOT Tiesj,rider/tiesj-benoot,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2024,BE
+2024,3,JORGENSON Matteo,rider/matteo-jorgenson,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2024,US
+2024,4,KELDERMAN Wilco,rider/wilco-kelderman,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2024,NL
+2024,5,LAPORTE Christophe,rider/christophe-laporte,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2024,FR
+2024,6,LEMMEN Bart,rider/bart-lemmen,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2024,NL
+2024,7,TRATNIK Jan,rider/jan-tratnik,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2024,SI
+2024,8,VAN AERT Wout,rider/wout-van-aert,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2024,BE
+2024,11,POGAČAR Tadej,rider/tadej-pogacar,UAE Team Emirates (WT),team/uae-team-emirates-2024,SI
+2024,12,ALMEIDA João,rider/joao-almeida,UAE Team Emirates (WT),team/uae-team-emirates-2024,PT
+2024,13,AYUSO Juan,rider/juan-ayuso-pesquera,UAE Team Emirates (WT),team/uae-team-emirates-2024,ES
+2024,14,POLITT Nils,rider/nils-politt,UAE Team Emirates (WT),team/uae-team-emirates-2024,DE
+2024,15,SIVAKOV Pavel,rider/pavel-sivakov,UAE Team Emirates (WT),team/uae-team-emirates-2024,FR
+2024,16,SOLER Marc,rider/marc-soler,UAE Team Emirates (WT),team/uae-team-emirates-2024,ES
+2024,17,WELLENS Tim,rider/tim-wellens,UAE Team Emirates (WT),team/uae-team-emirates-2024,BE
+2024,18,YATES Adam,rider/adam-yates,UAE Team Emirates (WT),team/uae-team-emirates-2024,GB
+2024,21,YATES Simon,rider/simon-yates,Team Jayco AlUla (WT),team/team-jayco-alula-2024,GB
+2024,22,DURBRIDGE Luke,rider/luke-durbridge,Team Jayco AlUla (WT),team/team-jayco-alula-2024,AU
+2024,23,GROENEWEGEN Dylan,rider/dylan-groenewegen,Team Jayco AlUla (WT),team/team-jayco-alula-2024,NL
+2024,24,HARPER Chris,rider/chris-harper,Team Jayco AlUla (WT),team/team-jayco-alula-2024,AU
+2024,25,JUUL-JENSEN Christopher,rider/christopher-juul-jensen,Team Jayco AlUla (WT),team/team-jayco-alula-2024,DK
+2024,26,MATTHEWS Michael,rider/michael-matthews,Team Jayco AlUla (WT),team/team-jayco-alula-2024,AU
+2024,27,MEZGEC Luka,rider/luka-mezgec,Team Jayco AlUla (WT),team/team-jayco-alula-2024,SI
+2024,28,REINDERS Elmar,rider/elmar-reinders,Team Jayco AlUla (WT),team/team-jayco-alula-2024,NL
+2024,31,RODRÍGUEZ Carlos,rider/carlos-rodriguez-cano,INEOS Grenadiers (WT),team/ineos-grenadiers-2024,ES
+2024,32,BERNAL Egan,rider/egan-bernal,INEOS Grenadiers (WT),team/ineos-grenadiers-2024,CO
+2024,33,CASTROVIEJO Jonathan,rider/jonathan-castroviejo,INEOS Grenadiers (WT),team/ineos-grenadiers-2024,ES
+2024,34,DE PLUS Laurens,rider/laurens-de-plus,INEOS Grenadiers (WT),team/ineos-grenadiers-2024,BE
+2024,35,KWIATKOWSKI Michał,rider/michal-kwiatkowski,INEOS Grenadiers (WT),team/ineos-grenadiers-2024,PL
+2024,36,PIDCOCK Tom,rider/tom-pidcock,INEOS Grenadiers (WT),team/ineos-grenadiers-2024,GB
+2024,37,THOMAS Geraint,rider/geraint-thomas,INEOS Grenadiers (WT),team/ineos-grenadiers-2024,GB
+2024,38,TURNER Ben,rider/ben-turner,INEOS Grenadiers (WT),team/ineos-grenadiers-2024,GB
+2024,41,CICCONE Giulio,rider/giulio-ciccone,Lidl - Trek (WT),team/lidl-trek-2024,IT
+2024,42,BERNARD Julien,rider/julien-bernard,Lidl - Trek (WT),team/lidl-trek-2024,FR
+2024,43,DECLERCQ Tim,rider/tim-declercq,Lidl - Trek (WT),team/lidl-trek-2024,BE
+2024,44,GIBBONS Ryan,rider/ryan-gibbons,Lidl - Trek (WT),team/lidl-trek-2024,ZA
+2024,45,PEDERSEN Mads,rider/mads-pedersen,Lidl - Trek (WT),team/lidl-trek-2024,DK
+2024,46,SKUJIŅŠ Toms,rider/toms-skujins,Lidl - Trek (WT),team/lidl-trek-2024,LV
+2024,47,STUYVEN Jasper,rider/jasper-stuyven,Lidl - Trek (WT),team/lidl-trek-2024,BE
+2024,48,VERONA Carlos,rider/carlos-verona,Lidl - Trek (WT),team/lidl-trek-2024,ES
+2024,51,GALL Felix,rider/felix-gall,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2024,AT
+2024,52,ARMIRAIL Bruno,rider/bruno-armirail,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2024,FR
+2024,53,BENNETT Sam,rider/sam-bennett,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2024,IE
+2024,54,GODON Dorian,rider/dorian-godon,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2024,FR
+2024,55,LAPEIRA Paul,rider/paul-lapeira,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2024,FR
+2024,56,NAESEN Oliver,rider/oliver-naesen,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2024,BE
+2024,57,PETERS Nans,rider/nans-peters,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2024,FR
+2024,58,PRODHOMME Nicolas,rider/nicolas-prodhomme,Decathlon AG2R La Mondiale Team (WT),team/decathlon-ag2r-la-mondiale-2024,FR
+2024,61,BILBAO Pello,rider/pello-bilbao,Bahrain Victorious (WT),team/bahrain-victorious-2024,ES
+2024,62,ARNDT Nikias,rider/nikias-arndt,Bahrain Victorious (WT),team/bahrain-victorious-2024,DE
+2024,63,BAUHAUS Phil,rider/phil-bauhaus,Bahrain Victorious (WT),team/bahrain-victorious-2024,DE
+2024,64,BUITRAGO Santiago,rider/santiago-buitrago-sanchez,Bahrain Victorious (WT),team/bahrain-victorious-2024,CO
+2024,65,HAIG Jack,rider/jack-haig,Bahrain Victorious (WT),team/bahrain-victorious-2024,AU
+2024,66,MOHORIČ Matej,rider/matej-mohoric,Bahrain Victorious (WT),team/bahrain-victorious-2024,SI
+2024,67,POELS Wout,rider/wout-poels,Bahrain Victorious (WT),team/bahrain-victorious-2024,NL
+2024,68,WRIGHT Fred,rider/alfred-wright,Bahrain Victorious (WT),team/bahrain-victorious-2024,GB
+2024,71,EVENEPOEL Remco,rider/remco-evenepoel,Soudal Quick-Step (WT),team/soudal-quick-step-2024,BE
+2024,72,HIRT Jan,rider/jan-hirt,Soudal Quick-Step (WT),team/soudal-quick-step-2024,CZ
+2024,73,LAMPAERT Yves,rider/yves-lampaert,Soudal Quick-Step (WT),team/soudal-quick-step-2024,BE
+2024,74,LANDA Mikel,rider/mikel-landa,Soudal Quick-Step (WT),team/soudal-quick-step-2024,ES
+2024,75,MOSCON Gianni,rider/gianni-moscon,Soudal Quick-Step (WT),team/soudal-quick-step-2024,IT
+2024,76,PEDERSEN Casper,rider/casper-pedersen,Soudal Quick-Step (WT),team/soudal-quick-step-2024,DK
+2024,77,VAN WILDER Ilan,rider/ilan-van-wilder,Soudal Quick-Step (WT),team/soudal-quick-step-2024,BE
+2024,78,VERVAEKE Louis,rider/louis-vervaeke,Soudal Quick-Step (WT),team/soudal-quick-step-2024,BE
+2024,81,ROGLIČ Primož,rider/primoz-roglic,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2024,SI
+2024,82,DENZ Nico,rider/nico-denz,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2024,DE
+2024,83,HALLER Marco,rider/marco-haller,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2024,AT
+2024,84,HINDLEY Jai,rider/jai-hindley,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2024,AU
+2024,85,JUNGELS Bob,rider/bob-jungels,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2024,LU
+2024,86,SOBRERO Matteo,rider/matteo-sobrero,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2024,IT
+2024,87,VAN POPPEL Danny,rider/danny-van-poppel,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2024,NL
+2024,88,VLASOV Aleksandr,rider/aleksandr-vlasov,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2024,RU
+2024,91,GAUDU David,rider/david-gaudu,Groupama - FDJ (WT),team/groupama-fdj-2024,FR
+2024,92,GENIETS Kevin,rider/kevin-geniets,Groupama - FDJ (WT),team/groupama-fdj-2024,LU
+2024,93,GRÉGOIRE Romain,rider/romain-gregoire,Groupama - FDJ (WT),team/groupama-fdj-2024,FR
+2024,94,KÜNG Stefan,rider/stefan-kung,Groupama - FDJ (WT),team/groupama-fdj-2024,CH
+2024,95,MADOUAS Valentin,rider/valentin-madouas,Groupama - FDJ (WT),team/groupama-fdj-2024,FR
+2024,96,MARTINEZ Lenny,rider/lenny-martinez,Groupama - FDJ (WT),team/groupama-fdj-2024,FR
+2024,97,PACHER Quentin,rider/quentin-pacher,Groupama - FDJ (WT),team/groupama-fdj-2024,FR
+2024,98,RUSSO Clément,rider/clement-russo,Groupama - FDJ (WT),team/groupama-fdj-2024,FR
+2024,101,VAN DER POEL Mathieu,rider/mathieu-van-der-poel,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2024,NL
+2024,102,DILLIER Silvan,rider/silvan-dillier,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2024,CH
+2024,103,GHYS Robbe,rider/robbe-ghys,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2024,BE
+2024,104,KRAGH ANDERSEN Søren,rider/soren-kragh-andersen,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2024,DK
+2024,105,LAURANCE Axel,rider/axel-laurance,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2024,FR
+2024,106,PHILIPSEN Jasper,rider/jasper-philipsen,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2024,BE
+2024,107,RICKAERT Jonas,rider/jonas-rickaert,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2024,BE
+2024,108,VERMEERSCH Gianni,rider/gianni-vermeersch,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2024,BE
+2024,111,CARAPAZ Richard,rider/richard-carapaz,EF Education - EasyPost (WT),team/ef-education-easypost-2024,EC
+2024,112,BETTIOL Alberto,rider/alberto-bettiol,EF Education - EasyPost (WT),team/ef-education-easypost-2024,IT
+2024,113,BISSEGGER Stefan,rider/stefan-bissegger,EF Education - EasyPost (WT),team/ef-education-easypost-2024,CH
+2024,114,COSTA Rui,rider/rui-costa,EF Education - EasyPost (WT),team/ef-education-easypost-2024,PT
+2024,115,HEALY Ben,rider/ben-healy,EF Education - EasyPost (WT),team/ef-education-easypost-2024,IE
+2024,116,POWLESS Neilson,rider/neilson-powless,EF Education - EasyPost (WT),team/ef-education-easypost-2024,US
+2024,117,QUINN Sean,rider/sean-quinn,EF Education - EasyPost (WT),team/ef-education-easypost-2024,US
+2024,118,VAN DEN BERG Marijn,rider/marijn-van-den-berg,EF Education - EasyPost (WT),team/ef-education-easypost-2024,NL
+2024,121,DE LIE Arnaud,rider/arnaud-de-lie,Lotto Dstny (PRT),team/lotto-dstny-2024,BE
+2024,122,BEULLENS Cedric,rider/cedric-beullens,Lotto Dstny (PRT),team/lotto-dstny-2024,BE
+2024,123,CAMPENAERTS Victor,rider/victor-campenaerts,Lotto Dstny (PRT),team/lotto-dstny-2024,BE
+2024,124,DRIZNERS Jarrad,rider/jarrad-drizners,Lotto Dstny (PRT),team/lotto-dstny-2024,AU
+2024,125,GRIGNARD Sébastien,rider/sebastien-grignard,Lotto Dstny (PRT),team/lotto-dstny-2024,BE
+2024,126,VAN GILS Maxim,rider/maxim-van-gils,Lotto Dstny (PRT),team/lotto-dstny-2024,BE
+2024,127,VANHOUCKE Harm,rider/harm-vanhoucke,Lotto Dstny (PRT),team/lotto-dstny-2024,BE
+2024,128,VAN MOER Brent,rider/brent-van-moer,Lotto Dstny (PRT),team/lotto-dstny-2024,BE
+2024,131,WILLIAMS Stephen,rider/stephen-williams,Israel - Premier Tech (PRT),team/israel-premier-tech-2024,GB
+2024,132,ACKERMANN Pascal,rider/pascal-ackermann,Israel - Premier Tech (PRT),team/israel-premier-tech-2024,DE
+2024,133,BOIVIN Guillaume,rider/guillaume-boivin,Israel - Premier Tech (PRT),team/israel-premier-tech-2024,CA
+2024,134,FUGLSANG Jakob,rider/jakob-fuglsang,Israel - Premier Tech (PRT),team/israel-premier-tech-2024,DK
+2024,135,GEE-WEST Derek,rider/derek-gee,Israel - Premier Tech (PRT),team/israel-premier-tech-2024,CA
+2024,136,HOULE Hugo,rider/hugo-houle,Israel - Premier Tech (PRT),team/israel-premier-tech-2024,CA
+2024,137,NEILANDS Krists,rider/krists-neilands,Israel - Premier Tech (PRT),team/israel-premier-tech-2024,LV
+2024,138,STEWART Jake,rider/jake-stewart,Israel - Premier Tech (PRT),team/israel-premier-tech-2024,GB
+2024,141,MARTIN Guillaume,rider/guillaume-martin,Cofidis (WT),team/cofidis-2024,FR
+2024,142,ALLEGAERT Piet,rider/piet-allegaert,Cofidis (WT),team/cofidis-2024,BE
+2024,143,COQUARD Bryan,rider/bryan-coquard,Cofidis (WT),team/cofidis-2024,FR
+2024,144,GESCHKE Simon,rider/simon-geschke,Cofidis (WT),team/cofidis-2024,DE
+2024,145,HERRADA Jesús,rider/jesus-herrada-lopez,Cofidis (WT),team/cofidis-2024,ES
+2024,146,IZAGIRRE Ion,rider/ion-izagirre,Cofidis (WT),team/cofidis-2024,ES
+2024,147,RENARD Alexis,rider/alexis-renard,Cofidis (WT),team/cofidis-2024,FR
+2024,148,ZINGLE Axel,rider/axel-zingle,Cofidis (WT),team/cofidis-2024,FR
+2024,151,MAS Enric,rider/enric-mas,Movistar Team (WT),team/movistar-team-2024,ES
+2024,152,ARANBURU Alex,rider/alex-aranburu,Movistar Team (WT),team/movistar-team-2024,ES
+2024,153,FORMOLO Davide,rider/davide-formolo,Movistar Team (WT),team/movistar-team-2024,IT
+2024,154,GAVIRIA Fernando,rider/fernando-gaviria,Movistar Team (WT),team/movistar-team-2024,CO
+2024,155,LAZKANO Oier,rider/oier-lazkano,Movistar Team (WT),team/movistar-team-2024,ES
+2024,156,MÜHLBERGER Gregor,rider/gregor-muhlberger,Movistar Team (WT),team/movistar-team-2024,AT
+2024,157,OLIVEIRA Nelson,rider/nelson-oliveira,Movistar Team (WT),team/movistar-team-2024,PT
+2024,158,ROMO Javier,rider/javier-romo,Movistar Team (WT),team/movistar-team-2024,ES
+2024,161,VAUQUELIN Kévin,rider/kevin-vauquelin,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2024,FR
+2024,162,CAPIOT Amaury,rider/amaury-capiot,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2024,BE
+2024,163,CHAMPOUSSIN Clément,rider/clement-champoussin,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2024,FR
+2024,164,DÉMARE Arnaud,rider/arnaud-demare,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2024,FR
+2024,165,GARCÍA PIERNA Raúl,rider/raul-garcia-pierna,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2024,ES
+2024,166,MCLAY Daniel,rider/daniel-mclay,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2024,GB
+2024,167,MOZZATO Luca,rider/luca-mozzato,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2024,IT
+2024,168,RODRÍGUEZ Cristián,rider/cristian-rodriguez,Arkéa - B&B Hotels (WT),team/arkea-b-b-hotels-2024,ES
+2024,171,MEINTJES Louis,rider/louis-meintjes,Intermarché - Wanty (WT),team/intermarche-wanty-2024,ZA
+2024,172,GIRMAY Biniam,rider/biniam-girmay,Intermarché - Wanty (WT),team/intermarche-wanty-2024,ER
+2024,173,GOOSSENS Kobe,rider/kobe-goossens,Intermarché - Wanty (WT),team/intermarche-wanty-2024,BE
+2024,174,PAGE Hugo,rider/hugo-page,Intermarché - Wanty (WT),team/intermarche-wanty-2024,FR
+2024,175,REX Laurenz,rider/laurenz-rex,Intermarché - Wanty (WT),team/intermarche-wanty-2024,BE
+2024,176,TEUNISSEN Mike,rider/mike-teunissen,Intermarché - Wanty (WT),team/intermarche-wanty-2024,NL
+2024,177,THIJSSEN Gerben,rider/gerben-thijssen,Intermarché - Wanty (WT),team/intermarche-wanty-2024,BE
+2024,178,ZIMMERMANN Georg,rider/georg-zimmermann,Intermarché - Wanty (WT),team/intermarche-wanty-2024,DE
+2024,181,BARDET Romain,rider/romain-bardet,Team dsm-firmenich PostNL (WT),team/team-dsm-firmenich-postnl-2024,FR
+2024,182,BARGUIL Warren,rider/warren-barguil,Team dsm-firmenich PostNL (WT),team/team-dsm-firmenich-postnl-2024,FR
+2024,183,DEGENKOLB John,rider/john-degenkolb,Team dsm-firmenich PostNL (WT),team/team-dsm-firmenich-postnl-2024,DE
+2024,184,EEKHOFF Nils,rider/nils-eekhoff,Team dsm-firmenich PostNL (WT),team/team-dsm-firmenich-postnl-2024,NL
+2024,185,JAKOBSEN Fabio,rider/fabio-jakobsen,Team dsm-firmenich PostNL (WT),team/team-dsm-firmenich-postnl-2024,NL
+2024,186,ONLEY Oscar,rider/oscar-onley,Team dsm-firmenich PostNL (WT),team/team-dsm-firmenich-postnl-2024,GB
+2024,187,VAN DEN BROEK Frank,rider/frank-van-den-broek,Team dsm-firmenich PostNL (WT),team/team-dsm-firmenich-postnl-2024,NL
+2024,188,WELTEN Bram,rider/bram-welten,Team dsm-firmenich PostNL (WT),team/team-dsm-firmenich-postnl-2024,NL
+2024,191,CAVENDISH Mark,rider/mark-cavendish,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2024,GB
+2024,192,BALLERINI Davide,rider/davide-ballerini,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2024,IT
+2024,193,BOL Cees,rider/cees-bol,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2024,NL
+2024,194,FEDOROV Yevgeniy,rider/yevgeniy-fedorov,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2024,KZ
+2024,195,GAZZOLI Michele,rider/michele-gazzoli,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2024,IT
+2024,196,LUTSENKO Alexey,rider/aleksey-lutsenko,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2024,KZ
+2024,197,MØRKØV Michael,rider/michael-morkov,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2024,DK
+2024,198,TEJADA Harold,rider/harold-tejada,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2024,CO
+2024,201,CORT Magnus,rider/magnus-cort-nielsen,Uno-X Mobility (PRT),team/uno-x-mobility-2024,DK
+2024,202,ABRAHAMSEN Jonas,rider/jonas-abrahamsen,Uno-X Mobility (PRT),team/uno-x-mobility-2024,NO
+2024,203,EIKING Odd Christian,rider/odd-christian-eiking,Uno-X Mobility (PRT),team/uno-x-mobility-2024,NO
+2024,204,JOHANNESSEN Tobias Halland,rider/tobias-halland-johannessen,Uno-X Mobility (PRT),team/uno-x-mobility-2024,NO
+2024,205,KRISTOFF Alexander,rider/alexander-kristoff,Uno-X Mobility (PRT),team/uno-x-mobility-2024,NO
+2024,206,KULSET Johannes,rider/johannes-kulset,Uno-X Mobility (PRT),team/uno-x-mobility-2024,NO
+2024,207,TILLER Rasmus,rider/rasmus-tiller,Uno-X Mobility (PRT),team/uno-x-mobility-2024,NO
+2024,208,WÆRENSKJOLD Søren,rider/soren-waerenskjold,Uno-X Mobility (PRT),team/uno-x-mobility-2024,NO
+2024,211,CRAS Steff,rider/steff-cras,TotalEnergies (PRT),team/totalenergies-2024,BE
+2024,212,BURGAUDEAU Mathieu,rider/mathieu-burgaudeau,TotalEnergies (PRT),team/totalenergies-2024,FR
+2024,213,DUJARDIN Sandy,rider/sandy-dujardin,TotalEnergies (PRT),team/totalenergies-2024,FR
+2024,214,GACHIGNARD Thomas,rider/thomas-gachignard,TotalEnergies (PRT),team/totalenergies-2024,FR
+2024,215,GRELLIER Fabien,rider/fabien-grellier,TotalEnergies (PRT),team/totalenergies-2024,FR
+2024,216,JEGAT Jordan,rider/jordan-jegat,TotalEnergies (PRT),team/totalenergies-2024,FR
+2024,217,TURGIS Anthony,rider/anthony-turgis,TotalEnergies (PRT),team/totalenergies-2024,FR
+2024,218,VERCHER Mattéo,rider/matheo-vercher,TotalEnergies (PRT),team/totalenergies-2024,FR
+2026,1,POGAČAR Tadej,rider/tadej-pogacar,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2026,SI
+2026,2,DEL TORO Isaac,rider/isaac-del-toro,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2026,MX
+2026,3,GROßSCHARTNER Felix,rider/felix-grossschartner,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2026,AT
+2026,4,MCNULTY Brandon,rider/brandon-mcnulty,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2026,US
+2026,5,POLITT Nils,rider/nils-politt,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2026,DE
+2026,6,VERMEERSCH Florian,rider/florian-vermeersch,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2026,BE
+2026,7,WELLENS Tim,rider/tim-wellens,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2026,BE
+2026,8,YATES Adam,rider/adam-yates,UAE Team Emirates - XRG (WT),team/uae-team-emirates-xrg-2026,GB
+2026,11,VINGEGAARD Jonas,rider/jonas-vingegaard,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2026,DK
+2026,12,AFFINI Edoardo,rider/edoardo-affini,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2026,IT
+2026,13,ARMIRAIL Bruno,rider/bruno-armirail,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2026,FR
+2026,14,CAMPENAERTS Victor,rider/victor-campenaerts,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2026,BE
+2026,15,HAGENES Per Strand,rider/per-strand-hagenes,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2026,NO
+2026,16,JORGENSON Matteo,rider/matteo-jorgenson,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2026,US
+2026,17,KUSS Sepp,rider/sepp-kuss,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2026,US
+2026,18,PIGANZOLI Davide,rider/davide-piganzoli,Team Visma | Lease a Bike (WT),team/team-visma-lease-a-bike-2026,IT
+2026,21,EVENEPOEL Remco,rider/remco-evenepoel,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2026,BE
+2026,22,CATTANEO Mattia,rider/mattia-cattaneo,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2026,IT
+2026,23,DENZ Nico,rider/nico-denz,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2026,DE
+2026,24,HINDLEY Jai,rider/jai-hindley,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2026,AU
+2026,25,LIPOWITZ Florian,rider/florian-lipowitz,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2026,DE
+2026,26,TRATNIK Jan,rider/jan-tratnik,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2026,SI
+2026,27,VAN DIJKE Tim,rider/tim-van-dijke,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2026,NL
+2026,28,VAN GILS Maxim,rider/maxim-van-gils,Red Bull - BORA - hansgrohe (WT),team/red-bull-bora-hansgrohe-2026,BE
+2026,31,AYUSO Juan,rider/juan-ayuso-pesquera,Lidl - Trek (WT),team/lidl-trek-2026,ES
+2026,32,GEE-WEST Derek,rider/derek-gee,Lidl - Trek (WT),team/lidl-trek-2026,CA
+2026,33,PEDERSEN Mads,rider/mads-pedersen,Lidl - Trek (WT),team/lidl-trek-2026,DK
+2026,34,SIMMONS Quinn,rider/quinn-simmons,Lidl - Trek (WT),team/lidl-trek-2026,US
+2026,35,SKJELMOSE Mattias,rider/mattias-skjelmose-jensen,Lidl - Trek (WT),team/lidl-trek-2026,DK
+2026,36,SKUJIŅŠ Toms,rider/toms-skujins,Lidl - Trek (WT),team/lidl-trek-2026,LV
+2026,37,VACEK Mathias,rider/mathias-vacek,Lidl - Trek (WT),team/lidl-trek-2026,CZ
+2026,38,VERONA Carlos,rider/carlos-verona,Lidl - Trek (WT),team/lidl-trek-2026,ES
+2026,41,CARAPAZ Richard,rider/richard-carapaz,EF Education - EasyPost (WT),team/ef-education-easypost-2026,EC
+2026,42,ASGREEN Kasper,rider/kasper-asgreen,EF Education - EasyPost (WT),team/ef-education-easypost-2026,DK
+2026,43,BAUDIN Alex,rider/alex-baudin,EF Education - EasyPost (WT),team/ef-education-easypost-2026,FR
+2026,44,HEALY Ben,rider/ben-healy,EF Education - EasyPost (WT),team/ef-education-easypost-2026,IE
+2026,45,QUINN Sean,rider/sean-quinn,EF Education - EasyPost (WT),team/ef-education-easypost-2026,US
+2026,46,STEINHAUSER Georg,rider/georg-steinhauser,EF Education - EasyPost (WT),team/ef-education-easypost-2026,DE
+2026,47,VALGREN Michael,rider/michael-valgren-andersen,EF Education - EasyPost (WT),team/ef-education-easypost-2026,DK
+2026,48,WALKER Max,rider/max-walker,EF Education - EasyPost (WT),team/ef-education-easypost-2026,GB
+2026,51,SEIXAS Paul,rider/paul-seixas,Decathlon CMA CGM Team (WT),team/decathlon-cma-cgm-team-2026,FR
+2026,52,BENOOT Tiesj,rider/tiesj-benoot,Decathlon CMA CGM Team (WT),team/decathlon-cma-cgm-team-2026,BE
+2026,53,BOL Cees,rider/cees-bol,Decathlon CMA CGM Team (WT),team/decathlon-cma-cgm-team-2026,NL
+2026,54,HOOLE Daan,rider/daan-hoole,Decathlon CMA CGM Team (WT),team/decathlon-cma-cgm-team-2026,NL
+2026,55,KOOIJ Olav,rider/olav-kooij,Decathlon CMA CGM Team (WT),team/decathlon-cma-cgm-team-2026,NL
+2026,56,PARET-PEINTRE Aurélien,rider/aurelien-paret-peintre,Decathlon CMA CGM Team (WT),team/decathlon-cma-cgm-team-2026,FR
+2026,57,PRODHOMME Nicolas,rider/nicolas-prodhomme,Decathlon CMA CGM Team (WT),team/decathlon-cma-cgm-team-2026,FR
+2026,58,RICCITELLO Matthew,rider/matthew-riccitello,Decathlon CMA CGM Team (WT),team/decathlon-cma-cgm-team-2026,US
+2026,61,HIGUITA Sergio,rider/sergio-higuita,XDS Astana Team (WT),team/xds-astana-team-2026,CO
+2026,62,BALLERINI Davide,rider/davide-ballerini,XDS Astana Team (WT),team/xds-astana-team-2026,IT
+2026,63,GATE Aaron,rider/aaron-gate,XDS Astana Team (WT),team/xds-astana-team-2026,NZ
+2026,64,KANTER Max,rider/max-kanter,XDS Astana Team (WT),team/xds-astana-team-2026,DE
+2026,65,TEJADA Harold,rider/harold-tejada,XDS Astana Team (WT),team/xds-astana-team-2026,CO
+2026,66,TEUNISSEN Mike,rider/mike-teunissen,XDS Astana Team (WT),team/xds-astana-team-2026,NL
+2026,67,VELASCO Simone,rider/simone-velasco,XDS Astana Team (WT),team/xds-astana-team-2026,IT
+2026,68,VINOKUROV Nicolas,rider/nicolas-vinokurov,XDS Astana Team (WT),team/xds-astana-team-2026,KZ
+2026,71,MARTINEZ Lenny,rider/lenny-martinez,Bahrain Victorious (WT),team/bahrain-victorious-2026,FR
+2026,72,BAUHAUS Phil,rider/phil-bauhaus,Bahrain Victorious (WT),team/bahrain-victorious-2026,DE
+2026,73,CARUSO Damiano,rider/damiano-caruso,Bahrain Victorious (WT),team/bahrain-victorious-2026,IT
+2026,74,GRADEK Kamil,rider/kamil-gradek,Bahrain Victorious (WT),team/bahrain-victorious-2026,PL
+2026,75,MOHORIČ Matej,rider/matej-mohoric,Bahrain Victorious (WT),team/bahrain-victorious-2026,SI
+2026,76,STANNARD Robert,rider/robert-stannard,Bahrain Victorious (WT),team/bahrain-victorious-2026,AU
+2026,77,TIBERI Antonio,rider/antonio-tiberi,Bahrain Victorious (WT),team/bahrain-victorious-2026,IT
+2026,78,VAN MECHELEN Vlad,rider/vlad-van-mechelen,Bahrain Victorious (WT),team/bahrain-victorious-2026,BE
+2026,81,BERNAL Egan,rider/egan-bernal,Netcompany INEOS (WT),team/netcompany-ineos-2026,CO
+2026,82,ARENSMAN Thymen,rider/thymen-arensman,Netcompany INEOS (WT),team/netcompany-ineos-2026,NL
+2026,83,FOSS Tobias,rider/tobias-foss,Netcompany INEOS (WT),team/netcompany-ineos-2026,NO
+2026,84,GANNA Filippo,rider/filippo-ganna,Netcompany INEOS (WT),team/netcompany-ineos-2026,IT
+2026,85,GODON Dorian,rider/dorian-godon,Netcompany INEOS (WT),team/netcompany-ineos-2026,FR
+2026,86,KWIATKOWSKI Michał,rider/michal-kwiatkowski,Netcompany INEOS (WT),team/netcompany-ineos-2026,PL
+2026,87,TARLING Joshua,rider/joshua-tarling,Netcompany INEOS (WT),team/netcompany-ineos-2026,GB
+2026,88,VAUQUELIN Kévin,rider/kevin-vauquelin,Netcompany INEOS (WT),team/netcompany-ineos-2026,FR
+2026,91,MERLIER Tim,rider/tim-merlier,Soudal Quick-Step (WT),team/soudal-quick-step-2026,BE
+2026,92,EENKHOORN Pascal,rider/pascal-eenkhoorn,Soudal Quick-Step (WT),team/soudal-quick-step-2026,NL
+2026,93,PARET-PEINTRE Valentin,rider/valentin-paret-peintre,Soudal Quick-Step (WT),team/soudal-quick-step-2026,FR
+2026,94,STUYVEN Jasper,rider/jasper-stuyven,Soudal Quick-Step (WT),team/soudal-quick-step-2026,BE
+2026,95,VAN BAARLE Dylan,rider/dylan-van-baarle,Soudal Quick-Step (WT),team/soudal-quick-step-2026,NL
+2026,96,VAN LERBERGHE Bert,rider/bert-van-lerberghe,Soudal Quick-Step (WT),team/soudal-quick-step-2026,BE
+2026,97,VAN WILDER Ilan,rider/ilan-van-wilder,Soudal Quick-Step (WT),team/soudal-quick-step-2026,BE
+2026,98,VERVAEKE Louis,rider/louis-vervaeke,Soudal Quick-Step (WT),team/soudal-quick-step-2026,BE
+2026,101,VAN DER POEL Mathieu,rider/mathieu-van-der-poel,Alpecin - Premier Tech (WT),team/alpecin-premier-tech-2026,NL
+2026,102,DEBRUYNE Ramses,rider/ramses-debruyne,Alpecin - Premier Tech (WT),team/alpecin-premier-tech-2026,BE
+2026,103,DILLIER Silvan,rider/silvan-dillier,Alpecin - Premier Tech (WT),team/alpecin-premier-tech-2026,CH
+2026,104,MARSMAN Tim,rider/tim-marsman,Alpecin - Premier Tech (WT),team/alpecin-premier-tech-2026,NL
+2026,105,PHILIPSEN Jasper,rider/jasper-philipsen,Alpecin - Premier Tech (WT),team/alpecin-premier-tech-2026,BE
+2026,106,PLANCKAERT Edward,rider/edward-planckaert,Alpecin - Premier Tech (WT),team/alpecin-premier-tech-2026,BE
+2026,107,RICKAERT Jonas,rider/jonas-rickaert,Alpecin - Premier Tech (WT),team/alpecin-premier-tech-2026,BE
+2026,108,VERSTRYNGE Emiel,rider/emiel-verstrynge,Alpecin - Premier Tech (WT),team/alpecin-premier-tech-2026,BE
+2026,111,O'CONNOR Ben,rider/ben-o-connor,Team Jayco AlUla (WT),team/team-jayco-alula-2026,AU
+2026,112,ACKERMANN Pascal,rider/pascal-ackermann,Team Jayco AlUla (WT),team/team-jayco-alula-2026,DE
+2026,113,DURBRIDGE Luke,rider/luke-durbridge,Team Jayco AlUla (WT),team/team-jayco-alula-2026,AU
+2026,114,ENGELHARDT Felix,rider/felix-engelhardt,Team Jayco AlUla (WT),team/team-jayco-alula-2026,DE
+2026,115,MATTHEWS Michael,rider/michael-matthews,Team Jayco AlUla (WT),team/team-jayco-alula-2026,AU
+2026,116,O'BRIEN Kelland,rider/kelland-brien,Team Jayco AlUla (WT),team/team-jayco-alula-2026,AU
+2026,117,PLAPP Luke,rider/luke-plapp,Team Jayco AlUla (WT),team/team-jayco-alula-2026,AU
+2026,118,SCHMID Mauro,rider/mauro-schmid,Team Jayco AlUla (WT),team/team-jayco-alula-2026,CH
+2026,121,JOHANNESSEN Tobias Halland,rider/tobias-halland-johannessen,Uno-X Mobility (WT),team/uno-x-mobility-2026,NO
+2026,122,ABRAHAMSEN Jonas,rider/jonas-abrahamsen,Uno-X Mobility (WT),team/uno-x-mobility-2026,NO
+2026,123,CHARMIG Anthon,rider/anthon-charmig,Uno-X Mobility (WT),team/uno-x-mobility-2026,DK
+2026,124,CORT Magnus,rider/magnus-cort-nielsen,Uno-X Mobility (WT),team/uno-x-mobility-2026,DK
+2026,125,JOHANNESSEN Anders Halland,rider/anders-halland-johannessen,Uno-X Mobility (WT),team/uno-x-mobility-2026,NO
+2026,126,SKAARSETH Anders,rider/anders-skaarseth,Uno-X Mobility (WT),team/uno-x-mobility-2026,NO
+2026,127,TRÆEN Torstein,rider/torstein-traeen,Uno-X Mobility (WT),team/uno-x-mobility-2026,NO
+2026,128,WÆRENSKJOLD Søren,rider/soren-waerenskjold,Uno-X Mobility (WT),team/uno-x-mobility-2026,NO
+2026,131,GIRMAY Biniam,rider/biniam-girmay,NSN Cycling Team (WT),team/nsn-cycling-team-2026,ER
+2026,132,ASKEY Lewis,rider/lewis-askey,NSN Cycling Team (WT),team/nsn-cycling-team-2026,GB
+2026,133,BENNETT George,rider/george-bennett,NSN Cycling Team (WT),team/nsn-cycling-team-2026,NZ
+2026,134,FRIGO Marco,rider/marco-frigo,NSN Cycling Team (WT),team/nsn-cycling-team-2026,IT
+2026,135,LOUVEL Matis,rider/matis-louvel,NSN Cycling Team (WT),team/nsn-cycling-team-2026,FR
+2026,136,NEILANDS Krists,rider/krists-neilands,NSN Cycling Team (WT),team/nsn-cycling-team-2026,LV
+2026,137,STEWART Jake,rider/jake-stewart,NSN Cycling Team (WT),team/nsn-cycling-team-2026,GB
+2026,138,VAN ASBROECK Tom,rider/tom-van-asbroeck,NSN Cycling Team (WT),team/nsn-cycling-team-2026,BE
+2026,141,UIJTDEBROEKS Cian,rider/cian-uijtdebroeks,Movistar Team (WT),team/movistar-team-2026,BE
+2026,142,CASTRILLO Pablo,rider/pablo-castrillo-zapater,Movistar Team (WT),team/movistar-team-2026,ES
+2026,143,CEPEDA Jefferson Alveiro,rider/jefferson-cepeda-hernandez,Movistar Team (WT),team/movistar-team-2026,EC
+2026,144,GARCÍA PIERNA Raúl,rider/raul-garcia-pierna,Movistar Team (WT),team/movistar-team-2026,ES
+2026,145,HESSMANN Michel,rider/michel-hessmann,Movistar Team (WT),team/movistar-team-2026,DE
+2026,146,OLIVEIRA Nelson,rider/nelson-oliveira,Movistar Team (WT),team/movistar-team-2026,PT
+2026,147,ROMO Javier,rider/javier-romo,Movistar Team (WT),team/movistar-team-2026,ES
+2026,148,RUBIO Einer,rider/einer-rubio,Movistar Team (WT),team/movistar-team-2026,CO
+2026,151,DE LIE Arnaud,rider/arnaud-de-lie,Lotto Intermarché (WT),team/lotto-intermarche-2026,BE
+2026,152,ARTZ Huub,rider/huub-artz,Lotto Intermarché (WT),team/lotto-intermarche-2026,NL
+2026,153,BERCKMOES Jenno,rider/jenno-berckmoes,Lotto Intermarché (WT),team/lotto-intermarche-2026,BE
+2026,154,CRAPS Lars,rider/lars-craps,Lotto Intermarché (WT),team/lotto-intermarche-2026,BE
+2026,155,SLOCK Liam,rider/liam-slock,Lotto Intermarché (WT),team/lotto-intermarche-2026,BE
+2026,156,VAN EETVELT Lennert,rider/lennert-van-eetvelt,Lotto Intermarché (WT),team/lotto-intermarche-2026,BE
+2026,157,VEISTROFFER Baptiste,rider/baptiste-veistroffer,Lotto Intermarché (WT),team/lotto-intermarche-2026,FR
+2026,158,ZIMMERMANN Georg,rider/georg-zimmermann,Lotto Intermarché (WT),team/lotto-intermarche-2026,DE
+2026,161,IZAGIRRE Ion,rider/ion-izagirre,Cofidis (PRT),team/cofidis-2026,ES
+2026,162,ALLEGAERT Piet,rider/piet-allegaert,Cofidis (PRT),team/cofidis-2026,BE
+2026,163,ARANBURU Alex,rider/alex-aranburu,Cofidis (PRT),team/cofidis-2026,ES
+2026,164,BIERMANS Jenthe,rider/jenthe-biermans,Cofidis (PRT),team/cofidis-2026,BE
+2026,165,FRETIN Milan,rider/milan-fretin,Cofidis (PRT),team/cofidis-2026,BE
+2026,166,KIRSCH Alex,rider/alex-kirsch,Cofidis (PRT),team/cofidis-2026,LU
+2026,167,PAGE Hugo,rider/hugo-page,Cofidis (PRT),team/cofidis-2026,FR
+2026,168,THOMAS Benjamin,rider/benjamin-thomas-2,Cofidis (PRT),team/cofidis-2026,FR
+2026,171,PIDCOCK Tom,rider/tom-pidcock,Pinarello Q36.5 Pro Cycling Team (PRT),team/pinarello-q365-pro-cycling-team-2026,GB
+2026,172,AZPARREN Xabier Mikel,rider/xabier-mikel-azparren-irurzun,Pinarello Q36.5 Pro Cycling Team (PRT),team/pinarello-q365-pro-cycling-team-2026,ES
+2026,173,HARPER Chris,rider/chris-harper,Pinarello Q36.5 Pro Cycling Team (PRT),team/pinarello-q365-pro-cycling-team-2026,AU
+2026,174,HERMANS Quinten,rider/quinten-hermans,Pinarello Q36.5 Pro Cycling Team (PRT),team/pinarello-q365-pro-cycling-team-2026,BE
+2026,175,HOWSON Damien,rider/damien-howson,Pinarello Q36.5 Pro Cycling Team (PRT),team/pinarello-q365-pro-cycling-team-2026,AU
+2026,176,MEURISSE Xandro,rider/xandro-meurisse,Pinarello Q36.5 Pro Cycling Team (PRT),team/pinarello-q365-pro-cycling-team-2026,BE
+2026,177,VAN MOER Brent,rider/brent-van-moer,Pinarello Q36.5 Pro Cycling Team (PRT),team/pinarello-q365-pro-cycling-team-2026,BE
+2026,178,WRIGHT Fred,rider/alfred-wright,Pinarello Q36.5 Pro Cycling Team (PRT),team/pinarello-q365-pro-cycling-team-2026,GB
+2026,181,GRÉGOIRE Romain,rider/romain-gregoire,Groupama - FDJ United (WT),team/groupama-fdj-united-2026,FR
+2026,182,BERTHET Clément,rider/clement-berthet,Groupama - FDJ United (WT),team/groupama-fdj-united-2026,FR
+2026,183,BRAZ AFONSO Clément,rider/clement-braz-afonso,Groupama - FDJ United (WT),team/groupama-fdj-united-2026,FR
+2026,184,COSTIOU Ewen,rider/ewen-costiou,Groupama - FDJ United (WT),team/groupama-fdj-united-2026,FR
+2026,185,GERMANI Lorenzo,rider/lorenzo-germani,Groupama - FDJ United (WT),team/groupama-fdj-united-2026,IT
+2026,186,MARTIN Guillaume,rider/guillaume-martin,Groupama - FDJ United (WT),team/groupama-fdj-united-2026,FR
+2026,187,PACHER Quentin,rider/quentin-pacher,Groupama - FDJ United (WT),team/groupama-fdj-united-2026,FR
+2026,188,RUSSO Clément,rider/clement-russo,Groupama - FDJ United (WT),team/groupama-fdj-united-2026,FR
+2026,191,ALAPHILIPPE Julian,rider/julian-alaphilippe,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2026,FR
+2026,192,DE KLEIJN Arvid,rider/arvid-de-kleijn,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2026,NL
+2026,193,HALLER Marco,rider/marco-haller,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2026,AT
+2026,194,HIRSCHI Marc,rider/marc-hirschi,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2026,CH
+2026,195,PLUIMERS Rick,rider/rick-pluimers,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2026,NL
+2026,196,STORER Michael,rider/michael-storer,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2026,AU
+2026,197,TRENTIN Matteo,rider/matteo-trentin,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2026,IT
+2026,198,VOISARD Yannis,rider/yannis-voisard,Tudor Pro Cycling Team (PRT),team/tudor-pro-cycling-team-2026,CH
+2026,201,JEGAT Jordan,rider/jordan-jegat,TotalEnergies (PRT),team/totalenergies-2026,FR
+2026,202,BREUILLARD Nicolas,rider/nicolas-breuillard,TotalEnergies (PRT),team/totalenergies-2026,FR
+2026,203,DELBOVE Joris,rider/joris-delbove,TotalEnergies (PRT),team/totalenergies-2026,FR
+2026,204,DELETTRE Alexandre,rider/alexandre-delettre,TotalEnergies (PRT),team/totalenergies-2026,FR
+2026,205,GUERNALEC Thibault,rider/thibault-guernalec,TotalEnergies (PRT),team/totalenergies-2026,FR
+2026,206,LE BERRE Mathis,rider/mathis-le-berre,TotalEnergies (PRT),team/totalenergies-2026,FR
+2026,207,TURGIS Anthony,rider/anthony-turgis,TotalEnergies (PRT),team/totalenergies-2026,FR
+2026,208,VERCHER Mattéo,rider/matheo-vercher,TotalEnergies (PRT),team/totalenergies-2026,FR
+2026,211,BARGUIL Warren,rider/warren-barguil,Team Picnic PostNL (WT),team/team-picnic-postnl-2026,FR
+2026,212,BIESTERBOS Frits,rider/frits-biesterbos,Team Picnic PostNL (WT),team/team-picnic-postnl-2026,NL
+2026,213,BITTNER Pavel,rider/pavel-bittner,Team Picnic PostNL (WT),team/team-picnic-postnl-2026,CZ
+2026,214,DEGENKOLB John,rider/john-degenkolb,Team Picnic PostNL (WT),team/team-picnic-postnl-2026,DE
+2026,215,DHONDT Robbe,rider/robbe-dhondt,Team Picnic PostNL (WT),team/team-picnic-postnl-2026,BE
+2026,216,MÄRKL Niklas,rider/niklas-markl,Team Picnic PostNL (WT),team/team-picnic-postnl-2026,DE
+2026,217,VAN DEN BERG Julius,rider/julius-van-den-berg,Team Picnic PostNL (WT),team/team-picnic-postnl-2026,NL
+2026,218,VAN DEN BROEK Frank,rider/frank-van-den-broek,Team Picnic PostNL (WT),team/team-picnic-postnl-2026,NL
+2026,221,GAVIRIA Fernando,rider/fernando-gaviria,Caja Rural - Seguros RGA (PRT),team/caja-rural-seguros-rga-2026,CO
+2026,222,BALDERSTONE Abel,rider/abel-balderstone-roumens,Caja Rural - Seguros RGA (PRT),team/caja-rural-seguros-rga-2026,ES
+2026,223,BERWICK Sebastian,rider/sebastian-berwick,Caja Rural - Seguros RGA (PRT),team/caja-rural-seguros-rga-2026,AU
+2026,224,MOLENAAR Alex,rider/alex-molenaar,Caja Rural - Seguros RGA (PRT),team/caja-rural-seguros-rga-2026,NL
+2026,225,NICOLAU Joel,rider/joel-nicolau,Caja Rural - Seguros RGA (PRT),team/caja-rural-seguros-rga-2026,ES
+2026,226,OLDANI Stefano,rider/stefano-oldani,Caja Rural - Seguros RGA (PRT),team/caja-rural-seguros-rga-2026,IT
+2026,227,OTRUBA Jakub,rider/jakub-otruba,Caja Rural - Seguros RGA (PRT),team/caja-rural-seguros-rga-2026,CZ
+2026,228,PARRA José Félix,rider/jose-felix-parra,Caja Rural - Seguros RGA (PRT),team/caja-rural-seguros-rga-2026,ES
+2023,1,VINGEGAARD Jonas,rider/jonas-vingegaard,Jumbo-Visma (WT),team/team-jumbo-visma-2023,DK
+2023,2,BENOOT Tiesj,rider/tiesj-benoot,Jumbo-Visma (WT),team/team-jumbo-visma-2023,BE
+2023,3,KELDERMAN Wilco,rider/wilco-kelderman,Jumbo-Visma (WT),team/team-jumbo-visma-2023,NL
+2023,4,KUSS Sepp,rider/sepp-kuss,Jumbo-Visma (WT),team/team-jumbo-visma-2023,US
+2023,5,LAPORTE Christophe,rider/christophe-laporte,Jumbo-Visma (WT),team/team-jumbo-visma-2023,FR
+2023,6,VAN AERT Wout,rider/wout-van-aert,Jumbo-Visma (WT),team/team-jumbo-visma-2023,BE
+2023,7,VAN BAARLE Dylan,rider/dylan-van-baarle,Jumbo-Visma (WT),team/team-jumbo-visma-2023,NL
+2023,8,VAN HOOYDONCK Nathan,rider/nathan-van-hooydonck,Jumbo-Visma (WT),team/team-jumbo-visma-2023,BE
+2023,11,POGAČAR Tadej,rider/tadej-pogacar,UAE Team Emirates (WT),team/uae-team-emirates-2023,SI
+2023,12,BJERG Mikkel,rider/mikkel-bjerg,UAE Team Emirates (WT),team/uae-team-emirates-2023,DK
+2023,14,GROßSCHARTNER Felix,rider/felix-grossschartner,UAE Team Emirates (WT),team/uae-team-emirates-2023,AT
+2023,15,LAENGEN Vegard Stake,rider/vegard-stake-laengen,UAE Team Emirates (WT),team/uae-team-emirates-2023,NO
+2023,16,MAJKA Rafał,rider/rafal-majka,UAE Team Emirates (WT),team/uae-team-emirates-2023,PL
+2023,17,SOLER Marc,rider/marc-soler,UAE Team Emirates (WT),team/uae-team-emirates-2023,ES
+2023,18,TRENTIN Matteo,rider/matteo-trentin,UAE Team Emirates (WT),team/uae-team-emirates-2023,IT
+2023,19,YATES Adam,rider/adam-yates,UAE Team Emirates (WT),team/uae-team-emirates-2023,GB
+2023,21,BERNAL Egan,rider/egan-bernal,INEOS Grenadiers (WT),team/ineos-grenadiers-2023,CO
+2023,22,CASTROVIEJO Jonathan,rider/jonathan-castroviejo,INEOS Grenadiers (WT),team/ineos-grenadiers-2023,ES
+2023,23,FRAILE Omar,rider/omar-fraile,INEOS Grenadiers (WT),team/ineos-grenadiers-2023,ES
+2023,24,KWIATKOWSKI Michał,rider/michal-kwiatkowski,INEOS Grenadiers (WT),team/ineos-grenadiers-2023,PL
+2023,25,MARTÍNEZ Daniel Felipe,rider/daniel-felipe-martinez,INEOS Grenadiers (WT),team/ineos-grenadiers-2023,CO
+2023,26,PIDCOCK Tom,rider/tom-pidcock,INEOS Grenadiers (WT),team/ineos-grenadiers-2023,GB
+2023,27,RODRÍGUEZ Carlos,rider/carlos-rodriguez-cano,INEOS Grenadiers (WT),team/ineos-grenadiers-2023,ES
+2023,28,TURNER Ben,rider/ben-turner,INEOS Grenadiers (WT),team/ineos-grenadiers-2023,GB
+2023,31,GAUDU David,rider/david-gaudu,Groupama - FDJ (WT),team/groupama-fdj-2023,FR
+2023,32,GENIETS Kevin,rider/kevin-geniets,Groupama - FDJ (WT),team/groupama-fdj-2023,LU
+2023,33,KÜNG Stefan,rider/stefan-kung,Groupama - FDJ (WT),team/groupama-fdj-2023,CH
+2023,34,LE GAC Olivier,rider/olivier-le-gac,Groupama - FDJ (WT),team/groupama-fdj-2023,FR
+2023,35,MADOUAS Valentin,rider/valentin-madouas,Groupama - FDJ (WT),team/groupama-fdj-2023,FR
+2023,36,PACHER Quentin,rider/quentin-pacher,Groupama - FDJ (WT),team/groupama-fdj-2023,FR
+2023,37,PINOT Thibaut,rider/thibaut-pinot,Groupama - FDJ (WT),team/groupama-fdj-2023,FR
+2023,38,VAN DEN BERG Lars,rider/lars-van-den-berg,Groupama - FDJ (WT),team/groupama-fdj-2023,NL
+2023,41,CARAPAZ Richard,rider/richard-carapaz,EF Education - EasyPost (WT),team/ef-education-easypost-2023,EC
+2023,42,AMADOR Andrey,rider/andrey-amador,EF Education - EasyPost (WT),team/ef-education-easypost-2023,CR
+2023,43,BETTIOL Alberto,rider/alberto-bettiol,EF Education - EasyPost (WT),team/ef-education-easypost-2023,IT
+2023,44,CHAVES Esteban,rider/johan-esteban-chaves,EF Education - EasyPost (WT),team/ef-education-easypost-2023,CO
+2023,45,CORT Magnus,rider/magnus-cort-nielsen,EF Education - EasyPost (WT),team/ef-education-easypost-2023,DK
+2023,46,POWLESS Neilson,rider/neilson-powless,EF Education - EasyPost (WT),team/ef-education-easypost-2023,US
+2023,47,SHAW James,rider/james-shaw,EF Education - EasyPost (WT),team/ef-education-easypost-2023,GB
+2023,48,URÁN Rigoberto,rider/rigoberto-uran,EF Education - EasyPost (WT),team/ef-education-easypost-2023,CO
+2023,51,ALAPHILIPPE Julian,rider/julian-alaphilippe,Soudal Quick-Step (WT),team/soudal-quick-step-2023,FR
+2023,52,ASGREEN Kasper,rider/kasper-asgreen,Soudal Quick-Step (WT),team/soudal-quick-step-2023,DK
+2023,53,CAVAGNA Rémi,rider/remi-cavagna,Soudal Quick-Step (WT),team/soudal-quick-step-2023,FR
+2023,54,DECLERCQ Tim,rider/tim-declercq,Soudal Quick-Step (WT),team/soudal-quick-step-2023,BE
+2023,55,DEVENYNS Dries,rider/dries-devenyns,Soudal Quick-Step (WT),team/soudal-quick-step-2023,BE
+2023,56,JAKOBSEN Fabio,rider/fabio-jakobsen,Soudal Quick-Step (WT),team/soudal-quick-step-2023,NL
+2023,57,LAMPAERT Yves,rider/yves-lampaert,Soudal Quick-Step (WT),team/soudal-quick-step-2023,BE
+2023,58,MØRKØV Michael,rider/michael-morkov,Soudal Quick-Step (WT),team/soudal-quick-step-2023,DK
+2023,62,LANDA Mikel,rider/mikel-landa,Bahrain Victorious (WT),team/bahrain-victorious-2023,ES
+2023,63,ARNDT Nikias,rider/nikias-arndt,Bahrain Victorious (WT),team/bahrain-victorious-2023,DE
+2023,64,BAUHAUS Phil,rider/phil-bauhaus,Bahrain Victorious (WT),team/bahrain-victorious-2023,DE
+2023,65,BILBAO Pello,rider/pello-bilbao,Bahrain Victorious (WT),team/bahrain-victorious-2023,ES
+2023,66,HAIG Jack,rider/jack-haig,Bahrain Victorious (WT),team/bahrain-victorious-2023,AU
+2023,67,MOHORIČ Matej,rider/matej-mohoric,Bahrain Victorious (WT),team/bahrain-victorious-2023,SI
+2023,68,POELS Wout,rider/wout-poels,Bahrain Victorious (WT),team/bahrain-victorious-2023,NL
+2023,69,WRIGHT Fred,rider/alfred-wright,Bahrain Victorious (WT),team/bahrain-victorious-2023,GB
+2023,71,HINDLEY Jai,rider/jai-hindley,BORA - hansgrohe (WT),team/bora-hansgrohe-2023,AU
+2023,72,BUCHMANN Emanuel,rider/emanuel-buchmann,BORA - hansgrohe (WT),team/bora-hansgrohe-2023,DE
+2023,73,HALLER Marco,rider/marco-haller,BORA - hansgrohe (WT),team/bora-hansgrohe-2023,AT
+2023,74,JUNGELS Bob,rider/bob-jungels,BORA - hansgrohe (WT),team/bora-hansgrohe-2023,LU
+2023,75,KONRAD Patrick,rider/patrick-konrad,BORA - hansgrohe (WT),team/bora-hansgrohe-2023,AT
+2023,76,MEEUS Jordi,rider/jordi-meeus,BORA - hansgrohe (WT),team/bora-hansgrohe-2023,BE
+2023,77,POLITT Nils,rider/nils-politt,BORA - hansgrohe (WT),team/bora-hansgrohe-2023,DE
+2023,78,VAN POPPEL Danny,rider/danny-van-poppel,BORA - hansgrohe (WT),team/bora-hansgrohe-2023,NL
+2023,81,CICCONE Giulio,rider/giulio-ciccone,Lidl - Trek (WT),team/lidl-trek-2023,IT
+2023,82,GALLOPIN Tony,rider/tony-gallopin,Lidl - Trek (WT),team/lidl-trek-2023,FR
+2023,83,SKJELMOSE Mattias,rider/mattias-skjelmose-jensen,Lidl - Trek (WT),team/lidl-trek-2023,DK
+2023,84,KIRSCH Alex,rider/alex-kirsch,Lidl - Trek (WT),team/lidl-trek-2023,LU
+2023,85,LÓPEZ Juan Pedro,rider/juan-pedro-lopez,Lidl - Trek (WT),team/lidl-trek-2023,ES
+2023,86,PEDERSEN Mads,rider/mads-pedersen,Lidl - Trek (WT),team/lidl-trek-2023,DK
+2023,87,SIMMONS Quinn,rider/quinn-simmons,Lidl - Trek (WT),team/lidl-trek-2023,US
+2023,88,STUYVEN Jasper,rider/jasper-stuyven,Lidl - Trek (WT),team/lidl-trek-2023,BE
+2023,91,O'CONNOR Ben,rider/ben-o-connor,AG2R Citroën Team (WT),team/ag2r-citroen-team-2023,AU
+2023,92,BERTHET Clément,rider/clement-berthet,AG2R Citroën Team (WT),team/ag2r-citroen-team-2023,FR
+2023,93,COSNEFROY Benoît,rider/benoit-cosnefroy,AG2R Citroën Team (WT),team/ag2r-citroen-team-2023,FR
+2023,94,DEWULF Stan,rider/stan-dewulf,AG2R Citroën Team (WT),team/ag2r-citroen-team-2023,BE
+2023,95,GALL Felix,rider/felix-gall,AG2R Citroën Team (WT),team/ag2r-citroen-team-2023,AT
+2023,96,NAESEN Oliver,rider/oliver-naesen,AG2R Citroën Team (WT),team/ag2r-citroen-team-2023,BE
+2023,97,PARET-PEINTRE Aurélien,rider/aurelien-paret-peintre,AG2R Citroën Team (WT),team/ag2r-citroen-team-2023,FR
+2023,98,PETERS Nans,rider/nans-peters,AG2R Citroën Team (WT),team/ag2r-citroen-team-2023,FR
+2023,101,VAN DER POEL Mathieu,rider/mathieu-van-der-poel,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2023,NL
+2023,102,DILLIER Silvan,rider/silvan-dillier,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2023,CH
+2023,103,GOGL Michael,rider/michael-gogl,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2023,AT
+2023,104,HERMANS Quinten,rider/quinten-hermans,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2023,BE
+2023,105,KRAGH ANDERSEN Søren,rider/soren-kragh-andersen,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2023,DK
+2023,106,PHILIPSEN Jasper,rider/jasper-philipsen,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2023,BE
+2023,107,RICKAERT Jonas,rider/jonas-rickaert,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2023,BE
+2023,108,SINKELDAM Ramon,rider/ramon-sinkeldam,Alpecin - Deceuninck (WT),team/alpecin-deceuninck-2023,NL
+2023,111,GIRMAY Biniam,rider/biniam-girmay,Intermarché - Circus - Wanty (WT),team/intermarche-circus-wanty-2023,ER
+2023,112,CALMEJANE Lilian,rider/lilian-calmejane,Intermarché - Circus - Wanty (WT),team/intermarche-circus-wanty-2023,FR
+2023,113,COSTA Rui,rider/rui-costa,Intermarché - Circus - Wanty (WT),team/intermarche-circus-wanty-2023,PT
+2023,114,MEINTJES Louis,rider/louis-meintjes,Intermarché - Circus - Wanty (WT),team/intermarche-circus-wanty-2023,ZA
+2023,115,PETIT Adrien,rider/adrien-petit,Intermarché - Circus - Wanty (WT),team/intermarche-circus-wanty-2023,FR
+2023,116,SMITH Dion,rider/dion-smith,Intermarché - Circus - Wanty (WT),team/intermarche-circus-wanty-2023,NZ
+2023,117,TEUNISSEN Mike,rider/mike-teunissen,Intermarché - Circus - Wanty (WT),team/intermarche-circus-wanty-2023,NL
+2023,118,ZIMMERMANN Georg,rider/georg-zimmermann,Intermarché - Circus - Wanty (WT),team/intermarche-circus-wanty-2023,DE
+2023,121,MARTIN Guillaume,rider/guillaume-martin,Cofidis (WT),team/cofidis-2023,FR
+2023,122,COQUARD Bryan,rider/bryan-coquard,Cofidis (WT),team/cofidis-2023,FR
+2023,123,GESCHKE Simon,rider/simon-geschke,Cofidis (WT),team/cofidis-2023,DE
+2023,124,IZAGIRRE Ion,rider/ion-izagirre,Cofidis (WT),team/cofidis-2023,ES
+2023,125,LAFAY Victor,rider/victor-lafay,Cofidis (WT),team/cofidis-2023,FR
+2023,126,PEREZ Anthony,rider/anthony-perez,Cofidis (WT),team/cofidis-2023,FR
+2023,127,RENARD Alexis,rider/alexis-renard,Cofidis (WT),team/cofidis-2023,FR
+2023,128,ZINGLE Axel,rider/axel-zingle,Cofidis (WT),team/cofidis-2023,FR
+2023,131,MAS Enric,rider/enric-mas,Movistar Team (WT),team/movistar-team-2023,ES
+2023,132,GUERREIRO Ruben,rider/ruben-guerreiro,Movistar Team (WT),team/movistar-team-2023,PT
+2023,133,ARANBURU Alex,rider/alex-aranburu,Movistar Team (WT),team/movistar-team-2023,ES
+2023,134,IZAGIRRE Gorka,rider/gorka-izagirre,Movistar Team (WT),team/movistar-team-2023,ES
+2023,135,JORGENSON Matteo,rider/matteo-jorgenson,Movistar Team (WT),team/movistar-team-2023,US
+2023,136,MÜHLBERGER Gregor,rider/gregor-muhlberger,Movistar Team (WT),team/movistar-team-2023,AT
+2023,137,OLIVEIRA Nelson,rider/nelson-oliveira,Movistar Team (WT),team/movistar-team-2023,PT
+2023,138,PEDRERO Antonio,rider/antonio-pedrero,Movistar Team (WT),team/movistar-team-2023,ES
+2023,141,BARDET Romain,rider/romain-bardet,Team dsm - firmenich (WT),team/team-dsm-firmenich-2023,FR
+2023,142,DEGENKOLB John,rider/john-degenkolb,Team dsm - firmenich (WT),team/team-dsm-firmenich-2023,DE
+2023,143,DINHAM Matthew,rider/matthew-dinham,Team dsm - firmenich (WT),team/team-dsm-firmenich-2023,AU
+2023,144,EDMONDSON Alex,rider/alexander-edmondson,Team dsm - firmenich (WT),team/team-dsm-firmenich-2023,AU
+2023,145,EEKHOFF Nils,rider/nils-eekhoff,Team dsm - firmenich (WT),team/team-dsm-firmenich-2023,NL
+2023,146,HAMILTON Chris,rider/chris-hamilton,Team dsm - firmenich (WT),team/team-dsm-firmenich-2023,AU
+2023,147,VERMAERKE Kevin,rider/kevin-vermaerke,Team dsm - firmenich (WT),team/team-dsm-firmenich-2023,US
+2023,148,WELSFORD Sam,rider/sam-welsford,Team dsm - firmenich (WT),team/team-dsm-firmenich-2023,AU
+2023,151,WOODS Michael,rider/michael-woods,Israel - Premier Tech (PRT),team/israel-premier-tech-2023,CA
+2023,152,BOIVIN Guillaume,rider/guillaume-boivin,Israel - Premier Tech (PRT),team/israel-premier-tech-2023,CA
+2023,153,CLARKE Simon,rider/simon-clarke,Israel - Premier Tech (PRT),team/israel-premier-tech-2023,AU
+2023,154,HOULE Hugo,rider/hugo-houle,Israel - Premier Tech (PRT),team/israel-premier-tech-2023,CA
+2023,155,NEILANDS Krists,rider/krists-neilands,Israel - Premier Tech (PRT),team/israel-premier-tech-2023,LV
+2023,156,SCHULTZ Nick,rider/nick-schultz,Israel - Premier Tech (PRT),team/israel-premier-tech-2023,AU
+2023,157,STRONG Corbin,rider/corbin-strong,Israel - Premier Tech (PRT),team/israel-premier-tech-2023,NZ
+2023,158,TEUNS Dylan,rider/dylan-teuns,Israel - Premier Tech (PRT),team/israel-premier-tech-2023,BE
+2023,161,YATES Simon,rider/simon-yates,Team Jayco AlUla (WT),team/team-jayco-alula-2023,GB
+2023,162,CRADDOCK Lawson,rider/lawson-craddock,Team Jayco AlUla (WT),team/team-jayco-alula-2023,US
+2023,163,DURBRIDGE Luke,rider/luke-durbridge,Team Jayco AlUla (WT),team/team-jayco-alula-2023,AU
+2023,164,GROENEWEGEN Dylan,rider/dylan-groenewegen,Team Jayco AlUla (WT),team/team-jayco-alula-2023,NL
+2023,165,HARPER Chris,rider/chris-harper,Team Jayco AlUla (WT),team/team-jayco-alula-2023,AU
+2023,166,JUUL-JENSEN Christopher,rider/christopher-juul-jensen,Team Jayco AlUla (WT),team/team-jayco-alula-2023,DK
+2023,167,MEZGEC Luka,rider/luka-mezgec,Team Jayco AlUla (WT),team/team-jayco-alula-2023,SI
+2023,168,REINDERS Elmar,rider/elmar-reinders,Team Jayco AlUla (WT),team/team-jayco-alula-2023,NL
+2023,171,BARGUIL Warren,rider/warren-barguil,Team Arkéa Samsic (WT),team/team-arkea-samsic-2023,FR
+2023,172,BIERMANS Jenthe,rider/jenthe-biermans,Team Arkéa Samsic (WT),team/team-arkea-samsic-2023,BE
+2023,173,CHAMPOUSSIN Clément,rider/clement-champoussin,Team Arkéa Samsic (WT),team/team-arkea-samsic-2023,FR
+2023,174,DELAPLACE Anthony,rider/anthony-delaplace,Team Arkéa Samsic (WT),team/team-arkea-samsic-2023,FR
+2023,175,GUGLIELMI Simon,rider/simon-guglielmi,Team Arkéa Samsic (WT),team/team-arkea-samsic-2023,FR
+2023,176,LOUVEL Matis,rider/matis-louvel,Team Arkéa Samsic (WT),team/team-arkea-samsic-2023,FR
+2023,177,MOZZATO Luca,rider/luca-mozzato,Team Arkéa Samsic (WT),team/team-arkea-samsic-2023,IT
+2023,178,PICHON Laurent,rider/laurent-pichon,Team Arkéa Samsic (WT),team/team-arkea-samsic-2023,FR
+2023,181,EWAN Caleb,rider/caleb-ewan,Lotto Dstny (PRT),team/lotto-dstny-2023,AU
+2023,182,CAMPENAERTS Victor,rider/victor-campenaerts,Lotto Dstny (PRT),team/lotto-dstny-2023,BE
+2023,183,DE BUYST Jasper,rider/jasper-de-buyst,Lotto Dstny (PRT),team/lotto-dstny-2023,BE
+2023,184,EENKHOORN Pascal,rider/pascal-eenkhoorn,Lotto Dstny (PRT),team/lotto-dstny-2023,NL
+2023,185,FRISON Frederik,rider/frederik-frison,Lotto Dstny (PRT),team/lotto-dstny-2023,BE
+2023,186,GUARNIERI Jacopo,rider/jacopo-guarnieri,Lotto Dstny (PRT),team/lotto-dstny-2023,IT
+2023,187,VAN GILS Maxim,rider/maxim-van-gils,Lotto Dstny (PRT),team/lotto-dstny-2023,BE
+2023,188,VERMEERSCH Florian,rider/florian-vermeersch,Lotto Dstny (PRT),team/lotto-dstny-2023,BE
+2023,191,CAVENDISH Mark,rider/mark-cavendish,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2023,GB
+2023,192,BOL Cees,rider/cees-bol,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2023,NL
+2023,193,DE LA CRUZ David,rider/david-de-la-cruz,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2023,ES
+2023,194,FEDOROV Yevgeniy,rider/yevgeniy-fedorov,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2023,KZ
+2023,195,LUTSENKO Alexey,rider/aleksey-lutsenko,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2023,KZ
+2023,196,MOSCON Gianni,rider/gianni-moscon,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2023,IT
+2023,197,SÁNCHEZ Luis León,rider/luis-leon-sanchez,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2023,ES
+2023,198,TEJADA Harold,rider/harold-tejada,Astana Qazaqstan Team (WT),team/astana-qazaqstan-team-2023,CO
+2023,201,KRISTOFF Alexander,rider/alexander-kristoff,Uno-X Pro Cycling Team (PRT),team/uno-x-pro-cycling-team-2023,NO
+2023,202,ABRAHAMSEN Jonas,rider/jonas-abrahamsen,Uno-X Pro Cycling Team (PRT),team/uno-x-pro-cycling-team-2023,NO
+2023,203,CHARMIG Anthon,rider/anthon-charmig,Uno-X Pro Cycling Team (PRT),team/uno-x-pro-cycling-team-2023,DK
+2023,204,JOHANNESSEN Tobias Halland,rider/tobias-halland-johannessen,Uno-X Pro Cycling Team (PRT),team/uno-x-pro-cycling-team-2023,NO
+2023,205,TILLER Rasmus,rider/rasmus-tiller,Uno-X Pro Cycling Team (PRT),team/uno-x-pro-cycling-team-2023,NO
+2023,206,TRÆEN Torstein,rider/torstein-traeen,Uno-X Pro Cycling Team (PRT),team/uno-x-pro-cycling-team-2023,NO
+2023,207,WÆRENSKJOLD Søren,rider/soren-waerenskjold,Uno-X Pro Cycling Team (PRT),team/uno-x-pro-cycling-team-2023,NO
+2023,208,GREGAARD Jonas,rider/jonas-gregaard,Uno-X Pro Cycling Team (PRT),team/uno-x-pro-cycling-team-2023,DK
+2023,211,SAGAN Peter,rider/peter-sagan,TotalEnergies (PRT),team/totalenergies-2023,SK
+2023,212,BOASSON HAGEN Edvald,rider/edvald-boasson-hagen,TotalEnergies (PRT),team/totalenergies-2023,NO
+2023,213,BURGAUDEAU Mathieu,rider/mathieu-burgaudeau,TotalEnergies (PRT),team/totalenergies-2023,FR
+2023,214,CRAS Steff,rider/steff-cras,TotalEnergies (PRT),team/totalenergies-2023,BE
+2023,215,FERRON Valentin,rider/valentin-ferron,TotalEnergies (PRT),team/totalenergies-2023,FR
+2023,216,LATOUR Pierre,rider/pierre-latour,TotalEnergies (PRT),team/totalenergies-2023,FR
+2023,217,OSS Daniel,rider/daniel-oss,TotalEnergies (PRT),team/totalenergies-2023,IT
+2023,218,TURGIS Anthony,rider/anthony-turgis,TotalEnergies (PRT),team/totalenergies-2023,FR
