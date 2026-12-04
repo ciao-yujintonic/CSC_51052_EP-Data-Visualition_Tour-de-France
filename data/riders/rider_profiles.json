@@ -3427,5 +3427,203 @@
     "height": null,
     "weight": null,
     "image_url": "images/riders/td/dq/yves-lampaert-2026.jpeg"
+  },
+  "rider/albert-torres": {
+    "rider_url": "rider/albert-torres",
+    "name": "Albert Torres",
+    "nationality": "ES",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/kb/dq/albert-torres-2026.png"
+  },
+  "rider/alexander-krieger": {
+    "rider_url": "rider/alexander-krieger",
+    "name": "Alexander Krieger",
+    "nationality": "DE",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/be/alexander-krieger-2025-n2.jpg"
+  },
+  "rider/alexandr-riabushenko": {
+    "rider_url": "rider/alexandr-riabushenko",
+    "name": "Alexandr Riabushenko",
+    "nationality": "BY",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/fd/alexandr-riabushenko-2023.jpeg"
+  },
+  "rider/alexis-gougeard": {
+    "rider_url": "rider/alexis-gougeard",
+    "name": "Alexis Gougeard",
+    "nationality": "FR",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/dc/alexis-gougeard-2024.jpg"
+  },
+  "rider/alexis-vuillermoz": {
+    "rider_url": "rider/alexis-vuillermoz",
+    "name": "Alexis Vuillermoz",
+    "nationality": "FR",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/cd/alexis-vuillermoz-2024-n2.jpg"
+  },
+  "rider/amund-grondahl-jansen": {
+    "rider_url": "rider/amund-grondahl-jansen",
+    "name": "Amund Grøndahl Jansen",
+    "nationality": "NO",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/ae/amund-grondahl-jansen-2025.jpg"
+  },
+  "rider/andrea-bagioli": {
+    "rider_url": "rider/andrea-bagioli",
+    "name": "Andrea Bagioli",
+    "nationality": "IT",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/my/dq/andrea-bagioli-2026.jpg"
+  },
+  "rider/andrea-pasqualon": {
+    "rider_url": "rider/andrea-pasqualon",
+    "name": "Andrea Pasqualon",
+    "nationality": "IT",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/ce/andrea-pasqualon-2025.jpeg"
+  },
+  "rider/andreas-kron": {
+    "rider_url": "rider/andreas-kron",
+    "name": "Andreas Kron",
+    "nationality": "DK",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/dy/dq/andreas-kron-2026.jpg"
+  },
+  "rider/andrey-zeits": {
+    "rider_url": "rider/andrey-zeits",
+    "name": "Andrey Zeits",
+    "nationality": "KZ",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/ff/andrey-zeits-2023.jpeg"
+  },
+  "rider/antoine-duchesne": {
+    "rider_url": "rider/antoine-duchesne",
+    "name": "Antoine Duchesne",
+    "nationality": "CA",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/bb/antoine-duchesne-2022.jpeg"
+  },
+  "rider/bauke-mollema": {
+    "rider_url": "rider/bauke-mollema",
+    "name": "Bauke Mollema",
+    "nationality": "NL",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/my/dq/bauke-mollema-2026.jpg"
+  },
+  "rider/christopher-froome": {
+    "rider_url": "rider/christopher-froome",
+    "name": "Chris Froome",
+    "nationality": "GB",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/ba/christopher-froome-2025.jpg"
+  },
+  "rider/cyril-lemoine": {
+    "rider_url": "rider/cyril-lemoine",
+    "name": "Cyril Lemoine",
+    "nationality": "FR",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/bb/cyril-lemoine-2022.jpeg"
+  },
+  "rider/dmitriy-gruzdev": {
+    "rider_url": "rider/dmitriy-gruzdev",
+    "name": "Dmitriy Gruzdev",
+    "nationality": "KZ",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/ed/dmitriy-gruzdev-2024.jpg"
+  },
+  "rider/fabio-felline": {
+    "rider_url": "rider/fabio-felline",
+    "name": "Fabio Felline",
+    "nationality": "IT",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/ef/fabio-felline-2024.png"
+  },
+  "rider/florian-senechal": {
+    "rider_url": "rider/florian-senechal",
+    "name": "Florian Sénéchal",
+    "nationality": "FR",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/iq/dq/florian-senechal-2026.jpg"
+  },
+  "rider/franck-bonnamour": {
+    "rider_url": "rider/franck-bonnamour",
+    "name": "Franck Bonnamour",
+    "nationality": "FR",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/be/franck-bonnamour-2024.jpg"
+  },
+  "rider/geoffrey-bouchard": {
+    "rider_url": "rider/geoffrey-bouchard",
+    "name": "Geoffrey Bouchard",
+    "nationality": "FR",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/ux/dq/geoffrey-bouchard-2026.jpeg"
+  },
+  "rider/guillaume-van-keirsbulck": {
+    "rider_url": "rider/guillaume-van-keirsbulck",
+    "name": "Guillaume Van Keirsbulck",
+    "nationality": "BE",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/df/guillaume-van-keirsbulck-2023.jpeg"
+  },
+  "rider/guy-niv": {
+    "rider_url": "rider/guy-niv",
+    "name": "Guy Niv",
+    "nationality": "IL",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/cw/bd/guy-niv-2022.jpeg"
+  },
+  "rider/hugo-hofstetter": {
+    "rider_url": "rider/hugo-hofstetter",
+    "name": "Hugo Hofstetter",
+    "nationality": "FR",
+    "birthdate": null,
+    "height": null,
+    "weight": null,
+    "image_url": "images/riders/gu/dq/hugo-hofstetter-2026.jpeg"
   }
 }
