@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tour de France D3 Explorer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="vendor/d3.v7.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header><a href="./" class="brand"><span class="brand-mark"></span>Tour de France <b>D3 Explorer</b></a><span class="overview-label">Overview</span></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">ONE RACE. TWENTY-ONE PERSPECTIVES.</p><h1>The shape of the Tour <span id="heading-year">2025</span></h1><p class="intro">Trace the route. Compare the terrain. Explore each stage.</p></div><label class="year-label">Edition<select id="year-select" disabled aria-label="Edition"><option>2025</option></select></label></div>
+    <div class="filter-bar"><span class="filter-label">Stage type</span><div id="type-filters" role="group" aria-label="Filter by stage type"></div><span class="selection-key"><i></i>Selected stage</span></div>
+    <p id="status" role="status" aria-live="polite">Loading local data…</p>
+    <p id="type-note" class="data-note">Stage classifications are not available in the current datasets. No types are inferred from elevation.</p>
+    <div class="visualizations">
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="panel-heading"><div><h2 id="map-title">Geographic route</h2><p id="map-count">Loading routes…</p></div><button id="reset-map" type="button">Reset view</button></div>
+        <div class="map-container"><svg id="route-map" viewBox="0 0 760 640" aria-label="Tour stage routes and country map"></svg><p id="map-empty" hidden>No route data available.</p></div>
+        <div class="map-legend"><span><i class="start-symbol"></i>Start</span><span><i class="finish-symbol"></i>Finish</span><span><i class="transfer-symbol"></i>Transfer connection</span></div>
+        <p class="footnote">Dashed arrows connect consecutive stage endpoints; they are not actual transfer itineraries. Drag to pan, scroll to zoom.</p>
+      </section>
+      <section class="fingerprint-panel" aria-labelledby="fingerprint-title">
+        <div class="panel-heading"><div><h2 id="fingerprint-title">Stage fingerprints</h2><p>Elevation profiles · shared scales</p></div><span id="fingerprint-count"></span></div>
+        <p id="scale-note" class="scale-note"></p>
+        <div id="fingerprints" aria-label="Stage elevation profiles"></div>
+        <p id="empty-filter" hidden>No stages match this filter.</p>
+        <p class="footnote">X: cumulative distance from route coordinates (km). Y: recorded elevation (m). Gaps indicate missing elevation; distances are route-derived, not official race distances.</p>
+      </section>
+    </div>
+    <div id="selection" role="status" aria-live="polite">Hover to compare. Click a stage to keep it selected.</div>
+    <footer><span>TOUR DE FRANCE D3 EXPLORER</span><span>Local data · no inferred stage classifications</span></footer>
+  </main>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <noscript>Please enable JavaScript to view the visualizations.</noscript>
+</body>
+</html>
