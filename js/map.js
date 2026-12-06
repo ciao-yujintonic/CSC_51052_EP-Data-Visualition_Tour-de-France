@@ -1,33 +1,72 @@
 const d3 = window.d3;
-const width = 760;
-const height = 640;
-let root, projection, routeGroups, transfers, cityLabels, zoom;
+const L = window.L;
+let map, root, routeGroups, transfers, cityLabels, raceBounds, path;
 
-export function drawMap(countries, stages, color, interact) {
-  const svg = d3.select('#route-map');
-  svg.selectAll('*').remove();
+// Lab 09: all overlay positions use Leaflet's layer coordinate system.
+function projection(coordinates) {
+  const point = map.latLngToLayerPoint([coordinates[1], coordinates[0]]);
+  return [point.x, point.y];
+}
+
+function createMap() {
+  map = L.map('route-map', { zoomAnimation: false, worldCopyJump: true });
+  // Standard browser caching and Referer behavior; no prefetch or offline download.
+  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, minZoom: 2, detectRetina: false, keepBuffer: 0,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  let tileFailures = 0;
+  tiles.on('loading', () => { tileFailures = 0; });
+  tiles.on('tileerror', () => {
+    tileFailures++;
+    d3.select('#tile-status').property('hidden', false).text('Some map tiles could not load. Routes remain available.');
+  });
+  tiles.on('load', () => {
+    d3.select('#tile-status').property('hidden', tileFailures === 0);
+  });
+  map.setView([46.5, 2.5], 5);
+  // Leaflet manages this SVG's viewport as the map moves. D3 owns its marks.
+  L.svg().addTo(map);
+  const svg = d3.select(map.getPanes().overlayPane).select('svg');
+  // Keep full paths available during a drag; only the map container clips them.
+  svg.style('overflow', 'visible');
   svg.append('defs').append('marker').attr('id', 'transfer-arrow')
     .attr('viewBox', '0 0 8 8').attr('refX', 7).attr('refY', 4)
     .attr('markerWidth', 5).attr('markerHeight', 5).attr('orient', 'auto')
     .append('path').attr('d', 'M0,0 L8,4 L0,8').attr('fill', '#9aa2a8');
-  root = svg.append('g');
+  root = svg.select('g').append('g').attr('class', 'stage-overlay');
+  const transform = d3.geoTransform({ point: function(lon, lat) {
+    const point = map.latLngToLayerPoint([lat, lon]);
+    this.stream.point(point.x, point.y);
+  } });
+  path = d3.geoPath().projection(transform);
+  map.on('zoom viewreset moveend resize', redraw);
+  map.on('movestart zoomstart', () => d3.select('#tooltip').property('hidden', true));
+  new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(map.getContainer());
+}
+
+function redraw() {
+  if (!routeGroups) return;
+  routeGroups.selectAll('.route, .route-hit').attr('d', d => path(d.route));
+  routeGroups.select('circle').attr('cx', d => projection(d.first)[0]).attr('cy', d => projection(d.first)[1]);
+  routeGroups.select('rect').attr('x', d => projection(d.last)[0]-3).attr('y', d => projection(d.last)[1]-3);
+  transfers.attr('d', d => `M${projection(d.source.last)}L${projection(d.target.first)}`);
+  cityLabels.selectAll('text').attr('x', d => projection(d.point)[0]+7).attr('y', d => projection(d.point)[1]+d.offset);
+}
+
+export function drawMap(countries, stages, color, interact) {
+  // Retain the existing interface; do not duplicate OSM country boundaries.
+  if (!map) createMap();
+  root.selectAll('*').remove();
+  routeGroups = null;
   const available = stages.filter(d => d.route);
-  // Fit metropolitan France and route coordinates, not French overseas territories.
-  const france = countries.features.find(d => d.properties.ADMIN === 'France');
-  const mainland = france?.geometry.type === 'MultiPolygon'
-    ? france.geometry.coordinates.filter(p => p[0].every(c => c[0] > -10 && c[0] < 15 && c[1] > 40 && c[1] < 55)) : [];
-  const fitFeatures = available.map(d => d.route);
-  if (mainland.length) fitFeatures.push({ type: 'Feature', geometry: { type: 'MultiPolygon', coordinates: mainland } });
-  if (!fitFeatures.length) fitFeatures.push({ type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[-5, 42], [9, 51]] } });
-  projection = d3.geoMercator().fitExtent([[44, 35], [width-44, height-35]], { type: 'FeatureCollection', features: fitFeatures })
-    .clipExtent([[0, 0], [width, height]]);
-  const path = d3.geoPath().projection(projection);
-  root.append('g').attr('id', 'countries').selectAll('path').data(countries.features).enter().append('path')
-    .attr('class', 'country').attr('d', path);
-  const countryNames = countries.features.filter(d => ['France','Spain','Italy','Switzerland','Germany','Belgium','Luxembourg','Andorra','United Kingdom','Denmark'].includes(d.properties.ADMIN));
-  root.append('g').selectAll('text').data(countryNames).enter().append('text').attr('class', 'country-label')
-    .attr('transform', d => `translate(${projection([d.properties.LABEL_X, d.properties.LABEL_Y])})`)
-    .text(d => d.properties.NAME_EN || d.properties.NAME);
+  raceBounds = L.latLngBounds([]);
+  available.forEach(stage => {
+    const geometry = stage.route.geometry;
+    const segments = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates;
+    segments.forEach(segment => segment.forEach(point => raceBounds.extend([point[1], point[0]])));
+  });
+  resetMap();
   const connections = [];
   stages.forEach((stage, i) => {
     const next = stages[i+1];
@@ -52,8 +91,7 @@ export function drawMap(countries, stages, color, interact) {
   routeGroups.append('rect').attr('class', 'endpoint').attr('width', 6).attr('height', 6).attr('fill', d => color(d.type))
     .attr('x', d => projection(d.last)[0]-3).attr('y', d => projection(d.last)[1]-3);
   cityLabels = root.append('g').attr('id', 'city-labels');
-  zoom = d3.zoom().scaleExtent([1, 10]).on('zoom', event => root.attr('transform', event.transform));
-  svg.call(zoom).call(zoom.transform, d3.zoomIdentity);
+  redraw();
   d3.select('#map-empty').property('hidden', available.length > 0);
 }
 
@@ -83,4 +121,9 @@ export function updateMap(state, color, stages) {
     .attr('y', d => projection(d.point)[1]+d.offset).text(d => d.name);
 }
 
-export function resetMap() { d3.select('#route-map').call(zoom.transform, d3.zoomIdentity); }
+export function resetMap() {
+  if (!map) return;
+  map.invalidateSize({ pan: false });
+  if (raceBounds?.isValid()) map.fitBounds(raceBounds, { padding: [35, 35], maxZoom: 9, animate: false });
+  else map.setView([46.5, 2.5], 5);
+}

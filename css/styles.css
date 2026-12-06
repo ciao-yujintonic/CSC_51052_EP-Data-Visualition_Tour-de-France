@@ -36,7 +36,12 @@ h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.3px; }
 .panel-heading p, #fingerprint-count { font-size: 12px; color: var(--muted); margin: 0; }
 #reset-map { font-size: 12px; background: white; border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; }
 .map-container { position: relative; border: 1px solid var(--border); background: #f8fafb; border-radius: 5px; overflow: hidden; }
-#route-map { display: block; width: 100%; height: auto; touch-action: none; }
+#route-map { display: block; width: 100%; aspect-ratio: 760 / 640; height: auto; background: #eef2f3; z-index: 0; }
+#route-map .leaflet-tile-pane { filter: saturate(.55) contrast(.9) brightness(1.05); }
+#route-map .leaflet-control-attribution { font-size: 11px; background: rgba(255,255,255,.94); }
+#route-map .route-hit { pointer-events: stroke; }
+#route-map .route { pointer-events: none; }
+#tile-status { position: absolute; z-index: 500; top: 8px; right: 8px; max-width: 240px; padding: 8px 10px; margin: 0; background: #fff; color: #825034; font-size: 12px; pointer-events: none; }
 .country { fill: #e9ecee; stroke: #c9cfd2; stroke-width: .7; vector-effect: non-scaling-stroke; }
 .country-label { font-size: 11px; letter-spacing: 1.7px; fill: #949ca2; text-anchor: middle; pointer-events: none; }
 .route { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; cursor: pointer; }
@@ -61,7 +66,7 @@ h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.3px; }
 .profile-grid { stroke: #e7ebed; stroke-width: 1; }
 .profile-axis { font-size: 8px; fill: #7a858c; }
 .profile-empty { font-size: 10px; fill: #7a858c; }
-#map-empty { position: absolute; top: 45%; width: 100%; text-align: center; color: #657079; }
+#map-empty { z-index: 500; pointer-events: none; position: absolute; top: 45%; width: 100%; text-align: center; color: #657079; }
 #empty-filter { padding: 40px; text-align: center; color: var(--muted); }
 #selection { margin-top: 24px; padding: 15px 18px; background: #f7f8f9; border-left: 3px solid var(--yellow); font-size: 14px; line-height: 1.6; }
 footer { display: flex; justify-content: space-between; gap: 15px; padding: 25px 0; color: #859098; font-size: 10px; letter-spacing: 1px; }

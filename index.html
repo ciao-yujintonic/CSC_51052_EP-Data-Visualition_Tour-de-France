@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tour de France D3 Explorer</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="vendor/d3.v7.min.js"></script>
+  <script defer src="vendor/leaflet-1.9.4.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -18,7 +20,7 @@
     <div class="visualizations">
       <section class="map-panel" aria-labelledby="map-title">
         <div class="panel-heading"><div><h2 id="map-title">Geographic route</h2><p id="map-count">Loading routes…</p></div><button id="reset-map" type="button">Reset view</button></div>
-        <div class="map-container"><svg id="route-map" viewBox="0 0 760 640" aria-label="Tour stage routes and country map"></svg><p id="map-empty" hidden>No route data available.</p></div>
+        <div class="map-container"><div id="route-map" role="region" aria-label="Tour stage routes on OpenStreetMap"></div><p id="map-empty" hidden>No route data available.</p><p id="tile-status" role="status" hidden></p></div>
         <div class="map-legend"><span><i class="start-symbol"></i>Start</span><span><i class="finish-symbol"></i>Finish</span><span><i class="transfer-symbol"></i>Transfer connection</span></div>
         <p class="footnote">Dashed arrows connect consecutive stage endpoints; they are not actual transfer itineraries. Drag to pan, scroll to zoom.</p>
       </section>
