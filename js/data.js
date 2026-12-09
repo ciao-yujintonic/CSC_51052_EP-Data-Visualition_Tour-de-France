@@ -60,13 +60,13 @@ export async function loadStages(data, year) {
       let distance = 0;
       segments.forEach((segment, segmentIndex) => {
         // Never join separate track segments with an invented cycling segment.
-        if (segmentIndex) stage.profile.push({ distance, elevation: null });
+        if (segmentIndex) stage.profile.push({ distance, elevation: null, coord: null });
         segment.forEach((point, i) => {
           if (point[0] === null || point[1] === null || !Number.isFinite(point[0]) || !Number.isFinite(point[1]) || Math.abs(point[0]) > 180 || Math.abs(point[1]) > 90) throw new Error('Invalid route coordinate');
           if (i) distance += d3.geoDistance(segment[i-1], point) * 6371.0088;
           const elevation = numberOrNull(point[2]);
           if (elevation === null) stage.missingElevation++;
-          stage.profile.push({ distance, elevation });
+          stage.profile.push({ distance, elevation, coord: [point[0], point[1]] });
         });
       });
       stage.route = { type: 'Feature', properties: { stageId: stage.id }, geometry: { type: 'MultiLineString', coordinates: segments.map(segment => segment.map(point => point.slice(0, 2))) } };

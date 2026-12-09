@@ -4,6 +4,18 @@ A buildless D3.js Overview with a geographic route map, stage elevation fingerpr
 and linked stage selection. Starts with the 2025 edition. Application text and code
 comments are in English.
 
+## Mapbox token
+
+Create `js/config.local.js` (it is gitignored, so each person uses their own token):
+
+```js
+export const MAPBOX_TOKEN = 'pk.your-public-token';
+```
+
+Use a **public** token (starts with `pk.`) from account.mapbox.com, ideally URL-restricted
+to `http://localhost:8000`. With no file, an invalid token, or no network access to Mapbox,
+the app falls back to Leaflet/OpenStreetMap and logs why in the console.
+
 ## Run locally
 
 From this directory:
@@ -16,15 +28,46 @@ Open http://127.0.0.1:8000. Use an HTTP server rather than opening index.html di
 D3 7.9.0 is included in `vendor/d3.v7.min.js`; no npm install or build is required.
 Stop the server with Ctrl+C.
 
+## Structure
+
+The app is a **shell**: a persistent map on the left and a swappable pane on the
+right. Pages change the pane and move the map camera; the map is never rebuilt.
+Every screen has a URL (hash router), so the back button and shared links work.
+
+| URL | Page | Layout |
+|---|---|---|
+| `#/overview/2025` | Overview: year, type filters, fingerprint grid | map + pane |
+| `#/stage/2025/14` | Stage page: map flies to the stage | map + pane |
+| `#/team/<team-id>` | Team page | full width, map hidden |
+| any URL + `?rider=<rider-id>` | Rider drawer over the current page | drawer |
+
+Clicking a fingerprint card or a route on the map opens its stage page.
+
 ## Files
 
-- `index.html`: year selector, filters, map and fingerprints; no GC table or sidebars.
-- `css/styles.css`: responsive layout and chart styling.
+- `index.html`: the shell (header with breadcrumb, map section, `#pane`, `#drawer`).
+- `css/styles.css`: shell layout, breadcrumb, pane, drawer, responsive rules.
+- `js/app.js`: boot, route dispatch, breadcrumb. Views are mounted into `#pane`.
+- `js/router.js`: hash parsing, link builders (`hrefStage`, `hrefTeam`, ...), `setQuery`.
+- `js/shell.js`: shared context (`ctx`), `ensureYear`, `interact` (hover and click), colours.
+- `js/state.js`: year, selected and hovered stage, type filter, selected rider.
+- `js/views/overview.js`, `stage.js`, `team.js`: one file per page. A view exports
+  `{ id, mode, crumbs(params), mount(pane, params, isCurrent), unmount() }`.
+  `mode` is `'map'` (map + pane) or `'page'` (full width). `stage.js` and `team.js`
+  are skeletons with dashed placeholders to replace.
+- `js/views/profile.js`: stage elevation profile (axes, hover and keyboard cursor, readout
+  with approximate grade). The cursor also drops a marker on the map via `setProfileMarker`.
+- `js/drawer.js`: rider drawer (stub content), opened by `?rider=`, closed by Esc or the button.
 - `js/data.js`: read-only loading, GPX/GeoJSON parsing, distance and elevation extraction.
-- `js/map.js`: one Mercator projection for country polygons, routes, endpoints and transfers.
-- `js/app.js`: shared fingerprint scales, data binding, filters, tooltips and linked events.
-- `js/state.js`: year, selected stage, hovered stage and type-filter state.
+- `js/map.js`: map facade. Picks the engine at start-up and re-exports `drawMap`,
+  `updateMap`, `focusStage`, `resetMap`. Views only ever import from here.
+- `js/map-mapbox.js`: Mapbox GL backend (3D terrain, hillshade, tilted camera, animated fly-to).
+- `js/map-leaflet.js`: Leaflet + D3 overlay backend, used when there is no valid token.
+- `js/config.local.js`: **gitignored**, holds your public Mapbox token (see below).
 - `js/route-files.json`: existing route paths, grouped by edition and stage code.
+
+To add a page: create `js/views/<name>.js`, add a route in `resolve()` in `js/app.js`,
+and a link builder in `js/router.js`.
 
 ## Existing data and limitations
 
@@ -60,9 +103,17 @@ Stop the server with Ctrl+C.
 ## Interaction
 
 Hover or keyboard-focus a fingerprint or map route to highlight both linked views.
-Click either to select a stage; selection is yellow. Filters hide nonmatching stages
-in both views but retain the selected stage ID, even when hidden. Changing edition
-clears the stage selection. Drag/scroll the map to pan/zoom; Reset view resets zoom.
+Click either to open the stage page, which shows the elevation profile; hover it (or focus it
+and use the arrow keys, Home and End) to move a marker along the route on the map. The map zooms to that stage and dims the
+others. Use the breadcrumb or "Back to overview" to return. Filters hide nonmatching
+stages in both views. Drag/scroll the map to pan/zoom; Reset view re-fits it. The map
+camera flies between pages with Mapbox (stage pages tilt the terrain and face the finish;
+set `FACE_DIRECTION = false` in `js/map-mapbox.js` to keep north up). The Leaflet fallback
+jumps instead. The Mapbox style is `outdoors-v12` with roads, transit and points of interest
+hidden (see `CLUTTER` in `js/map-mapbox.js`), plus extra hillshade and 1.8x terrain
+exaggeration. The overview is tilted 40 degrees so relief reads; the "3D relief" button
+flattens it for comparing routes. With Mapbox, tilt and rotate with right-drag or Ctrl-drag. Map routes are
+clickable but not keyboard-focusable; use the fingerprint cards for keyboard access.
 
 ## Lab patterns reused
 
