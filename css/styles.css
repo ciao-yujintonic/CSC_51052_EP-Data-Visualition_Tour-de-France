@@ -96,6 +96,23 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 .stage-nav .disabled { color: #b4bbc0; }
 .profile-card { border: 1px solid var(--border); border-radius: 5px; padding: 16px 16px 6px; margin: 0 0 14px; }
 .profile-card h2 { margin: 0 0 6px; }
+.results { border: 1px solid var(--border); border-radius: 5px; padding: 16px; margin: 0 0 14px; }
+.results h2 { margin: 0 0 8px; }
+.results a, .details a, .roster a { color: #1f6b8a; text-decoration: none; }
+.results a:hover, .details a:hover, .roster a:hover { text-decoration: underline; }
+.winner { display: flex; flex-direction: column; gap: 3px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.winner strong { font-size: 20px; }
+.jerseys, .details { margin: 0; display: grid; gap: 8px; }
+.jerseys div, .details div { display: flex; justify-content: space-between; gap: 12px; }
+.jerseys dt, .details dt { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.jerseys dd, .details dd { margin: 0; text-align: right; font-weight: 600; }
+.jersey { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #0004; background: #fff; }
+.jersey.yellow { background: #f5cc12; }
+.jersey.green { background: #2f9e57; }
+.jersey.polka { background: radial-gradient(circle, #d6332a 38%, #fff 42%) 0 0 / 5px 5px; }
+.roster { list-style: none; padding: 0; max-width: 480px; }
+.roster li { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.roster span { width: 32px; color: var(--muted); }
 .profile-readout { min-height: 20px; margin: 10px 0 6px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #stage-profile { min-height: 230px; }
 .pf { display: block; max-width: 100%; overflow: visible; }

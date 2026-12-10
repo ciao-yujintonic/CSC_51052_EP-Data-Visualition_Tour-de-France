@@ -64,7 +64,10 @@ Clicking a fingerprint card or a route on the map opens its stage page.
 - `js/map-mapbox.js`: Mapbox GL backend (3D terrain, hillshade, tilted camera, animated fly-to).
 - `js/map-leaflet.js`: Leaflet + D3 overlay backend, used when there is no valid token.
 - `js/config.local.js`: **gitignored**, holds your public Mapbox token (see below).
-- `js/route-files.json`: existing route paths, grouped by edition and stage code.
+- `js/route-files.json`: route paths by edition and stage code (written by the script below).
+- `scripts/build_routes.py`: converts the GPX files into the JSON routes in
+  `data/processed/routes/` that the app loads. Run `python3 scripts/build_routes.py`
+  after adding or changing a GPX file.
 
 To add a page: create `js/views/<name>.js`, add a route in `resolve()` in `js/app.js`,
 and a link builder in `js/router.js`.
@@ -72,12 +75,11 @@ and a link builder in `js/router.js`.
 ## Existing data and limitations
 
 - Country polygons: `data/geography/countries.geojson`, used directly without downloads.
-- Stage locations: `data/raw/TDF_Stages_History.csv`, read only. Conflicting location
-  records (2022 stage 1) are shown as unavailable rather than arbitrarily resolved.
-- Routes: 105 GPX files, 21 per edition from 2022 through 2026. There are no separate
-  stage GeoJSON files in the current checkout. GPX tracks are converted to GeoJSON
-  **in memory**, preserving segment boundaries. The same loader accepts a stage
-  GeoJSON path in the route index (LineString/MultiLineString).
+- Stage locations and results: `data/raw/TDF_Stages_History.csv`, read only. Stage 1
+  of 2022 has conflicting rows; see `docs/data-notes.md` for how they are resolved.
+- Routes: 105 GPX files, 21 per edition from 2022 through 2026. The app loads the
+  GeoJSON copies in `data/processed/routes/`, which keep every point and the segment
+  boundaries.
 - All routes contain elevation samples. Missing elevations: 419 in 2022, 4 in 2023,
   778 in 2024, 268 in 2025, and 0 in 2026. The area generator breaks at missing
   elevations and between track segments; it does not interpolate these gaps.

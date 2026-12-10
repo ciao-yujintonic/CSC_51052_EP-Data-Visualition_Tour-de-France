@@ -1,14 +1,10 @@
 // Stage page. The persistent map flies to the stage; this pane holds its details.
-// Done: facts, elevation profile (views/profile.js, linked to the map).
-// To do (Stage Detail work package):
-//   - Stage winner and jersey holders (yellow, green, polka-dot, white) after this
-//     stage, from TDF_Stages_History.csv. Winners and holders link to the rider drawer
-//     (?rider=<id>) and the team page, which needs the canonical rider id first.
-//   - Stage results (top 5 with times) are NOT in the data; only the winner is.
+// Facts, winner and jersey holders, elevation profile (views/profile.js, linked to
+// the map). The data has no stage results beyond the winner.
 import { ctx, ensureYear, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
-import { hrefOverview, hrefStage } from '../router.js';
+import { hrefOverview, hrefStage, hrefTeam } from '../router.js';
 import { drawProfile, profileStats } from './profile.js';
 
 let profile = null;
@@ -21,6 +17,21 @@ export const crumbs = ({ year, code }) => [
   { label: `Overview ${year}`, href: hrefOverview(year) },
   { label: `Stage ${code}` }
 ];
+
+const JERSEYS = [['yellow', 'Yellow'], ['green', 'Green'], ['polka', 'Polka-dot'], ['white', 'White']];
+
+function results(stage) {
+  const r = stage.result;
+  if (!r) return '';
+  const rider = p => !p ? '—' : p.id ? `<a href="${hrefStage(stage.year, stage.code, { rider: p.id })}">${esc(p.name)}</a>` : esc(p.name);
+  const team = t => !t ? '' : t.id ? `<a href="${hrefTeam(t.id)}">${esc(t.name)}</a>` : esc(t.name);
+  const winner = r.winner ? `<strong>${rider(r.winner)}</strong><span>${team(r.team)}</span>` : `<strong>${team(r.team) || '—'}</strong>`;
+  return `<section class="results" aria-label="Winner and jerseys">
+    <div class="winner"><h2>Stage winner</h2>${winner}</div>
+    <h2>Jerseys after the stage</h2>
+    <dl class="jerseys">${JERSEYS.map(([key, label]) => `<div><dt><i class="jersey ${key}"></i>${label}</dt><dd>${rider(r[key])}</dd></div>`).join('')}</dl>
+  </section>`;
+}
 
 export async function mount(pane, { year, code }, isCurrent) {
   state.selectedStageId = null;
@@ -59,6 +70,8 @@ export async function mount(pane, { year, code }, isCurrent) {
       <div><dt>Lowest point</dt><dd>${stats ? fmt(stats.min) + ' m' : 'n/a'}</dd></div>
     </dl>
     <nav class="stage-nav" aria-label="Neighbouring stages">${link(prev, `← Stage ${prev?.code ?? ''}`)}${link(next, `Stage ${next?.code ?? ''} →`)}</nav>
+
+    ${results(stage)}
 
     <section class="profile-card" aria-labelledby="profile-title">
       <h2 id="profile-title">Elevation profile</h2>

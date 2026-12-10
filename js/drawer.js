@@ -1,17 +1,19 @@
 // Rider drawer. Non-modal: the map and the page behind it stay usable.
-// Opened by clicking a rider name (stage winner, jersey holder, GC table), which
-// sets ?rider=<id>; those links do not exist yet. Planned content (Rider work package):
-//   - details: photo, nationality, team (rider_profiles.json; age/height/weight are empty)
+// Opened by clicking a rider name (stage winner, jersey holder), which sets
+// ?rider=<id>. Shows nationality and team; still to do (no photos in the repo,
+// age/height/weight are empty):
 //   - GC history by year (TDF_Riders_History.csv, rider_tdf_history.csv)
 //   - jerseys and stage wins (TDF_Stages_History.csv; needs the canonical rider id)
 import { state } from './state.js';
 import { setQuery } from './router.js';
-import { esc } from './shell.js';
+import { ctx, esc } from './shell.js';
+import { hrefTeam } from './router.js';
 
 const drawer = () => document.getElementById('drawer');
 let returnFocus = null;
 
-const prettify = id => id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+const countries = new Intl.DisplayNames(['en'], { type: 'region' });
+const country = code => /^[A-Z]{2}$/.test(code) ? countries.of(code) : code;
 
 export function initDrawer() {
   document.addEventListener('keydown', event => {
@@ -36,9 +38,13 @@ export function syncDrawer(riderId) {
   }
   if (el.hidden) returnFocus = document.activeElement;
   state.selectedRiderId = riderId;
+  const rider = ctx.data.index.rider(riderId, ctx.year);
   el.innerHTML = `
-    <div class="drawer-head"><h2>${esc(prettify(riderId))}</h2><button class="drawer-close" type="button" aria-label="Close rider panel">✕</button></div>
-    <div class="drawer-body"></div>`;
+    <div class="drawer-head"><h2>${esc(rider?.name ?? 'Unknown rider')}</h2><button class="drawer-close" type="button" aria-label="Close rider panel">✕</button></div>
+    <div class="drawer-body">${rider ? `<dl class="details">
+      <div><dt>Nationality</dt><dd>${esc(country(rider.nationality))}</dd></div>
+      <div><dt>Team in ${rider.year}</dt><dd><a href="${hrefTeam(rider.teamId)}">${esc(rider.teamName)}</a></dd></div>
+    </dl>` : ''}</div>`;
   el.hidden = false;
   el.querySelector('.drawer-close').focus();
 }

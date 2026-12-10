@@ -1,3 +1,5 @@
+import { buildIndex, stageResult } from './riders.js';
+
 const d3 = window.d3;
 
 export function numberOrNull(value) {
@@ -12,12 +14,13 @@ export function normalizeType(value) {
 
 export async function loadData() {
   const errors = [];
-  const [metadata, files, countries] = await Promise.all([
+  const [metadata, files, countries, startlists] = await Promise.all([
     d3.csv('data/raw/TDF_Stages_History.csv').catch(() => { errors.push('Stage metadata could not be loaded.'); return []; }),
     d3.json('js/route-files.json'),
-    d3.json('data/geography/countries.geojson').catch(() => { errors.push('Country map could not be loaded.'); return { features: [] }; })
+    d3.json('data/geography/countries.geojson').catch(() => { errors.push('Country map could not be loaded.'); return { features: [] }; }),
+    d3.csv('data/riders/pcs_startlists.csv').catch(() => { errors.push('Rider list could not be loaded.'); return []; })
   ]);
-  return { metadata, files, countries, errors, years: Object.keys(files).map(Number).sort(d3.ascending) };
+  return { metadata, files, countries, index: buildIndex(startlists), errors, years: Object.keys(files).map(Number).sort(d3.ascending) };
 }
 
 export async function loadStages(data, year) {
@@ -25,13 +28,16 @@ export async function loadStages(data, year) {
   const files = data.files[year] || {};
   const codes = [...new Set([...groups.keys(), ...Object.keys(files)])].sort((a,b) => a.localeCompare(b, undefined, { numeric: true }));
   return Promise.all(codes.map(async code => {
-    const rows = groups.get(code) || [];
+    // 2022 stage 1 has four rows: two are labelled "Transfert", and the second real one
+    // repeats stage 2's jerseys. Drop the former and read results from the first.
+    const rows = (groups.get(code) || []).filter(d => d.Start !== 'Transfert');
     const starts = [...new Set(rows.map(d => d.Start).filter(Boolean))];
     const finishes = [...new Set(rows.map(d => d.End).filter(Boolean))];
     const stage = { id: `tdf-${year}-${code}`, code, year, type: 'Unknown',
       start: starts.length === 1 ? starts[0] : 'Location unavailable',
       finish: finishes.length === 1 ? finishes[0] : 'Location unavailable',
       metadataConflict: starts.length > 1 || finishes.length > 1,
+      result: rows.length ? stageResult(rows[0], year, data.index) : null,
       route: null, profile: [], distance: null, missingElevation: 0, routeStatus: 'missing' };
     if (!files[code]) return stage;
     try {
