@@ -1,11 +1,12 @@
 // Stage page. The persistent map flies to the stage; this pane holds its details.
-// Facts, winner and jersey holders, elevation profile (views/profile.js, linked to
-// the map). The data has no stage results beyond the winner.
+// Facts, winner and jersey holders, top 10 (collected from Wikipedia), elevation
+// profile (views/profile.js, linked to the map).
 import { ctx, ensureYear, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
 import { hrefOverview, hrefStage, hrefTeam } from '../router.js';
 import { drawProfile, profileStats } from './profile.js';
+import { credit } from '../riders.js';
 
 let profile = null;
 
@@ -30,6 +31,17 @@ function results(stage) {
     <div class="winner"><h2>Stage winner</h2>${winner}</div>
     <h2>Jerseys after the stage</h2>
     <dl class="jerseys">${JERSEYS.map(([key, label]) => `<div><dt><i class="jersey ${key}"></i>${label}</dt><dd>${rider(r[key])}</dd></div>`).join('')}</dl>
+  </section>`;
+}
+
+function topTen(stage) {
+  const top = ctx.data.top10.get(`${stage.year}-${stage.code}`);
+  if (!top?.rows.length) return '';
+  const name = r => r.id ? `<a href="${hrefStage(stage.year, stage.code, { rider: r.id })}">${esc(r.name)}</a>` : esc(r.name);
+  return `<section class="results" aria-labelledby="top-title">
+    <h2 id="top-title">Top 10</h2>
+    <ol class="top-ten">${top.rows.map(r => `<li><b>${r.rank}</b><span>${name(r)}</span><time>${esc(r.time)}</time></li>`).join('')}</ol>
+    ${credit(top.url)}
   </section>`;
 }
 
@@ -72,6 +84,7 @@ export async function mount(pane, { year, code }, isCurrent) {
     <nav class="stage-nav" aria-label="Neighbouring stages">${link(prev, `← Stage ${prev?.code ?? ''}`)}${link(next, `Stage ${next?.code ?? ''} →`)}</nav>
 
     ${results(stage)}
+    ${topTen(stage)}
 
     <section class="profile-card" aria-labelledby="profile-title">
       <h2 id="profile-title">Elevation profile</h2>

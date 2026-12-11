@@ -29,7 +29,9 @@ and all 105 team references match.
 - **2022 stage 1** has four CSV rows. Two are labelled "Transfert"; the other two differ
   in jerseys, and the second repeats stage 2's. The app drops "Transfert" rows and uses
   the first remaining one. Worth checking against an official source.
-- **No stage results** beyond the winner (no top 5, no times).
+- **Stage results** are only the top 10, collected from Wikipedia by
+  `scripts/build_results.py` (CC BY-SA 4.0, must be credited). All individual winners
+  match the stage file. 2026 stage 1 is a team time trial and has no rider rows.
 - **No stage type** column.
 - **No age, height or weight**: those fields are all empty.
 - **No rider photos**: `rider_profiles.json` has image paths, but the files are not in the repo.

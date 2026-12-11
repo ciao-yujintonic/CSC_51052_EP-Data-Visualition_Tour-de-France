@@ -65,6 +65,9 @@ Clicking a fingerprint card or a route on the map opens its stage page.
 - `js/map-leaflet.js`: Leaflet + D3 overlay backend, used when there is no valid token.
 - `js/config.local.js`: **gitignored**, holds your public Mapbox token (see below).
 - `js/route-files.json`: route paths by edition and stage code (written by the script below).
+- `scripts/build_results.py`: collects each stage's top 10 from Wikipedia (CC BY-SA 4.0) into
+  `data/processed/stage_results.json`.
+- `js/photos.js`: rider photos from Wikimedia Commons, looked up in the browser (needs network).
 - `scripts/build_routes.py`: converts the GPX files into the JSON routes in
   `data/processed/routes/` that the app loads. Run `python3 scripts/build_routes.py`
   after adding or changing a GPX file.

@@ -1,4 +1,4 @@
-import { buildIndex, stageResult } from './riders.js';
+import { buildIndex, stageResult, allResults } from './riders.js';
 
 const d3 = window.d3;
 
@@ -14,13 +14,24 @@ export function normalizeType(value) {
 
 export async function loadData() {
   const errors = [];
-  const [metadata, files, countries, startlists] = await Promise.all([
+  const [metadata, files, countries, startlists, history, collected] = await Promise.all([
     d3.csv('data/raw/TDF_Stages_History.csv').catch(() => { errors.push('Stage metadata could not be loaded.'); return []; }),
     d3.json('js/route-files.json'),
     d3.json('data/geography/countries.geojson').catch(() => { errors.push('Country map could not be loaded.'); return { features: [] }; }),
-    d3.csv('data/riders/pcs_startlists.csv').catch(() => { errors.push('Rider list could not be loaded.'); return []; })
+    d3.csv('data/riders/pcs_startlists.csv').catch(() => { errors.push('Rider list could not be loaded.'); return []; }),
+    d3.csv('data/riders/rider_tdf_history.csv').catch(() => { errors.push('Rider history could not be loaded.'); return []; }),
+    d3.json('data/processed/stage_results.json').catch(() => { errors.push('Stage results could not be loaded.'); return { stages: [] }; })
   ]);
-  return { metadata, files, countries, index: buildIndex(startlists), errors, years: Object.keys(files).map(Number).sort(d3.ascending) };
+  const index = buildIndex(startlists);
+  // GC history per rider id, oldest first. rank is null when there is no final GC row.
+  const gc = d3.group(history.map(d => ({ id: d.rider_url.split('/').pop(), year: +d.year, rank: numberOrNull(d.gc_rank) }))
+    .sort((a, b) => a.year - b.year), d => d.id);
+  // Top 10 per stage (scripts/build_results.py), keyed "year-stage". Team time trials have no riders.
+  const top10 = new Map(collected.stages.map(s => [`${s.year}-${s.stage}`, {
+    year: s.year, code: String(s.stage), url: s.url,
+    rows: s.results.filter(r => r.name).map(r => ({ ...r, id: index.riderId(r.name, s.year) }))
+  }]));
+  return { metadata, files, countries, index, gc, top10, results: allResults(metadata, index), errors, years: Object.keys(files).map(Number).sort(d3.ascending) };
 }
 
 export async function loadStages(data, year) {
