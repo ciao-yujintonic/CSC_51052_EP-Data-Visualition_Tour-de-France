@@ -6,22 +6,27 @@ export function numberOrNull(value) {
   return value == null || String(value).trim() === '' || !Number.isFinite(+value) ? null : +value;
 }
 
-// The current stage CSV has no stage-type column. Keep unknown values explicit.
+// Stage types are loaded from the processed classification file. Keep unknown values explicit.
 export function normalizeType(value) {
-  const types = { flat: 'Flat', hilly: 'Hilly', mountain: 'Mountain', mountainous: 'Mountain', itt: 'ITT', 'individual time trial': 'ITT' };
+  const types = { flat: 'Flat', hilly: 'Hilly', mountain: 'Mountain', mountainous: 'Mountain', itt: 'ITT', 'individual time trial': 'ITT', 'mountain time trial': 'ITT', ttt: 'TTT', 'team time trial': 'TTT' };
   return types[String(value || '').trim().toLowerCase()] || 'Unknown';
 }
 
 export async function loadData() {
   const errors = [];
-  const [metadata, files, countries, startlists, history, collected] = await Promise.all([
+  const [metadata, files, countries, startlists, history, collected, typeRows] = await Promise.all([
     d3.csv('data/raw/TDF_Stages_History.csv').catch(() => { errors.push('Stage metadata could not be loaded.'); return []; }),
     d3.json('js/route-files.json'),
     d3.json('data/geography/countries.geojson').catch(() => { errors.push('Country map could not be loaded.'); return { features: [] }; }),
     d3.csv('data/riders/pcs_startlists.csv').catch(() => { errors.push('Rider list could not be loaded.'); return []; }),
     d3.csv('data/riders/rider_tdf_history.csv').catch(() => { errors.push('Rider history could not be loaded.'); return []; }),
-    d3.json('data/processed/stage_results.json').catch(() => { errors.push('Stage results could not be loaded.'); return { stages: [] }; })
+    d3.json('data/processed/stage_results.json').catch(() => { errors.push('Stage results could not be loaded.'); return { stages: [] }; }),
+    d3.csv('data/processed/stage_types.csv').catch(() => [])
   ]);
+  const stageTypes = new Map(typeRows.map(d => [`${d.Year}-${d.Stage}`, normalizeType(d.StageType)]));
+  for (const stage of collected.stages || []) {
+    if (stage.stage_type) stageTypes.set(`${stage.year}-${stage.stage}`, normalizeType(stage.stage_type));
+  }
   const index = buildIndex(startlists);
   // GC history per rider id, oldest first. rank is null when there is no final GC row.
   const gc = d3.group(history.map(d => ({ id: d.rider_url.split('/').pop(), year: +d.year, rank: numberOrNull(d.gc_rank) }))
@@ -31,7 +36,7 @@ export async function loadData() {
     year: s.year, code: String(s.stage), url: s.url,
     rows: s.results.filter(r => r.name).map(r => ({ ...r, id: index.riderId(r.name, s.year) }))
   }]));
-  return { metadata, files, countries, index, gc, top10, results: allResults(metadata, index), errors, years: Object.keys(files).map(Number).sort(d3.ascending) };
+  return { metadata, files, countries, index, gc, top10, stageTypes, results: allResults(metadata, index, stageTypes), errors, years: Object.keys(files).map(Number).sort(d3.ascending) };
 }
 
 export async function loadStages(data, year) {
@@ -44,7 +49,7 @@ export async function loadStages(data, year) {
     const rows = (groups.get(code) || []).filter(d => d.Start !== 'Transfert');
     const starts = [...new Set(rows.map(d => d.Start).filter(Boolean))];
     const finishes = [...new Set(rows.map(d => d.End).filter(Boolean))];
-    const stage = { id: `tdf-${year}-${code}`, code, year, type: 'Unknown',
+    const stage = { id: `tdf-${year}-${code}`, code, year, type: data.stageTypes.get(`${year}-${code}`) || 'Unknown',
       start: starts.length === 1 ? starts[0] : 'Location unavailable',
       finish: finishes.length === 1 ? finishes[0] : 'Location unavailable',
       metadataConflict: starts.length > 1 || finishes.length > 1,

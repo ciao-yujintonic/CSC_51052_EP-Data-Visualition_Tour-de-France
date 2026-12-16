@@ -86,13 +86,13 @@ export const credit = url => `<p class="credit">Results: <a href="${url}" target
 
 // One entry per stage for the editions we have startlists for (2022 on), used to
 // collect a rider's wins and jerseys. Duplicate rows are handled as in loadStages.
-export function allResults(metadata, index) {
+export function allResults(metadata, index, stageTypes = new Map()) {
   const seen = new Map();
   for (const row of metadata) {
     const year = +row.Year, code = row.Stages;
     const key = `${year}-${code}`;
     if (year < 2022 || row.Start === 'Transfert' || seen.has(key)) continue;
-    seen.set(key, { year, code, ...stageResult(row, year, index) });
+    seen.set(key, { year, code, type: stageTypes.get(key) || 'Unknown', ...stageResult(row, year, index) });
   }
   return [...seen.values()].sort((a, b) => a.year - b.year || a.code - b.code);
 }

@@ -15,9 +15,9 @@ export const ctx = {
   request: 0,
   // The active view sets this; it is called whenever hover state changes.
   refresh: () => {},
-  types: ['All', 'Flat', 'Hilly', 'Mountain', 'ITT', 'Unknown'],
-  color: d3.scaleOrdinal().domain(['Flat', 'Hilly', 'Mountain', 'ITT', 'Unknown'])
-    .range(['#519c8b', '#c18e50', '#946a97', '#558aad', '#617887'])
+  types: ['All', 'Flat', 'Hilly', 'Mountain', 'ITT', 'TTT', 'Unknown'],
+  color: d3.scaleOrdinal().domain(['Flat', 'Hilly', 'Mountain', 'ITT', 'TTT', 'Unknown'])
+    .range(['#519c8b', '#c18e50', '#946a97', '#558aad', '#aa6d4f', '#617887'])
 };
 
 export const esc = value => String(value ?? '').replace(/[&<>"']/g,

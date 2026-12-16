@@ -46,12 +46,16 @@ function drawHistory(node, rows) {
 function achievements(riderId) {
   const link = r => `<a href="${hrefStage(r.year, r.code, { rider: riderId })}">${r.year} · stage ${esc(r.code)}</a>`;
   const wins = ctx.data.results.filter(r => r.winner?.id === riderId);
+  const winsByType = [...window.d3.rollup(wins, values => values.length, r => r.type)]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const jerseys = JERSEYS
     .map(([key, label]) => ({ key, label, days: ctx.data.results.filter(r => r[key]?.id === riderId).length }))
     .filter(j => j.days);
   return `
     <h3>Stage wins since 2022: ${wins.length}</h3>
     ${wins.length ? `<ul class="wins">${wins.map(r => `<li>${link(r)}</li>`).join('')}</ul>` : ''}
+    ${winsByType.length ? `<h3>Stage wins by stage type</h3>
+      <dl class="details">${winsByType.map(([type, count]) => `<div><dt>${esc(type)}</dt><dd>${count}</dd></div>`).join('')}</dl>` : ''}
     ${jerseys.length ? `<h3>Days in a jersey since 2022</h3>
       <dl class="details">${jerseys.map(j => `<div><dt><i class="jersey ${j.key}"></i>${j.label}</dt><dd>${j.days}</dd></div>`).join('')}</dl>` : ''}`;
 }

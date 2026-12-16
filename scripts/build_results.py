@@ -1,4 +1,4 @@
-"""Collect the top 10 of every stage (2022-2026) from Wikipedia.
+"""Collect stage results and stage types (2022-2026) from Wikipedia.
 
     python3 scripts/build_results.py
 
@@ -19,6 +19,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent.parent
 YEARS = range(2022, 2027)
 PAGES = ("Stage_1_to_Stage_11", "Stage_12_to_Stage_21")
+TYPE_RE = re.compile(r"\|\s*(\d{1,2})\s*\|\|.*?(?:'''|\[\[)?(Flat stage|Hilly stage|Medium-mountain stage|Mountain stage|Individual time trial|Mountain time trial|Team time trial)", re.I)
 
 
 def fetch(title):
@@ -87,6 +88,25 @@ def stage_tables(text):
             rows.append({"rank": int(cells[1]), "name": rider_name(cells[2]), "time": clock})
 
 
+def stage_types(text):
+    """Read the published stage-characteristics table from a Tour article."""
+    found = {}
+    for match in TYPE_RE.finditer(text):
+        raw = match.group(2).lower()
+        if "team time" in raw:
+            kind = "TTT"
+        elif "time trial" in raw:
+            kind = "ITT"
+        elif "mountain" in raw:
+            kind = "Mountain"
+        elif "hilly" in raw:
+            kind = "Hilly"
+        else:
+            kind = "Flat"
+        found[int(match.group(1))] = kind
+    return found
+
+
 def words(text):
     text = text.lower().translate(str.maketrans({"ø": "o", "ł": "l", "đ": "d", "æ": "ae", "ß": "ss"}))
     return set(re.findall(r"[a-z]+", unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()))
@@ -106,11 +126,12 @@ def main():
     stages = []
     for year in YEARS:
         found = {}
+        types = stage_types(fetch(f"{year}_Tour_de_France"))
         for page in PAGES:
             title = f"{year}_Tour_de_France,_{page}"
             for stage, rows in stage_tables(fetch(title)):
                 if rows and stage not in found:
-                    found[stage] = {"year": year, "stage": stage,
+                    found[stage] = {"year": year, "stage": stage, "stage_type": types.get(stage, "Unknown"),
                                     "url": f"https://en.wikipedia.org/wiki/{title}", "results": rows}
             time.sleep(1)
         stages += [found[s] for s in sorted(found)]

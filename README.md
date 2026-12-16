@@ -92,11 +92,12 @@ and a link builder in `js/router.js`.
 - All profiles share distance and elevation domains within the selected edition.
   Domains are calculated before filtering, so filters cannot distort comparison.
   Changing editions recalculates both domains; the scale note displays their ranges.
-- There is **no stage type field** in the existing stage CSV or GPX tracks. Every
-  stage is Unknown, rendered in blue-gray. Flat/Hilly/Mountain/ITT filters remain
-  visible but disabled with an explanation. No classification is inferred. If a
-  future stage GeoJSON supplies `properties.stage_type`, the loader accepts explicit
-  Flat/Hilly/Mountain/Mountainous/ITT/Individual time trial labels (case-insensitive).
+- Stage types are loaded from `data/processed/stage_types.csv`, keyed by edition and
+  stage number. The file records Flat/Hilly/Mountain/ITT/TTT classifications from the
+  published stage-characteristics tables. `scripts/build_results.py` refreshes the same
+  classification while collecting stage results. If a stage GeoJSON supplies an explicit
+  `properties.stage_type`, the loader accepts Flat/Hilly/Mountain/Mountainous/ITT/
+  Individual time trial/TTT/Team time trial labels (case-insensitive).
 - Dashed arrows show a conceptual connection from one stage finish to the next start,
   not a measured transfer itinerary or a cycling route. Filtering never creates a
   new connection between nonconsecutive stages.
