@@ -24,14 +24,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble the site
         env:
-          # Repository secret. Without it the site uses the flat Leaflet map.
+          # Keep the public Mapbox token out of git. Add it as an environment
+          # secret named MAPBOX_TOKEN (the deployed site necessarily exposes
+          # this public token to the browser).
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
         run: |
           mkdir -p _site/data
           cp -r index.html css js vendor _site/
           # data/routes (the source GPX) is not needed by the site.
           cp -r data/geography data/processed data/raw data/riders _site/data/
-          printf "export const MAPBOX_TOKEN = '%s';\n" "$MAPBOX_TOKEN" > _site/js/config.local.js
+          # A local config is useful for local/preview builds. GitHub-hosted
+          # runners do not have the gitignored file, so fall back to the
+          # repository secret for the Pages build.
+          if [ -f js/config.local.js ]; then
+            cp js/config.local.js _site/js/config.local.js
+          elif [ -n "$MAPBOX_TOKEN" ]; then
+            printf "export const MAPBOX_TOKEN = '%s';\n" "$MAPBOX_TOKEN" > _site/js/config.local.js
+          else
+            echo "MAPBOX_TOKEN is not configured; deploying with Leaflet fallback."
+            printf "export const MAPBOX_TOKEN = '';\n" > _site/js/config.local.js
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

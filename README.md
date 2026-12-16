@@ -28,6 +28,20 @@ Open http://127.0.0.1:8000. Use an HTTP server rather than opening index.html di
 D3 7.9.0 is included in `vendor/d3.v7.min.js`; no npm install or build is required.
 Stop the server with Ctrl+C.
 
+## Deploy to GitHub Pages
+
+The repository includes `.github/workflows/pages.yml`, which publishes the site on
+each push to `main` and can also be started from the **Actions** tab with
+**Run workflow**. In the repository settings, set **Pages → Source** to **GitHub
+Actions**.
+
+Because `js/config.local.js` is gitignored, add the value from that file as an
+environment secret named `MAPBOX_TOKEN` in the `github-pages` environment before
+running the workflow. The workflow injects it into the published
+`js/config.local.js`; if the secret is omitted, the site still deploys with its
+Leaflet fallback. The Mapbox token is a public browser token, so restrict it to
+the deployed GitHub Pages domain in Mapbox settings.
+
 ## Structure
 
 The app is a **shell**: a persistent map on the left and a swappable pane on the
