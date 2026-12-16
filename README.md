@@ -32,8 +32,9 @@ Stop the server with Ctrl+C.
 
 The repository includes `.github/workflows/pages.yml`, which publishes the site on
 each push to `main` and can also be started from the **Actions** tab with
-**Run workflow**. In the repository settings, set **Pages → Source** to **GitHub
-Actions**.
+**Run workflow**. Before the first run, open **Settings → Pages** and set
+**Source** to **GitHub Actions**. This one-time setting creates the Pages site
+that `actions/deploy-pages` deploys to.
 
 Because `js/config.local.js` is gitignored, add the value from that file as an
 environment secret named `MAPBOX_TOKEN` in the `github-pages` environment before

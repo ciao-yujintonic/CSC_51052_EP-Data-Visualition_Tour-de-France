@@ -44,7 +44,6 @@ jobs:
             echo "MAPBOX_TOKEN is not configured; deploying with Leaflet fallback."
             printf "export const MAPBOX_TOKEN = '';\n" > _site/js/config.local.js
           fi
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
