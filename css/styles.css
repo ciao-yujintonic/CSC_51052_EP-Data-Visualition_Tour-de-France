@@ -16,11 +16,16 @@ header { position: sticky; top: 0; z-index: 40; background: #fff; height: 74px; 
 #crumbs a { color: #47545e; text-decoration: none; }
 #crumbs a:hover { text-decoration: underline; }
 #crumbs [aria-current] { display: flex; align-items: center; height: 100%; padding: 0 2px; border-bottom: 3px solid var(--yellow); font-weight: 700; }
-/* Shell: persistent map (left) + swappable pane (right). */
-#shell { max-width: 1540px; margin: auto; padding: 24px 4vw 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr); gap: 28px; align-items: start; }
-#shell[data-mode=page] { grid-template-columns: minmax(0, 1fr); max-width: 1100px; }
+/* Overview: a 2×2 layout — map, overview details, graph, ranking. */
+#shell { max-width: 1540px; margin: auto; padding: 24px 4vw 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr); grid-template-areas: 'map overview' 'team-success team-success'; grid-template-rows: minmax(520px, auto) minmax(300px, auto); gap: 24px 28px; align-items: start; }
+#shell[data-mode=page] { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; grid-template-rows: auto; max-width: 1100px; }
 #shell[data-mode=page] #map-stage { display: none; }
-#map-stage { position: sticky; top: 98px; height: calc(100vh - 122px); min-height: 420px; display: flex; flex-direction: column; }
+#map-stage { grid-area: map; height: min(68vh, 680px); min-height: 420px; display: flex; flex-direction: column; }
+#shell[data-mode=map] #pane { display: contents; }
+#shell[data-mode=map] .overview-top { grid-area: overview; min-width: 0; }
+#shell[data-mode=map] .team-success-panel { grid-area: team-success; min-width: 0; }
+#shell[data-mode=map] .team-success-content { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr); gap: 18px; align-items: start; }
+#shell[data-mode=map] .team-success-graph, #shell[data-mode=map] .team-summary { min-width: 0; }
 #pane { min-width: 0; }
 #pane h1:focus { outline: none; }
 .heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
@@ -81,6 +86,31 @@ h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.3px; }
 .jersey-segment:hover, .jersey-segment:focus-visible, .jersey-segment.is-hovered { filter: brightness(.86); outline: none; }
 .jersey-change { stroke: #233039; stroke-width: 2; pointer-events: none; }
 .jersey-panel .scale-note { margin-bottom: 4px; }
+.team-success-panel { border: 1px solid var(--border); border-radius: 5px; padding: 14px 14px 10px; margin: 18px 0 24px; overflow: hidden; }
+.team-success-content { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr); gap: 18px; align-items: start; }
+.team-success-graph { min-width: 0; }
+.team-success-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.team-axis { font-size: 11px; color: var(--muted); }
+.team-axis path, .team-axis line { stroke: #b4bbc0; }
+.team-axis-label { font-size: 11px; fill: var(--muted); }
+.team-dot { fill: #337c9a; fill-opacity: .78; stroke: #fff; stroke-width: 1.5px; cursor: pointer; }
+.team-connector { stroke: #9aaeb8; stroke-width: 1; stroke-dasharray: 2 2; pointer-events: none; }
+.team-hit { fill: transparent; cursor: pointer; }
+.team-point.is-hovered .team-dot { fill: #c18e50; fill-opacity: 1; }
+.team-summary { min-width: 0; }
+.team-summary-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.team-summary-heading h3 { margin: 0 0 2px; font-size: 15px; }
+.team-summary-heading span { color: var(--muted); font-size: 12px; }
+.team-summary-note { margin: 0 0 6px; color: var(--muted); font-size: 11px; }
+.team-ranking-scroll { max-height: 250px; overflow: auto; border: 1px solid var(--border); border-radius: 4px; }
+.team-summary table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.team-summary th, .team-summary td { padding: 8px 6px; border-top: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.team-summary th[scope=row] { text-align: left; font-weight: 600; }
+.team-summary thead th { color: var(--muted); font-size: 11px; font-weight: 700; }
+.team-summary thead { position: sticky; top: 0; background: #fff; z-index: 1; }
+.team-summary th:first-child, .team-summary td:first-child { text-align: center; color: var(--muted); }
+.team-summary a { color: #1f6b8a; text-decoration: none; }
+.team-summary a:hover { text-decoration: underline; }
 .fingerprint { border: 1px solid #e3e7e9; border-radius: 4px; background: white; padding: 7px 8px 3px; text-align: left; min-width: 0; color: inherit; }
 .fingerprint:hover, .fingerprint.is-hovered { border-color: #566a76; background: #f4f7f8; transform: translateY(-1px); box-shadow: 0 5px 14px rgba(35,48,57,.16); }
 .fingerprint.is-dimmed { opacity: .35; }
@@ -194,10 +224,11 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 @media (prefers-reduced-motion: reduce) { #drawer { animation: none; } }
 
 @media (max-width: 1000px) {
-  /* Map stays pinned on top while the pane scrolls beneath it. */
-  #shell { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 0; }
-  #map-stage { top: 74px; z-index: 5; height: 38vh; min-height: 240px; background: #fff; padding: 10px 0 6px; }
+  /* Collapse the 2×2 overview into one readable column. */
+  #shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'map' 'overview' 'team-success'; grid-template-rows: auto; gap: 16px; padding-top: 0; }
+  #map-stage { z-index: 5; height: 38vh; min-height: 240px; background: #fff; padding: 10px 0 6px; }
   #map-stage .map-legend { display: none; }
   #fingerprints { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (max-width: 600px) { #shell { padding-left: 16px; padding-right: 16px; } header { padding: 0 16px; } .brand { font-size: 15px; gap: 5px; } .brand b { display: none; } #crumbs ol { font-size: 12px; } .heading { align-items: flex-start; } h1 { font-size: 26px; } #fingerprints { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fingerprint { padding: 6px 4px 2px; } .facts { grid-template-columns: 1fr; } .jersey-panel { overflow-x: auto; margin-left: -1px; margin-right: -1px; } .jersey-chart { min-width: 540px; } }
+@media (max-width: 760px) { #shell[data-mode=map] .team-success-content, .team-success-content { grid-template-columns: 1fr; } .team-ranking-scroll { max-height: 220px; } }
+@media (max-width: 600px) { #shell { padding-left: 16px; padding-right: 16px; } header { padding: 0 16px; } .brand { font-size: 15px; gap: 5px; } .brand b { display: none; } #crumbs ol { font-size: 12px; } .heading { align-items: flex-start; } h1 { font-size: 26px; } #fingerprints { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fingerprint { padding: 6px 4px 2px; } .facts { grid-template-columns: 1fr; } .jersey-panel, .team-success-panel { overflow-x: auto; margin-left: -1px; margin-right: -1px; } .jersey-chart, .team-success-chart { min-width: 540px; } }

@@ -1,9 +1,9 @@
 // Overview page: year selector, stage-type filters and the fingerprint grid.
 // Pane view contract: { id, mode, crumbs(params), mount(pane, params, isCurrent), unmount() }.
-import { ctx, ensureYear, interact, stageDescription } from '../shell.js';
+import { ctx, ensureYear, interact, stageDescription, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
-import { hrefOverview } from '../router.js';
+import { hrefOverview, hrefTeam } from '../router.js';
 
 const d3 = window.d3;
 
@@ -12,22 +12,35 @@ export const mode = 'map';
 export const crumbs = ({ year }) => [{ label: `Overview ${year}` }];
 
 const template = year => `
-  <div class="heading"><h1 tabindex="-1">The shape of the Tour <span>${year}</span></h1>
-    <label class="year-label">Edition<select id="year-select" aria-label="Edition"></select></label></div>
-  <section class="stage-overview-panel" aria-label="Stage overview and filters">
-    <div id="filter-bar" class="filter-bar" hidden><span class="filter-label">Stage type</span><div id="type-filters" role="group" aria-label="Filter by stage type"></div></div>
-    <p id="status" class="error" role="status" aria-live="polite" hidden></p>
-    <section class="fingerprint-panel" aria-labelledby="fingerprint-title">
-      <div class="panel-heading"><h2 id="fingerprint-title">Stage fingerprints</h2><span id="fingerprint-count"></span></div>
-      <p id="scale-note" class="scale-note"></p>
-      <div id="fingerprints" aria-label="Stage elevation profiles"></div>
-      <p id="empty-filter" hidden>No stages match this filter.</p>
+  <div class="overview-top">
+    <div class="heading"><h1 tabindex="-1">The shape of the Tour <span>${year}</span></h1>
+      <label class="year-label">Edition<select id="year-select" aria-label="Edition"></select></label></div>
+    <section class="stage-overview-panel" aria-label="Stage overview and filters">
+      <div id="filter-bar" class="filter-bar" hidden><span class="filter-label">Stage type</span><div id="type-filters" role="group" aria-label="Filter by stage type"></div></div>
+      <p id="status" class="error" role="status" aria-live="polite" hidden></p>
+      <section class="fingerprint-panel" aria-labelledby="fingerprint-title">
+        <div class="panel-heading"><h2 id="fingerprint-title">Stage fingerprints</h2><span id="fingerprint-count"></span></div>
+        <p id="scale-note" class="scale-note"></p>
+        <div id="fingerprints" aria-label="Stage elevation profiles"></div>
+        <p id="empty-filter" hidden>No stages match this filter.</p>
+      </section>
     </section>
-  </section>
-  <section class="jersey-panel" aria-labelledby="jersey-title">
-    <div class="panel-heading"><h2 id="jersey-title">Jersey timeline</h2><span id="jersey-summary"></span></div>
-    <p class="scale-note">Leaders by stage · markers show a change of owner</p>
-    <div id="jersey-timeline" aria-label="Jersey leaders by stage"></div>
+    <section class="jersey-panel" aria-labelledby="jersey-title">
+      <div class="panel-heading"><h2 id="jersey-title">Jersey timeline</h2><span id="jersey-summary"></span></div>
+      <p class="scale-note">Leaders by stage · markers show a change of owner</p>
+      <div id="jersey-timeline" aria-label="Jersey leaders by stage"></div>
+    </section>
+  </div>
+  <section class="team-success-panel" aria-labelledby="team-success-title">
+    <div class="panel-heading"><h2 id="team-success-title">Team success</h2></div>
+    <div class="team-success-content">
+      <div class="team-success-graph">
+        <p class="scale-note">Stage wins and the best final GC rank of each team · bubble size shows jersey leads</p>
+        <div id="team-success-chart" aria-label="Relationship between team stage wins and best final general classification rank"></div>
+        <p id="team-success-note" class="scale-note"></p>
+      </div>
+      <div id="team-summary" class="team-summary"></div>
+    </div>
   </section>`;
 
 export async function mount(pane, { year }, isCurrent) {
@@ -48,6 +61,7 @@ export async function mount(pane, { year }, isCurrent) {
   drawFingerprints();
   drawFilters();
   drawJerseyTimeline();
+  drawTeamSuccess(year);
   updateSelection();
   focusStage(null);
   content.style('opacity', 1).attr('inert', null);
@@ -57,6 +71,91 @@ export async function mount(pane, { year }, isCurrent) {
   const routes = stages.filter(d => d.route).length;
   const problems = [...ctx.data.errors, ...(routes < stages.length ? ['Some routes are unavailable.'] : [])];
   d3.select('#status').property('hidden', !problems.length).text(problems.join(' '));
+}
+
+function teamSuccessStats(year) {
+  const teams = new Map();
+  const ensureTeam = (id, name) => {
+    if (!id) return null;
+    if (!teams.has(id)) teams.set(id, { id, name: ctx.data.index.team(id)?.name || name || id, stageWins: 0, jerseyLeads: 0, bestGcRank: null });
+    const team = teams.get(id);
+    if (name && (!team.name || team.name === id)) team.name = name;
+    return team;
+  };
+
+  ctx.data.results.filter(result => result.year === year).forEach(result => {
+    if (result.team?.id) ensureTeam(result.team.id, result.team.name).stageWins++;
+    JERSEYS.forEach(jersey => {
+      const holder = result[jersey.key];
+      const rider = holder?.id ? ctx.data.index.rider(holder.id, year) : null;
+      if (rider?.teamId) ensureTeam(rider.teamId, rider.teamName).jerseyLeads++;
+    });
+  });
+
+  for (const [riderId, history] of ctx.data.gc) {
+    const row = history.find(entry => entry.year === year && entry.rank !== null);
+    const rider = row ? ctx.data.index.rider(riderId, year) : null;
+    if (!row || !rider?.teamId) continue;
+    const team = ensureTeam(rider.teamId, rider.teamName);
+    team.bestGcRank = team.bestGcRank === null ? row.rank : Math.min(team.bestGcRank, row.rank);
+  }
+  return [...teams.values()].sort((a, b) => b.stageWins - a.stageWins || (a.bestGcRank ?? Infinity) - (b.bestGcRank ?? Infinity) || a.name.localeCompare(b.name));
+}
+
+function drawTeamSuccess(year) {
+  const teams = teamSuccessStats(year);
+  const plotted = teams.filter(team => team.stageWins > 0 && team.bestGcRank !== null);
+  const width = 620;
+  const height = 268;
+  const margin = { top: 18, right: 18, bottom: 42, left: 44 };
+  const svg = d3.select('#team-success-chart').append('svg')
+    .attr('class', 'team-success-chart')
+    .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('role', 'img')
+    .attr('aria-label', `Team stage wins compared with best final GC rank in ${year}`);
+  const x = d3.scaleLinear().domain([0, Math.max(2, d3.max(teams, d => d.stageWins) || 1)]).nice().range([margin.left, width - margin.right]);
+  const y = d3.scaleLinear().domain([Math.max(1, d3.max(teams, d => d.bestGcRank) || 1), 1]).nice().range([height - margin.bottom, margin.top]);
+  const r = d3.scaleSqrt().domain([0, Math.max(1, d3.max(teams, d => d.jerseyLeads) || 1)]).range([5, 15]);
+  const xAxis = d3.axisBottom(x).ticks(Math.min(6, x.domain()[1])).tickFormat(d3.format('d'));
+  const yAxis = d3.axisLeft(y).ticks(5).tickFormat(d => `#${d}`);
+  svg.append('g').attr('class', 'team-axis').attr('transform', `translate(0,${height - margin.bottom})`).call(xAxis);
+  svg.append('g').attr('class', 'team-axis').attr('transform', `translate(${margin.left},0)`).call(yAxis);
+  svg.append('text').attr('class', 'team-axis-label').attr('x', (margin.left + width - margin.right) / 2).attr('y', height - 5).attr('text-anchor', 'middle').text('Stage wins');
+  svg.append('text').attr('class', 'team-axis-label').attr('transform', `translate(12 ${(margin.top + height - margin.bottom) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text('Best final GC rank');
+  const nodes = plotted.map(team => ({ ...team, targetX: x(team.stageWins), targetY: y(team.bestGcRank) }));
+  const simulation = d3.forceSimulation(nodes)
+    .force('x', d3.forceX(d => d.targetX).strength(.45))
+    .force('y', d3.forceY(d => d.targetY).strength(.45))
+    .force('collide', d3.forceCollide(d => r(d.jerseyLeads) + 5))
+    .stop();
+  for (let i = 0; i < 180; i++) simulation.tick();
+  nodes.forEach(d => {
+    d.x = Math.max(margin.left + r(d.jerseyLeads), Math.min(width - margin.right - r(d.jerseyLeads), d.x));
+    d.y = Math.max(margin.top + r(d.jerseyLeads), Math.min(height - margin.bottom - r(d.jerseyLeads), d.y));
+  });
+  const points = svg.append('g').selectAll('g').data(nodes, d => d.id).join('g').attr('class', 'team-point');
+  points.append('line').attr('class', 'team-connector').attr('x1', d => d.targetX).attr('y1', d => d.targetY).attr('x2', d => d.x).attr('y2', d => d.y);
+  points.append('circle').attr('class', 'team-dot').attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => r(d.jerseyLeads));
+  points.append('circle').attr('class', 'team-hit').attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => r(d.jerseyLeads) + 8)
+    .attr('tabindex', 0)
+    .attr('aria-label', d => `${d.name}: ${d.stageWins} stage wins, best GC rank ${d.bestGcRank}, ${d.jerseyLeads} jersey leads`)
+    .on('pointerenter focus', (event, d) => { d3.select(event.currentTarget.parentNode).classed('is-hovered', true); teamHover(event, d); })
+    .on('pointermove', (event, d) => teamHover(event, d))
+    .on('pointerleave blur', event => { d3.select(event.currentTarget.parentNode).classed('is-hovered', false); d3.select('#tooltip').property('hidden', true); });
+  if (!plotted.length) d3.select('#team-success-note').text('No teams have both a recorded stage win and a final GC rank for this edition.');
+  else d3.select('#team-success-note').text(`${plotted.length} teams plotted · a higher point means a better GC result; bubble size is the number of stage-level jersey leads.`);
+  const teamRows = (rows, offset = 0) => rows.map((team, i) => `<tr><td>${offset + i + 1}</td><th scope="row"><a href="${hrefTeam(team.id)}">${esc(team.name)}</a></th><td>${team.stageWins}</td><td>${team.jerseyLeads}</td><td>${team.bestGcRank === null ? '—' : `#${team.bestGcRank}`}</td></tr>`).join('');
+  d3.select('#team-summary').html(`<div class="team-summary-heading"><h3>Team ranking</h3><span id="team-success-count">${teams.length} teams</span></div><p class="team-summary-note">Sorted by stage wins</p><div class="team-ranking-scroll"><table><caption class="sr-only">Team summary for ${year}</caption><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Wins</th><th scope="col">Jerseys</th><th scope="col">Best GC</th></tr></thead><tbody>${teamRows(teams)}</tbody></table></div>`);
+}
+
+function teamHover(event, team) {
+  const tooltip = d3.select('#tooltip').text(`${team.name}\n${team.stageWins} stage wins · best GC #${team.bestGcRank}\n${team.jerseyLeads} jersey leads`).property('hidden', false);
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const box = tooltip.node().getBoundingClientRect();
+  const x = event.clientX || bounds.x + bounds.width / 2;
+  const y = event.clientY || bounds.y;
+  tooltip.style('left', `${Math.max(8, Math.min(x + 15, window.innerWidth - box.width - 8))}px`)
+    .style('top', `${Math.max(8, Math.min(y + 15, window.innerHeight - box.height - 8))}px`);
 }
 
 const JERSEYS = [
