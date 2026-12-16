@@ -14,13 +14,20 @@ export const crumbs = ({ year }) => [{ label: `Overview ${year}` }];
 const template = year => `
   <div class="heading"><h1 tabindex="-1">The shape of the Tour <span>${year}</span></h1>
     <label class="year-label">Edition<select id="year-select" aria-label="Edition"></select></label></div>
-  <div id="filter-bar" class="filter-bar" hidden><span class="filter-label">Stage type</span><div id="type-filters" role="group" aria-label="Filter by stage type"></div></div>
-  <p id="status" class="error" role="status" aria-live="polite" hidden></p>
-  <section class="fingerprint-panel" aria-labelledby="fingerprint-title">
-    <div class="panel-heading"><h2 id="fingerprint-title">Stage fingerprints</h2><span id="fingerprint-count"></span></div>
-    <p id="scale-note" class="scale-note"></p>
-    <div id="fingerprints" aria-label="Stage elevation profiles"></div>
-    <p id="empty-filter" hidden>No stages match this filter.</p>
+  <section class="stage-overview-panel" aria-label="Stage overview and filters">
+    <div id="filter-bar" class="filter-bar" hidden><span class="filter-label">Stage type</span><div id="type-filters" role="group" aria-label="Filter by stage type"></div></div>
+    <p id="status" class="error" role="status" aria-live="polite" hidden></p>
+    <section class="fingerprint-panel" aria-labelledby="fingerprint-title">
+      <div class="panel-heading"><h2 id="fingerprint-title">Stage fingerprints</h2><span id="fingerprint-count"></span></div>
+      <p id="scale-note" class="scale-note"></p>
+      <div id="fingerprints" aria-label="Stage elevation profiles"></div>
+      <p id="empty-filter" hidden>No stages match this filter.</p>
+    </section>
+  </section>
+  <section class="jersey-panel" aria-labelledby="jersey-title">
+    <div class="panel-heading"><h2 id="jersey-title">Jersey timeline</h2><span id="jersey-summary"></span></div>
+    <p class="scale-note">Leaders by stage · markers show a change of owner</p>
+    <div id="jersey-timeline" aria-label="Jersey leaders by stage"></div>
   </section>`;
 
 export async function mount(pane, { year }, isCurrent) {
@@ -40,6 +47,7 @@ export async function mount(pane, { year }, isCurrent) {
   ctx.refresh = updateSelection;
   drawFingerprints();
   drawFilters();
+  drawJerseyTimeline();
   updateSelection();
   focusStage(null);
   content.style('opacity', 1).attr('inert', null);
@@ -49,6 +57,90 @@ export async function mount(pane, { year }, isCurrent) {
   const routes = stages.filter(d => d.route).length;
   const problems = [...ctx.data.errors, ...(routes < stages.length ? ['Some routes are unavailable.'] : [])];
   d3.select('#status').property('hidden', !problems.length).text(problems.join(' '));
+}
+
+const JERSEYS = [
+  { key: 'yellow', label: 'GC', detail: 'Yellow', color: '#f5cc12' },
+  { key: 'green', label: 'Points', detail: 'Green', color: '#2f9e57' },
+  { key: 'polka', label: 'KOM', detail: 'Polka-dot', color: '#ee6d7b' },
+  { key: 'white', label: 'U25s', detail: 'White', color: '#d9dde1' }
+];
+
+function jerseyHolder(stage, jersey) {
+  const holder = stage?.result?.[jersey.key];
+  return holder ? { id: holder.id || holder.name, name: holder.name } : null;
+}
+
+function drawJerseyTimeline() {
+  const stages = ctx.stages;
+  const width = 620;
+  const left = 112;
+  const right = 12;
+  const top = 36;
+  const rowHeight = 32;
+  const bandHeight = 20;
+  const plotWidth = width - left - right;
+  const x = d3.scaleBand().domain(stages.map(d => d.id)).range([left, width - right]).paddingInner(.035);
+  const svg = d3.select('#jersey-timeline').append('svg')
+    .attr('class', 'jersey-chart')
+    .attr('viewBox', `0 0 ${width} ${top + JERSEYS.length * rowHeight + 10}`)
+    .attr('role', 'img')
+    .attr('aria-labelledby', 'jersey-title');
+
+  const tickStages = stages.filter((d, i) => i === 0 || i === stages.length - 1 || d.code === '5' || d.code === '10' || d.code === '15');
+  svg.append('g').attr('class', 'jersey-axis').selectAll('text').data(tickStages).join('text')
+    .attr('x', d => x(d.id) + x.bandwidth() / 2).attr('y', 16).attr('text-anchor', 'middle').text(d => d.code);
+  svg.append('text').attr('class', 'jersey-axis-label').attr('x', left).attr('y', 29).text('Stage');
+
+  const rows = svg.selectAll('.jersey-row').data(JERSEYS).join('g')
+    .attr('class', 'jersey-row').attr('transform', (d, i) => `translate(0, ${top + i * rowHeight})`);
+  rows.append('text').attr('class', 'jersey-label').attr('x', 0).attr('y', 8).text(d => d.label);
+  rows.append('text').attr('class', 'jersey-detail').attr('x', 0).attr('y', 21).text(d => `(${d.detail})`);
+  rows.append('rect').attr('class', 'jersey-track').attr('x', left).attr('y', 0).attr('width', plotWidth).attr('height', bandHeight);
+
+  rows.each(function(jersey) {
+    const row = d3.select(this);
+    const entries = stages.map(stage => ({ stage, holder: jerseyHolder(stage, jersey) }));
+    const segments = entries.map((entry, i) => {
+      const previous = entries[i - 1]?.holder;
+      const changed = i > 0 && (entry.holder?.id !== previous?.id || (!entry.holder && previous));
+      return { ...entry, changed };
+    });
+    row.selectAll('rect.jersey-segment').data(segments, d => d.stage.id).join('rect')
+      .attr('class', 'jersey-segment')
+      .attr('x', d => x(d.stage.id)).attr('y', 0).attr('width', x.bandwidth()).attr('height', bandHeight)
+      .style('fill', d => d.holder ? jersey.color : '#eef1f3')
+      .style('opacity', d => d.holder ? .95 : 1)
+      .attr('tabindex', 0)
+      .attr('role', 'button')
+      .attr('aria-label', d => `Stage ${d.stage.code}, ${jersey.label} jersey: ${d.holder?.name || 'No data'}`)
+      .on('pointerenter focus', (event, d) => jerseyHover(event, d, jersey))
+      .on('pointermove', (event, d) => jerseyHover(event, d, jersey))
+      .on('pointerleave blur', () => d3.select('#tooltip').property('hidden', true))
+      .on('click', (event, d) => interact('select', d.stage, event))
+      .on('keydown', (event, d) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); interact('select', d.stage, event); } });
+    row.selectAll('line.jersey-change').data(segments.filter(d => d.changed)).join('line')
+      .attr('class', 'jersey-change').attr('x1', d => x(d.stage.id) - 1).attr('x2', d => x(d.stage.id) - 1)
+      .attr('y1', -2).attr('y2', bandHeight + 2);
+  });
+
+  const changes = JERSEYS.reduce((total, jersey) => total + stages.reduce((count, stage, i) => {
+    const current = jerseyHolder(stage, jersey)?.id;
+    const previous = jerseyHolder(stages[i - 1], jersey)?.id;
+    return count + (i > 0 && current !== previous ? 1 : 0);
+  }, 0), 0);
+  d3.select('#jersey-summary').text(`${changes} ownership changes`);
+}
+
+function jerseyHover(event, entry, jersey) {
+  const holder = entry.holder?.name || 'No data';
+  const tooltip = d3.select('#tooltip').text(`Stage ${entry.stage.code} · ${jersey.label} (${jersey.detail})\n${holder}`).property('hidden', false);
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const box = tooltip.node().getBoundingClientRect();
+  const x = event.clientX || bounds.x + bounds.width / 2;
+  const y = event.clientY || bounds.y;
+  tooltip.style('left', `${Math.max(8, Math.min(x + 15, window.innerWidth - box.width - 8))}px`)
+    .style('top', `${Math.max(8, Math.min(y + 15, window.innerHeight - box.height - 8))}px`);
 }
 
 export function unmount() {
