@@ -51,7 +51,9 @@ h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.3px; }
 #tile-status { position: absolute; z-index: 500; top: 8px; right: 8px; max-width: 240px; padding: 8px 10px; margin: 0; background: #fff; color: #825034; font-size: 12px; pointer-events: none; }
 .country { fill: #e9ecee; stroke: #c9cfd2; stroke-width: .7; vector-effect: non-scaling-stroke; }
 .country-label { font-size: 11px; letter-spacing: 1.7px; fill: #949ca2; text-anchor: middle; pointer-events: none; }
-.route { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; cursor: pointer; }
+.route, .route-casing { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; cursor: pointer; }
+.route-casing { stroke-width: 6; opacity: .8; pointer-events: none; }
+.route { stroke-width: 2.5; pointer-events: none; }
 .route-hit { fill: none; stroke: transparent; stroke-width: 11; vector-effect: non-scaling-stroke; cursor: pointer; }
 .transfer { fill: none; stroke: #9aa2a8; stroke-width: .9; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; pointer-events: none; }
 .endpoint { stroke: #fff; stroke-width: 1; pointer-events: none; }
@@ -67,11 +69,17 @@ h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.3px; }
 .scale-note { font-size: 12px; color: var(--muted); margin: 0 0 12px; line-height: 1.6; }
 #fingerprints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .fingerprint { border: 1px solid #e3e7e9; border-radius: 4px; background: white; padding: 7px 8px 3px; text-align: left; min-width: 0; color: inherit; }
-.fingerprint:hover, .fingerprint.is-hovered { border-color: #566a76; background: #f4f7f8; }
+.fingerprint:hover, .fingerprint.is-hovered { border-color: #566a76; background: #f4f7f8; transform: translateY(-1px); box-shadow: 0 5px 14px rgba(35,48,57,.16); }
+.fingerprint.is-dimmed { opacity: .35; }
 .fingerprint.is-selected { border-color: #c7a411; box-shadow: inset 0 0 0 1px #e2bd1d; background: #fffced; }
 .fingerprint-heading { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
 .fingerprint-heading b { color: #283944; }
 .fingerprint svg { display: block; width: 100%; height: auto; }
+.wins-by-type-chart { margin: -2px 0 12px; }
+.wins-by-type-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wins-by-type-chart .bar-label { fill: var(--muted); font-size: 11px; }
+.wins-by-type-chart .bar-value { fill: var(--ink); font-size: 11px; font-weight: 700; }
+.wins-by-type-chart .bar-track { fill: #edf1f2; }
 .profile-grid { stroke: #e7ebed; stroke-width: 1; }
 .profile-axis { font-size: 8px; fill: #46525a; }
 .profile-empty { font-size: 10px; fill: #46525a; }

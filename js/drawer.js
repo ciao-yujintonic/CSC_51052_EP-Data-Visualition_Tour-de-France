@@ -43,19 +43,44 @@ function drawHistory(node, rows) {
   point.append('text').attr('y', -8).attr('text-anchor', 'middle').text(d => d.rank);
 }
 
+function winsByType(riderId) {
+  return [...window.d3.rollup(
+    ctx.data.results.filter(r => r.winner?.id === riderId),
+    values => values.length,
+    r => r.type
+  )].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function drawWinsByType(node, values) {
+  const d3 = window.d3;
+  const width = 360, rowHeight = 28, height = values.length * rowHeight + 8;
+  const labelWidth = 94, valueWidth = 24, right = 8;
+  const barWidth = width - labelWidth - valueWidth - right;
+  const max = d3.max(values, d => d[1]) || 1;
+  const x = d3.scaleLinear().domain([0, max]).range([0, barWidth]);
+  const svg = d3.select(node).append('svg').attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('role', 'img').attr('aria-label', 'Stage wins by stage type: ' + values.map(d => `${d[0]}, ${d[1]}`).join('; '));
+  const rows = svg.selectAll('g').data(values).join('g').attr('transform', (_, i) => `translate(0,${i * rowHeight})`);
+  rows.append('text').attr('class', 'bar-label').attr('x', 0).attr('y', 17).text(d => d[0]);
+  rows.append('rect').attr('class', 'bar-track').attr('x', labelWidth).attr('y', 6).attr('rx', 3)
+    .attr('width', barWidth).attr('height', 14);
+  rows.append('rect').attr('x', labelWidth).attr('y', 6).attr('rx', 3)
+    .attr('width', d => x(d[1])).attr('height', 14).attr('fill', d => ctx.color(d[0]));
+  rows.append('text').attr('class', 'bar-value').attr('x', width - right).attr('y', 17)
+    .attr('text-anchor', 'end').text(d => d[1]);
+}
+
 function achievements(riderId) {
   const link = r => `<a href="${hrefStage(r.year, r.code, { rider: riderId })}">${r.year} · stage ${esc(r.code)}</a>`;
   const wins = ctx.data.results.filter(r => r.winner?.id === riderId);
-  const winsByType = [...window.d3.rollup(wins, values => values.length, r => r.type)]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const byType = winsByType(riderId);
   const jerseys = JERSEYS
     .map(([key, label]) => ({ key, label, days: ctx.data.results.filter(r => r[key]?.id === riderId).length }))
     .filter(j => j.days);
   return `
     <h3>Stage wins since 2022: ${wins.length}</h3>
     ${wins.length ? `<ul class="wins">${wins.map(r => `<li>${link(r)}</li>`).join('')}</ul>` : ''}
-    ${winsByType.length ? `<h3>Stage wins by stage type</h3>
-      <dl class="details">${winsByType.map(([type, count]) => `<div><dt>${esc(type)}</dt><dd>${count}</dd></div>`).join('')}</dl>` : ''}
+    ${byType.length ? `<h3>Stage wins by stage type</h3><div class="wins-by-type-chart"></div>` : ''}
     ${jerseys.length ? `<h3>Days in a jersey since 2022</h3>
       <dl class="details">${jerseys.map(j => `<div><dt><i class="jersey ${j.key}"></i>${j.label}</dt><dd>${j.days}</dd></div>`).join('')}</dl>` : ''}`;
 }
@@ -127,6 +152,8 @@ export function syncDrawer(riderId) {
   if (figure) showPhoto(figure, rider.name);
   const chart = el.querySelector('.history');
   if (chart) drawHistory(chart, ctx.data.gc.get(riderId) ?? []);
+  const winsChart = el.querySelector('.wins-by-type-chart');
+  if (winsChart) drawWinsByType(winsChart, winsByType(riderId));
   el.hidden = false;
   el.querySelector('.drawer-close').focus();
 }

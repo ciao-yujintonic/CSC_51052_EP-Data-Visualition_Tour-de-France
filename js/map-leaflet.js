@@ -48,7 +48,7 @@ function createMap() {
 
 function redraw() {
   if (!routeGroups) return;
-  routeGroups.selectAll('.route, .route-hit').attr('d', d => path(d.route));
+  routeGroups.selectAll('.route, .route-casing, .route-hit').attr('d', d => path(d.route));
   routeGroups.select('circle').attr('cx', d => projection(d.first)[0]).attr('cy', d => projection(d.first)[1]);
   routeGroups.select('rect').attr('x', d => projection(d.last)[0]-3).attr('y', d => projection(d.last)[1]-3);
   transfers.attr('d', d => `M${projection(d.source.last)}L${projection(d.target.first)}`);
@@ -89,6 +89,7 @@ export function drawMap(countries, stages, color, interact) {
     .attr('class', 'transfer').attr('marker-end', 'url(#transfer-arrow)')
     .attr('d', d => `M${projection(d.source.last)}L${projection(d.target.first)}`);
   routeGroups = root.append('g').attr('id', 'routes').selectAll('g').data(available, d => d.id).enter().append('g');
+  routeGroups.append('path').attr('class', 'route-casing').attr('d', d => path(d.route)).attr('stroke', '#ffffff');
   routeGroups.append('path').attr('class', 'route').attr('d', d => path(d.route)).attr('stroke', d => color(d.type));
   routeGroups.append('path').attr('class', 'route-hit').attr('d', d => path(d.route))
     .attr('tabindex', 0).attr('role', 'button').attr('aria-label', d => `Stage ${d.code}: ${d.start} to ${d.finish}`)
@@ -113,9 +114,10 @@ export function updateMap(state, color, stages) {
   const matches = d => state.stageType === 'All' || d.type === state.stageType;
   const active = state.hoveredStageId || state.selectedStageId;
   routeGroups.style('display', d => matches(d) ? null : 'none')
-    .style('opacity', d => active && d.id !== active && d.id !== state.selectedStageId ? .32 : 1);
-  routeGroups.select('.route').attr('stroke', d => d.id === state.selectedStageId ? '#efc916' : color(d.type))
-    .style('stroke-width', d => d.id === active || d.id === state.selectedStageId ? 4 : 2);
+    .style('opacity', d => active && d.id !== active && d.id !== state.selectedStageId ? .14 : 1);
+  routeGroups.select('.route-casing').style('opacity', d => d.id === active || d.id === state.selectedStageId ? 1 : .72);
+  routeGroups.select('.route').attr('stroke', d => d.id === state.selectedStageId || d.id === state.hoveredStageId ? '#ffd43b' : color(d.type))
+    .style('stroke-width', d => d.id === active || d.id === state.selectedStageId ? 5 : 2.5);
   routeGroups.selectAll('.endpoint').attr('fill', d => d.id === state.selectedStageId ? '#e5bd04' : color(d.type));
   routeGroups.select('.route-hit').attr('aria-pressed', d => d.id === state.selectedStageId);
   routeGroups.filter(d => d.id === active || d.id === state.selectedStageId).raise();

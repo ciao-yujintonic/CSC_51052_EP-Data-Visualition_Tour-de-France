@@ -56,7 +56,8 @@ export function unmount() {
 }
 
 function drawFilters() {
-  const buttons = d3.select('#type-filters').selectAll('button').data(ctx.types).join('button')
+  const types = ctx.types.filter(type => type === 'All' || ctx.stages.some(d => d.type === type));
+  const buttons = d3.select('#type-filters').selectAll('button').data(types).join('button')
     .attr('class', 'filter').attr('type', 'button')
     .property('disabled', type => type !== 'All' && !ctx.stages.some(d => d.type === type))
     .attr('title', type => type !== 'All' && !ctx.stages.some(d => d.type === type) ? 'No source classifications available for this category' : `Show ${type.toLowerCase()} stages`)
@@ -121,7 +122,9 @@ function updateSelection() {
   const visible = stage => state.stageType === 'All' || stage.type === state.stageType;
   d3.selectAll('.filter').attr('aria-pressed', type => type === state.stageType);
   d3.selectAll('.fingerprint').property('hidden', d => !visible(d))
-    .classed('is-hovered', d => d.id === state.hoveredStageId);
+    .classed('is-hovered', d => d.id === state.hoveredStageId)
+    .classed('is-dimmed', d => state.hoveredStageId && d.id !== state.hoveredStageId)
+    .classed('is-selected', d => d.id === state.selectedStageId);
   updateMap(state, ctx.color, ctx.stages);
   const count = ctx.stages.filter(visible).length;
   d3.select('#fingerprint-count').text(count < ctx.stages.length ? `${count} / ${ctx.stages.length} stages` : '');

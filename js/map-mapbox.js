@@ -91,8 +91,10 @@ function addTerrainAndLayers() {
     paint: { 'line-color': '#ffffff', 'line-width': 5.5, 'line-opacity': 0.85 } }, firstSymbol);
   map.addLayer({ id: 'routes-line', type: 'line', source: 'routes', layout: round,
     paint: { 'line-color': ['get', 'color'], 'line-width': 3, 'line-opacity': 1 } }, firstSymbol);
+  map.addLayer({ id: 'route-hover-casing', type: 'line', source: 'routes', layout: round, filter: ['==', ['get', 'id'], ''],
+    paint: { 'line-color': '#ffffff', 'line-width': 11, 'line-opacity': 0.95 } }, firstSymbol);
   map.addLayer({ id: 'route-hover', type: 'line', source: 'routes', layout: round, filter: ['==', ['get', 'id'], ''],
-    paint: { 'line-color': ['get', 'color'], 'line-width': 4.5 } }, firstSymbol);
+    paint: { 'line-color': '#ffd43b', 'line-width': 6 } }, firstSymbol);
   map.addLayer({ id: 'route-selected-casing', type: 'line', source: 'routes', layout: round, filter: ['==', ['get', 'id'], ''],
     paint: { 'line-color': '#ffffff', 'line-width': 9, 'line-opacity': 0.9 } }, firstSymbol);
   map.addLayer({ id: 'route-selected', type: 'line', source: 'routes', layout: round, filter: ['==', ['get', 'id'], ''],
@@ -196,12 +198,16 @@ export function updateMap(state, color, stages) {
   ['routes-casing', 'routes-line', 'routes-hit', 'endpoints'].forEach(layer => set(`filter-${layer}`, typeFilter, f => map.setFilter(layer, f)));
   set('filter-transfers', type, () => map.setFilter('transfers', type === 'All' ? null : ['all', ['==', ['get', 'from'], type], ['==', ['get', 'to'], type]]));
   set('dim', !!active, dim => {
-    map.setPaintProperty('routes-line', 'line-opacity', dim ? 0.3 : 1);
-    map.setPaintProperty('routes-casing', 'line-opacity', dim ? 0.2 : 0.85);
-    map.setPaintProperty('endpoints', 'circle-opacity', dim ? 0.4 : 1);
-    map.setPaintProperty('endpoints', 'circle-stroke-opacity', dim ? 0.4 : 1);
+    map.setPaintProperty('routes-line', 'line-opacity', dim ? 0.16 : 1);
+    map.setPaintProperty('routes-casing', 'line-opacity', dim ? 0.1 : 0.85);
+    map.setPaintProperty('endpoints', 'circle-opacity', dim ? 0.25 : 1);
+    map.setPaintProperty('endpoints', 'circle-stroke-opacity', dim ? 0.25 : 1);
   });
-  set('hover', state.hoveredStageId || '', id => map.setFilter('route-hover', ['==', ['get', 'id'], id]));
+  set('hover', state.hoveredStageId || '', id => {
+    const filter = ['==', ['get', 'id'], id];
+    map.setFilter('route-hover-casing', filter);
+    map.setFilter('route-hover', filter);
+  });
   set('selected', state.selectedStageId || '', id => ['route-selected-casing', 'route-selected'].forEach(layer => map.setFilter(layer, ['==', ['get', 'id'], id])));
 
   const focus = stages.find(d => d.id === active && matches(d) && d.route);
