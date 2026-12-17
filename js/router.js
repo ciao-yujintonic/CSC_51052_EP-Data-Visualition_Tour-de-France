@@ -2,11 +2,12 @@
 //
 //   #/overview/2025                 Overview (map + fingerprints)
 //   #/stage/2025/14                 Stage page (map stays, pane changes)
-//   #/team/uae-team-emirates-xrg-2025   Team page (full width, no map)
-//   any of the above + ?rider=tadej-pogacar   opens the rider drawer
+//   any of the above + ?rider=tadej-pogacar              opens the rider panel
+//   any of the above + ?team=uae-team-emirates-xrg-2025  opens the team panel
+//   with both, the rider is shown with a link back to the team
 //
-// Pages (overview, stage, team) are path segments. The rider drawer is a query
-// parameter, so opening or closing it never remounts the page underneath.
+// Pages (overview, stage) are path segments. The side panel is a query parameter,
+// so opening or closing it never remounts the page underneath.
 
 export function parseHash(hash = location.hash) {
   const [pathPart, queryPart = ''] = hash.replace(/^#\/?/, '').split('?');
@@ -25,7 +26,8 @@ export function toHash(segments, query = {}) {
 // Link builders: use these instead of writing hashes by hand.
 export const hrefOverview = year => toHash(['overview', year]);
 export const hrefStage = (year, code, query) => toHash(['stage', year, code], query);
-export const hrefTeam = (id, query) => toHash(['team', id], query);
+// Opens a side panel on the page that is showing now: { rider }, { team } or both.
+export const hrefPanel = query => toHash(parseHash().segments, query);
 
 // Add, change or remove (value null) query parameters on the current page.
 export function setQuery(patch) {

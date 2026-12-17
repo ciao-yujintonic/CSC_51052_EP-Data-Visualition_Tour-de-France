@@ -1,14 +1,13 @@
 // Overview page: year selector, stage-type filters and the fingerprint grid.
-// Pane view contract: { id, mode, crumbs(params), mount(pane, params, isCurrent), unmount() }.
+// Pane view contract: { id, crumbs(params), mount(pane, params, isCurrent), unmount() }.
 import { ctx, ensureYear, interact, stageDescription, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
-import { hrefOverview, hrefTeam } from '../router.js';
+import { hrefOverview, hrefPanel, setQuery } from '../router.js';
 
 const d3 = window.d3;
 
 export const id = 'overview';
-export const mode = 'map';
 export const crumbs = ({ year }) => [{ label: `Overview ${year}` }];
 
 const template = year => `
@@ -138,13 +137,16 @@ function drawTeamSuccess(year) {
   points.append('circle').attr('class', 'team-dot').attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => r(d.jerseyLeads));
   points.append('circle').attr('class', 'team-hit').attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => r(d.jerseyLeads) + 8)
     .attr('tabindex', 0)
+    .attr('role', 'button')
+    .on('click', (event, d) => setQuery({ team: d.id, rider: null }))
+    .on('keydown', (event, d) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setQuery({ team: d.id, rider: null }); } })
     .attr('aria-label', d => `${d.name}: ${d.stageWins} stage wins, best GC rank ${d.bestGcRank}, ${d.jerseyLeads} jersey leads`)
     .on('pointerenter focus', (event, d) => { d3.select(event.currentTarget.parentNode).classed('is-hovered', true); teamHover(event, d); })
     .on('pointermove', (event, d) => teamHover(event, d))
     .on('pointerleave blur', event => { d3.select(event.currentTarget.parentNode).classed('is-hovered', false); d3.select('#tooltip').property('hidden', true); });
   if (!plotted.length) d3.select('#team-success-note').text('No teams have both a recorded stage win and a final GC rank for this edition.');
   else d3.select('#team-success-note').text(`${plotted.length} teams plotted · a higher point means a better GC result; bubble size is the number of stage-level jersey leads.`);
-  const teamRows = (rows, offset = 0) => rows.map((team, i) => `<tr><td>${offset + i + 1}</td><th scope="row"><a href="${hrefTeam(team.id)}">${esc(team.name)}</a></th><td>${team.stageWins}</td><td>${team.jerseyLeads}</td><td>${team.bestGcRank === null ? '—' : `#${team.bestGcRank}`}</td></tr>`).join('');
+  const teamRows = (rows, offset = 0) => rows.map((team, i) => `<tr><td>${offset + i + 1}</td><th scope="row"><a href="${hrefPanel({ team: team.id })}">${esc(team.name)}</a></th><td>${team.stageWins}</td><td>${team.jerseyLeads}</td><td>${team.bestGcRank === null ? '—' : `#${team.bestGcRank}`}</td></tr>`).join('');
   d3.select('#team-summary').html(`<div class="team-summary-heading"><h3>Team ranking</h3><span id="team-success-count">${teams.length} teams</span></div><p class="team-summary-note">Sorted by stage wins</p><div class="team-ranking-scroll"><table><caption class="sr-only">Team summary for ${year}</caption><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Wins</th><th scope="col">Jerseys</th><th scope="col">Best GC</th></tr></thead><tbody>${teamRows(teams)}</tbody></table></div>`);
 }
 

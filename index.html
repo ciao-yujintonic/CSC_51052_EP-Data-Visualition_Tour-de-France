@@ -18,8 +18,8 @@
     <nav id="crumbs" aria-label="Breadcrumb"></nav>
   </header>
 
-  <!-- The shell. data-mode="map": persistent map + pane. data-mode="page": the pane takes the full width and the map is hidden (never destroyed). -->
-  <main id="shell" data-mode="map">
+  <!-- The shell: persistent map + pane. data-view names the page in the pane. -->
+  <main id="shell" data-view="overview">
     <section id="map-stage" aria-labelledby="map-title">
       <h2 id="map-title" class="sr-only">Stage routes map</h2>
       <div class="map-container">
@@ -33,8 +33,8 @@
     <section id="pane" aria-label="Details"></section>
   </main>
 
-  <!-- Rider drawer: opened with ?rider=<id> on any page. -->
-  <aside id="drawer" hidden aria-label="Rider panel"></aside>
+  <!-- Side panel: opened with ?rider=<id> or ?team=<id> on any page. -->
+  <aside id="drawer" hidden aria-label="Rider or team"></aside>
 
   <div id="tooltip" role="tooltip" hidden></div>
   <noscript>Please enable JavaScript to view the visualizations.</noscript>

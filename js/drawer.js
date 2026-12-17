@@ -1,6 +1,6 @@
-// Rider drawer. Non-modal: the map and the page behind it stay usable.
-// Opened by clicking a rider name (stage winner, jersey holder), which sets
-// ?rider=<id>. Shows nationality, team, final GC rank by year, stage wins and
+// Side panel for a rider (?rider=<id>) or a team (?team=<id>, see team-panel.js).
+// Non-modal: the map and the page behind it stay usable. With both set, the rider
+// is shown with a link back to the team. The rider panel shows nationality, team, final GC rank by year, stage wins and
 // jersey days and top 10 finishes (2022 on), and a photo from Wikimedia Commons (photos.js).
 // Age, height and weight are empty in the data.
 import { state } from './state.js';
@@ -8,10 +8,12 @@ import { setQuery } from './router.js';
 import { ctx, esc } from './shell.js';
 import { riderPhoto } from './photos.js';
 import { credit } from './riders.js';
-import { hrefTeam, hrefStage } from './router.js';
+import { hrefPanel, hrefStage } from './router.js';
+import { teamPanel } from './team-panel.js';
 
 const drawer = () => document.getElementById('drawer');
 let returnFocus = null;
+let shown = null;   // what the open panel shows
 
 const countries = new Intl.DisplayNames(['en'], { type: 'region' });
 const country = code => /^[A-Z]{2}$/.test(code) ? countries.of(code) : code;
@@ -115,19 +117,32 @@ async function showPhoto(figure, name) {
 
 export function initDrawer() {
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !drawer().hidden) setQuery({ rider: null });
+    if (event.key === 'Escape' && !drawer().hidden) setQuery({ rider: null, team: null });
   });
   drawer().addEventListener('click', event => {
-    if (event.target.closest('.drawer-close')) setQuery({ rider: null });
+    if (event.target.closest('.drawer-close')) setQuery({ rider: null, team: null });
   });
 }
 
-// Called on every route change with the ?rider= value (or undefined).
-export function syncDrawer(riderId) {
+function riderBody(riderId, rider) {
+  return `<figure class="rider-photo"><div class="photo"><span>${esc(initials(rider.name))}</span></div><figcaption></figcaption></figure>
+    <dl class="details">
+      <div><dt>Nationality</dt><dd>${esc(country(rider.nationality))}</dd></div>
+      <div><dt>Team in ${rider.year}</dt><dd><a href="${hrefPanel({ team: rider.teamId })}">${esc(rider.teamName)}</a></dd></div>
+    </dl>
+    <h3>Overall rank by year</h3>
+    <div class="history"></div>
+    ${achievements(riderId)}
+    ${finishes(riderId)}`;
+}
+
+// Called on every route change with the URL's query.
+export function syncDrawer({ rider: riderId, team: teamId }) {
   const el = drawer();
-  if (!riderId) {
+  if (!riderId && !teamId) {
     if (!el.hidden) {
       el.hidden = true;
+      shown = null;
       state.selectedRiderId = null;
       returnFocus?.focus?.();
       returnFocus = null;
@@ -135,25 +150,28 @@ export function syncDrawer(riderId) {
     return;
   }
   if (el.hidden) returnFocus = document.activeElement;
-  state.selectedRiderId = riderId;
-  const rider = ctx.data.index.rider(riderId, ctx.year);
+  state.selectedRiderId = riderId ?? null;
+  const rider = riderId ? ctx.data.index.rider(riderId, ctx.year) : null;
+  const team = teamId ? ctx.data.index.team(teamId) : null;
+  const title = riderId ? rider?.name ?? 'Unknown rider' : team ? `${team.name} · ${team.year}` : 'Unknown team';
+  const body = riderId ? rider && riderBody(riderId, rider) : team && teamPanel(team);
+
+  // The links depend on the page underneath, so redraw even if the same panel stays
+  // open while that page changes; then keep the scroll position and the focus.
+  const key = `${riderId ?? ''}/${teamId ?? ''}`;
+  const scroll = key === shown ? el.scrollTop : 0;
+  el.classList.toggle('is-team', !riderId);
   el.innerHTML = `
-    <div class="drawer-head"><h2>${esc(rider?.name ?? 'Unknown rider')}</h2><button class="drawer-close" type="button" aria-label="Close rider panel">✕</button></div>
-    <div class="drawer-body">${rider ? `<figure class="rider-photo"><div class="photo"><span>${esc(initials(rider.name))}</span></div><figcaption></figcaption></figure>
-    <dl class="details">
-      <div><dt>Nationality</dt><dd>${esc(country(rider.nationality))}</dd></div>
-      <div><dt>Team in ${rider.year}</dt><dd><a href="${hrefTeam(rider.teamId)}">${esc(rider.teamName)}</a></dd></div>
-    </dl>
-    <h3>Overall rank by year</h3>
-    <div class="history"></div>
-    ${achievements(riderId)}
-    ${finishes(riderId)}` : ''}</div>`;
-  const figure = el.querySelector('.rider-photo');
-  if (figure) showPhoto(figure, rider.name);
-  const chart = el.querySelector('.history');
-  if (chart) drawHistory(chart, ctx.data.gc.get(riderId) ?? []);
-  const winsChart = el.querySelector('.wins-by-type-chart');
-  if (winsChart) drawWinsByType(winsChart, winsByType(riderId));
+    <div class="drawer-head"><div>${riderId && team ? `<a class="drawer-back" href="${hrefPanel({ team: teamId })}">← ${esc(team.name)}</a>` : ''}<h2>${esc(title)}</h2></div><button class="drawer-close" type="button" aria-label="Close panel">✕</button></div>
+    <div class="drawer-body">${body || ''}</div>`;
+  if (riderId && rider) {
+    showPhoto(el.querySelector('.rider-photo'), rider.name);
+    drawHistory(el.querySelector('.history'), ctx.data.gc.get(riderId) ?? []);
+    const winsChart = el.querySelector('.wins-by-type-chart');
+    if (winsChart) drawWinsByType(winsChart, winsByType(riderId));
+  }
   el.hidden = false;
-  el.querySelector('.drawer-close').focus();
+  el.scrollTop = scroll;
+  if (key !== shown) el.querySelector('.drawer-close').focus({ preventScroll: true });
+  shown = key;
 }

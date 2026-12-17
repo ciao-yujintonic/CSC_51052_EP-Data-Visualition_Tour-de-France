@@ -18,8 +18,6 @@ header { position: sticky; top: 0; z-index: 40; background: #fff; height: 74px; 
 #crumbs [aria-current] { display: flex; align-items: center; height: 100%; padding: 0 2px; border-bottom: 3px solid var(--yellow); font-weight: 700; }
 /* Overview: a 2×2 layout — map, overview details, graph, ranking. */
 #shell { max-width: 1540px; margin: auto; padding: 24px 4vw 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr); grid-template-areas: 'map overview' 'team-success team-success'; grid-template-rows: minmax(520px, auto) minmax(300px, auto); gap: 24px 28px; align-items: start; }
-#shell[data-mode=page] { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; grid-template-rows: auto; max-width: 1100px; }
-#shell[data-mode=page] #map-stage { display: none; }
 #map-stage { grid-area: map; height: min(68vh, 680px); min-height: 420px; display: flex; flex-direction: column; }
 /* Stage page: the map stays in view beside the pane, so the profile cursor and its marker are seen together. */
 #shell[data-view=stage] { grid-template-areas: 'map pane'; grid-template-rows: auto; }
@@ -194,15 +192,16 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 .finishes a { display: flex; flex-direction: column; align-items: center; min-width: 34px; padding: 2px 4px; border-radius: 4px; background: #e8edf0; color: #233039; font-size: 10px; text-decoration: none; }
 .finishes a span { font-size: 14px; font-weight: 700; }
 .finishes a.podium { background: #f5cc12; }
-.matrix { overflow-x: auto; }
-.matrix table { border-collapse: separate; border-spacing: 2px; font-size: 12px; }
-.matrix th[scope=row] { text-align: left; white-space: nowrap; padding-right: 10px; position: sticky; left: 0; background: #fff; }
+.matrix table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 1px; font-size: 10px; }
+.matrix th { padding: 0; font-weight: 400; color: var(--muted); }
+.matrix th:first-child { width: 118px; padding-right: 8px; text-align: left; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .matrix th a { color: #1f6b8a; text-decoration: none; font-weight: 600; }
-.matrix td { width: 28px; height: 28px; text-align: center; background: #f2f4f5; border-radius: 3px; }
+.matrix td { height: 24px; padding: 0; text-align: center; background: #f2f4f5; border-radius: 2px; }
 .matrix td.ten { background: #cfdbe2; }
 .matrix td.podium { background: #f5cc12; font-weight: 700; }
-.matrix td a { display: block; line-height: 28px; color: #233039; text-decoration: none; }
-.roster { list-style: none; padding: 0; max-width: 480px; }
+.matrix td a { display: block; line-height: 24px; color: #233039; text-decoration: none; }
+.matrix td a:hover { outline: 2px solid #233039; border-radius: 2px; }
+.roster { list-style: none; padding: 0; margin: 0; }
 .roster li { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .roster span { width: 32px; color: var(--muted); }
 .profile-readout { min-height: 20px; margin: 10px 0 6px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -226,10 +225,14 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 .pf-cursor line { stroke: #233039; stroke-width: 1; stroke-dasharray: 3 3; }
 .pf-cursor circle { fill: #fff; stroke: #233039; stroke-width: 2.5; }
 
-/* Rider drawer: slides over the pane, never covers the header. */
+/* Side panel (rider or team): slides over the pane, never covers the header. */
 #drawer { position: fixed; z-index: 30; top: 74px; right: 0; bottom: 0; width: min(420px, 92vw); background: #fff; border-left: 1px solid var(--border); box-shadow: -6px 0 24px #0001; overflow-y: auto; animation: drawer-in .18s ease-out; }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; }
 .drawer-head h2 { margin: 0; font-size: 16px; }
+.drawer-back { display: inline-block; margin-bottom: 4px; font-size: 12px; color: #1f6b8a; text-decoration: none; }
+.drawer-back:hover { text-decoration: underline; }
+#drawer.is-team { width: min(540px, 92vw); }
+.drawer-body > h3:first-child { margin-top: 0; }
 .drawer-close { border: 1px solid var(--border); background: #fff; border-radius: 4px; width: 32px; height: 32px; }
 .drawer-body { padding: 20px; }
 @keyframes drawer-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }

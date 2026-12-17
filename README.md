@@ -53,8 +53,8 @@ Every screen has a URL (hash router), so the back button and shared links work.
 |---|---|---|
 | `#/overview/2025` | Overview: year, type filters, fingerprint grid | map + pane |
 | `#/stage/2025/14` | Stage page: map flies to the stage | map + pane |
-| `#/team/<team-id>` | Team page | full width, map hidden |
-| any URL + `?rider=<rider-id>` | Rider drawer over the current page | drawer |
+| any URL + `?rider=<rider-id>` | Rider over the current page | side panel |
+| any URL + `?team=<team-id>` | Team over the current page | side panel |
 
 Clicking a fingerprint card or a route on the map opens its stage page.
 
@@ -63,16 +63,15 @@ Clicking a fingerprint card or a route on the map opens its stage page.
 - `index.html`: the shell (header with breadcrumb, map section, `#pane`, `#drawer`).
 - `css/styles.css`: shell layout, breadcrumb, pane, drawer, responsive rules.
 - `js/app.js`: boot, route dispatch, breadcrumb. Views are mounted into `#pane`.
-- `js/router.js`: hash parsing, link builders (`hrefStage`, `hrefTeam`, ...), `setQuery`.
+- `js/router.js`: hash parsing, link builders (`hrefStage`, `hrefPanel`, ...), `setQuery`.
 - `js/shell.js`: shared context (`ctx`), `ensureYear`, `interact` (hover and click), colours.
 - `js/state.js`: year, selected and hovered stage, type filter, selected rider.
-- `js/views/overview.js`, `stage.js`, `team.js`: one file per page. A view exports
-  `{ id, mode, crumbs(params), mount(pane, params, isCurrent), unmount() }`.
-  `mode` is `'map'` (map + pane) or `'page'` (full width). `stage.js` and `team.js`
-  are skeletons with dashed placeholders to replace.
+- `js/views/overview.js`, `stage.js`: one file per page. A view exports
+  `{ id, crumbs(params), mount(pane, params, isCurrent), unmount() }`.
 - `js/views/profile.js`: stage elevation profile (axes, hover and keyboard cursor, readout
   with approximate grade). The cursor also drops a marker on the map via `setProfileMarker`.
-- `js/drawer.js`: rider drawer (stub content), opened by `?rider=`, closed by Esc or the button.
+- `js/drawer.js`: the side panel, opened by `?rider=` or `?team=`, closed by Esc or the
+  button. Draws the rider; `js/team-panel.js` draws the team.
 - `js/data.js`: read-only loading, GPX/GeoJSON parsing, distance and elevation extraction.
 - `js/map.js`: map facade. Picks the engine at start-up and re-exports `drawMap`,
   `updateMap`, `focusStage`, `resetMap`. Views only ever import from here.

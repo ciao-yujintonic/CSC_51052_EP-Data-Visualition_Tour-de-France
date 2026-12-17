@@ -4,7 +4,7 @@
 import { ctx, ensureYear, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
-import { hrefOverview, hrefStage, hrefTeam } from '../router.js';
+import { hrefOverview, hrefStage } from '../router.js';
 import { drawProfile, profileStats } from './profile.js';
 import { credit } from '../riders.js';
 
@@ -13,7 +13,6 @@ let profile = null;
 const d3 = window.d3;
 
 export const id = 'stage';
-export const mode = 'map';
 export const crumbs = ({ year, code }) => [
   { label: `Overview ${year}`, href: hrefOverview(year) },
   { label: `Stage ${code}` }
@@ -25,7 +24,7 @@ function results(stage) {
   const r = stage.result;
   if (!r) return '';
   const rider = p => !p ? '—' : p.id ? `<a href="${hrefStage(stage.year, stage.code, { rider: p.id })}">${esc(p.name)}</a>` : esc(p.name);
-  const team = t => !t ? '' : t.id ? `<a href="${hrefTeam(t.id)}">${esc(t.name)}</a>` : esc(t.name);
+  const team = t => !t ? '' : t.id ? `<a href="${hrefStage(stage.year, stage.code, { team: t.id })}">${esc(t.name)}</a>` : esc(t.name);
   const winner = r.winner ? `<strong>${rider(r.winner)}</strong><span>${team(r.team)}</span>` : `<strong>${team(r.team) || '—'}</strong>`;
   return `<section class="results" aria-label="Winner and jerseys">
     <div class="winner"><h2>Stage winner</h2>${winner}</div>

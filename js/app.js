@@ -4,11 +4,10 @@ import { loadData } from './data.js';
 import { initMap, resetMap, focusStage } from './map.js';
 import { ctx, esc, hideTooltip } from './shell.js';
 import { state } from './state.js';
-import { startRouter, hrefOverview } from './router.js';
+import { startRouter, parseHash, toHash } from './router.js';
 import { initDrawer, syncDrawer } from './drawer.js';
 import * as overview from './views/overview.js';
 import * as stage from './views/stage.js';
-import * as team from './views/team.js';
 
 const d3 = window.d3;
 let current = null;
@@ -26,25 +25,29 @@ function resolve({ segments }) {
   const years = ctx.data.years;
   const defaultYear = years.includes(2025) ? 2025 : years.at(-1);
   if (name === 'stage' && rest.length >= 2) return { view: stage, params: { year: +rest[0], code: rest[1] } };
-  if (name === 'team' && rest[0]) return { view: team, params: { id: rest[0] } };
   return { view: overview, params: { year: years.includes(+rest[0]) ? +rest[0] : defaultYear } };
 }
 
 async function dispatch(route) {
+  // Teams used to be a page: send old links to the team's edition with its panel open.
+  if (route.segments[0] === 'team') {
+    const [, id] = route.segments;
+    history.replaceState(null, '', toHash(['overview', ctx.data.index.team(id)?.year], { ...route.query, team: id }));
+    route = parseHash();
+  }
   const { view, params } = resolve(route);
   // Rewrite an unknown edition (or an empty hash) to a canonical URL.
   if (view === overview && +route.segments[1] !== params.year) {
-    history.replaceState(null, '', hrefOverview(params.year) + (route.query.rider ? `?rider=${encodeURIComponent(route.query.rider)}` : ''));
+    history.replaceState(null, '', toHash(['overview', params.year], route.query));
   }
   const key = `${view.id}/${JSON.stringify(params)}`;
-  // A query-only change (opening the rider drawer) must not remount the page.
+  // A query-only change (opening a side panel) must not remount the page.
   if (key !== currentKey) {
     const token = ++navToken;
     current?.unmount?.();
     current = view;
     currentKey = key;
     hideTooltip();
-    document.getElementById('shell').dataset.mode = view.mode;
     document.getElementById('shell').dataset.view = view.id;
     renderCrumbs(view.crumbs(params));
     const pane = document.getElementById('pane');
@@ -54,8 +57,9 @@ async function dispatch(route) {
     } catch (error) {
       if (token === navToken) showError(error);
     }
+    if (token !== navToken) return;   // a newer navigation owns the panel
   }
-  syncDrawer(route.query.rider);
+  syncDrawer(route.query);
 }
 
 function showError(error) {
