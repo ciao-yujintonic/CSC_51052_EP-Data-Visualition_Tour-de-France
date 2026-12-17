@@ -4,7 +4,6 @@
 // team, and the jerseys its riders held. Team ids include the year.
 import { ctx, esc } from './shell.js';
 import { hrefPanel, hrefStage } from './router.js';
-import { credit } from './riders.js';
 import { editionStats } from './stats.js';
 import { compareSection } from './compare.js';
 import { JERSEYS, jerseyIcon } from './jersey.js';
@@ -67,6 +66,5 @@ export function teamPanel(team) {
     <h3>Riders and their top 10 finishes</h3>
     ${matrix(team, stages, riders)}
     ${byType(team, stages)}
-    ${jerseysHeld(team)}
-    ${credit(`https://en.wikipedia.org/wiki/${team.year}_Tour_de_France`)}`;
+    ${jerseysHeld(team)}`;
 }

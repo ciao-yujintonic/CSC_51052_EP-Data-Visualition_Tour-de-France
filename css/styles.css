@@ -187,9 +187,6 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 .wins { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
 .wins a { color: #1f6b8a; text-decoration: none; }
 .wins a:hover { text-decoration: underline; }
-.credit { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
-.results .credit { margin-top: 4px; }
-.credit a { color: inherit; }
 .top-ten { list-style: none; padding: 0; margin: 0; }
 .top-ten li { display: flex; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--border); }
 .top-ten li:last-child { border-bottom: 0; }

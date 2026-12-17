@@ -7,7 +7,6 @@ import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
 import { hrefOverview, hrefStage, parseHash } from '../router.js';
 import { drawProfile, profileStats } from './profile.js';
-import { credit } from '../riders.js';
 import { JERSEYS, jerseyIcon } from '../jersey.js';
 
 let profile = null;
@@ -36,7 +35,6 @@ function topTen(stage) {
   return `<section class="results" aria-labelledby="top-title">
     <h2 id="top-title">Top 10</h2>
     <ol class="top-ten">${top.rows.map(r => `<li><b>${r.rank}</b><span>${name(r)}</span><time>${esc(r.time)}</time></li>`).join('')}</ol>
-    ${credit(top.url)}
   </section>`;
 }
 

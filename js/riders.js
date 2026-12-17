@@ -83,9 +83,6 @@ export function stageResult(row, year, index) {
   };
 }
 
-// Wikipedia's licence requires this credit wherever the top 10 results appear.
-export const credit = url => `<p class="credit">Results: <a href="${url}" target="_blank" rel="noopener">Wikipedia</a>, CC BY-SA 4.0</p>`;
-
 // One entry per stage for the editions we have startlists for (2022 on), used to
 // collect a rider's wins and jerseys. Duplicate rows are handled as in loadStages.
 export function allResults(metadata, index, stageTypes = new Map()) {

@@ -7,7 +7,6 @@ import { state } from './state.js';
 import { setQuery } from './router.js';
 import { ctx, esc } from './shell.js';
 import { riderPhoto } from './photos.js';
-import { credit } from './riders.js';
 import { hrefPanel, hrefStage } from './router.js';
 import { teamPanel } from './team-panel.js';
 import { editionStats } from './stats.js';
@@ -73,7 +72,7 @@ function finishes(riderId) {
     <h3>Top 10 stage finishes since 2022: ${found.length}</h3>
     ${[...years].map(([year, list]) => `<div class="finishes"><b>${year}</b><ul>${list.map(f =>
       `<li><a class="${f.rank <= 3 ? 'podium' : ''}" href="${hrefStage(year, f.code, { rider: riderId })}" title="Stage ${f.code}: finished ${f.rank}">S${f.code}<span>${f.rank}</span></a></li>`).join('')}</ul></div>`).join('')}
-    ${found.length ? `<p class="credit">Each box: stage, then position.</p>${credit('https://en.wikipedia.org/wiki/Tour_de_France')}` : ''}`;
+    ${found.length ? '<p class="note">Each box: stage, then position.</p>' : ''}`;
 }
 
 const initials = name => name.split(/\s+/).filter((_, i, all) => i === 0 || i === all.length - 1).map(w => w[0]).join('').toUpperCase();
@@ -86,8 +85,7 @@ async function showPhoto(figure, name) {
   img.alt = name;
   img.onload = () => {
     figure.querySelector('.photo').replaceChildren(img);
-    figure.querySelector('figcaption').innerHTML =
-      `Photo: <a href="${esc(photo.page)}" target="_blank" rel="noopener">${esc(photo.author)}, ${esc(photo.license)}</a>`;
+    figure.querySelector('figcaption').textContent = '';
   };
   img.src = photo.src;
 }
