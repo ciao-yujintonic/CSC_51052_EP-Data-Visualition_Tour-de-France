@@ -30,7 +30,7 @@ header { position: sticky; top: 0; z-index: 40; background: #fff; height: 74px; 
 #pane { min-width: 0; }
 #pane h1:focus { outline: none; }
 h1 { margin: 0; font-size: clamp(26px, 2.8vw, 39px); letter-spacing: -1px; }
-.overview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 34px; }
+.overview-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 34px; }
 .tabs { display: flex; gap: 14px; }
 .tabs a { padding: 4px 2px; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 700; color: #47545e; text-decoration: none; }
 .tabs a:hover { color: #233039; border-color: var(--border); }

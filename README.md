@@ -1,7 +1,7 @@
 # Tour de France D3 Explorer
 
 A buildless D3.js Overview with a geographic route map, stage elevation fingerprints,
-and linked stage selection. Starts with the 2025 edition. Application text and code
+and linked stage selection. Starts with the 2026 edition. Application text and code
 comments are in English.
 
 ## Mapbox token

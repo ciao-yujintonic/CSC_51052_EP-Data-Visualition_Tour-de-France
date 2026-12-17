@@ -126,8 +126,8 @@ export function drawProfile(container, stage, readout, color, stages, toggle) {
     cursor.attr('hidden', null).attr('transform', `translate(${x(p.distance)},0)`);
     cursor.select('circle').attr('cy', y(p.elevation));
     const g = grade(p);
-    readout.textContent = `km ${p.distance.toFixed(1)} · ${fmt(p.elevation)} m`
-      + (g === null ? '' : ` · grade ≈ ${g > 0 ? '+' : ''}${g.toFixed(1)}%`);
+    readout.textContent = `km ${p.distance.toFixed(1)} / ${fmt(p.elevation)} m`
+      + (g === null ? '' : ` / grade ≈ ${g > 0 ? '+' : ''}${g.toFixed(1)}%`);
     setProfileMarker(p.coord);
   }
 

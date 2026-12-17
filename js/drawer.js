@@ -50,7 +50,7 @@ function drawWinsByType(node, values) {
 }
 
 function achievements(riderId) {
-  const link = r => `<a href="${hrefStage(r.year, r.code, { rider: riderId })}">${r.year} · stage ${esc(r.code)}</a>`;
+  const link = r => `<a href="${hrefStage(r.year, r.code, { rider: riderId })}">${r.year} / stage ${esc(r.code)}</a>`;
   const wins = ctx.data.results.filter(r => r.winner?.id === riderId);
   const byType = winsByType(riderId);
   const jerseys = JERSEYS
@@ -115,7 +115,7 @@ function riderBody(riderId, rider) {
   return `<div class="rider-intro">
       <figure class="rider-photo"><div class="photo"><span>${esc(initials(rider.name))}</span></div><figcaption></figcaption></figure>
       <div class="rider-name"><h2>${esc(rider.name)}</h2><p>${esc(country(rider.nationality))}</p>
-        <p><a href="${hrefPanel({ team: rider.teamId })}">${esc(rider.teamName)}</a> <span>· ${rider.year}</span></p></div>
+        <p><a href="${hrefPanel({ team: rider.teamId })}">${esc(rider.teamName)}</a> <span>(${rider.year})</span></p></div>
     </div>
     ${compareSection(rider.year, editionStats(rider.year).riders.length, 'riders')}
     <h3 class="history-title">Overall ranking by year <span></span></h3>
@@ -158,7 +158,7 @@ export function syncDrawer({ rider: riderId, team: teamId }) {
   const team = teamId ? ctx.data.index.team(teamId) : null;
   const ids = new Set(riderId ? [riderId] : team?.riders.map(r => r.id));
   highlight(r => ids.has(r.id));
-  const title = riderId ? rider?.name ?? 'Unknown rider' : team ? `${team.name} · ${team.year}` : 'Unknown team';
+  const title = riderId ? rider?.name ?? 'Unknown rider' : team ? `${team.name} (${team.year})` : 'Unknown team';
   const body = riderId ? rider && riderBody(riderId, rider) : team && teamPanel(team);
 
   // The links depend on the page underneath, so redraw even if the same panel stays

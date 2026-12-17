@@ -28,7 +28,7 @@ function renderTitle({ year, tab }) {
 function resolve({ segments }) {
   const [name, ...rest] = segments;
   const years = ctx.data.years;
-  const defaultYear = years.includes(2025) ? 2025 : years.at(-1);
+  const defaultYear = years.includes(2026) ? 2026 : years.at(-1);
   if (name === 'stage' && rest.length >= 2) return { view: stage, params: { year: +rest[0], code: rest[1] } };
   return { view: overview, params: { year: years.includes(+rest[0]) ? +rest[0] : defaultYear, tab: name === 'teams' ? 'teams' : 'stages' } };
 }

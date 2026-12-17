@@ -125,7 +125,7 @@ function drawTeamSuccess(year) {
 }
 
 function teamHover(event, team) {
-  const tooltip = d3.select('#tooltip').text(`${team.name}\n${team.stageWins} stage wins · best GC #${team.bestGcRank}\n${team.jerseyLeads} jersey leads`).property('hidden', false);
+  const tooltip = d3.select('#tooltip').text(`${team.name}\n${team.stageWins} stage wins\nBest GC #${team.bestGcRank}\n${team.jerseyLeads} jersey leads`).property('hidden', false);
   const bounds = event.currentTarget.getBoundingClientRect();
   const box = tooltip.node().getBoundingClientRect();
   const x = event.clientX || bounds.x + bounds.width / 2;
@@ -209,7 +209,7 @@ function drawJerseyTimeline() {
 
 function jerseyHover(event, entry, jersey) {
   const holder = entry.holder?.name || 'No data';
-  const tooltip = d3.select('#tooltip').text(`Stage ${entry.stage.code} · ${jersey.label} (${jersey.detail})\n${holder}`).property('hidden', false);
+  const tooltip = d3.select('#tooltip').text(`Stage ${entry.stage.code}\n${jersey.label} (${jersey.detail})\n${holder}`).property('hidden', false);
   const bounds = event.currentTarget.getBoundingClientRect();
   const box = tooltip.node().getBoundingClientRect();
   const x = event.clientX || bounds.x + bounds.width / 2;
@@ -255,7 +255,7 @@ function drawFingerprints() {
   const y = d3.scaleLinear().domain([minElevation, maxElevation]).nice().range([64, 4]);
   const area = d3.area().defined(d => d.elevation !== null)
     .x(d => x(d.distance)).y0(y(y.domain()[0])).y1(d => y(d.elevation));
-  d3.select('#scale-note').text(`Every card: 0–${x.domain()[1]} km · ${d3.format(',')(y.domain()[0])} to ${d3.format(',')(y.domain()[1])} m`);
+  d3.select('#scale-note').text(`Every card: 0–${x.domain()[1]} km / ${d3.format(',')(y.domain()[0])} to ${d3.format(',')(y.domain()[1])} m`);
   const cards = d3.select('#fingerprints').selectAll('button').data(ctx.stages, d => d.id).join('button')
     .attr('class', 'fingerprint').attr('type', 'button').attr('aria-label', stageDescription)
     .on('pointerenter', (event, d) => interact('hover', d, event))

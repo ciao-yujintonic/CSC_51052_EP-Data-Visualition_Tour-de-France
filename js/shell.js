@@ -24,7 +24,7 @@ export const esc = value => String(value ?? '').replace(/[&<>"']/g,
   c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export function stageDescription(stage) {
-  return `Stage ${stage.code} · ${stage.start} → ${stage.finish}\n${stage.distance === null ? 'Distance unavailable' : stage.distance.toFixed(1) + ' km (route-derived)'} · Type: ${stage.type}`
+  return `Stage ${stage.code}\n${stage.start} → ${stage.finish}\n${stage.distance === null ? 'Distance unavailable' : stage.distance.toFixed(1) + ' km (route-derived)'}\nType: ${stage.type}`
     + (stage.metadataConflict ? '\nConflicting location records in source data.' : '')
     + (stage.routeStatus !== 'ready' ? '\nRoute unavailable.' : '')
     + (stage.missingElevation ? `\n${stage.missingElevation} elevation samples missing; gaps are not interpolated.` : '');
