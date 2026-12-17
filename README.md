@@ -57,7 +57,7 @@ Every screen has a URL (hash router), so the back button and shared links work.
 | any URL + `?rider=<rider-id>` | Rider over the current page | side panel |
 | any URL + `?team=<team-id>` | Team over the current page | side panel |
 
-The nav bar switches between Stages and Teams and picks the edition and the stage.
+The overview switches between Stages and Teams; click the year in the title to change edition.
 Clicking a fingerprint card or a route on the map opens its stage page. On a stage page the
 left and right arrow keys move to the neighbouring stages. With a rider or team panel open, the
 overview highlights the stages where they finished in the top 10.
@@ -136,7 +136,7 @@ and a link builder in `js/router.js`.
 Hover or keyboard-focus a fingerprint or map route to highlight both linked views.
 Click either to open the stage page, which shows the elevation profile; hover it (or focus it
 and use the arrow keys, Home and End) to move a marker along the route on the map. The map zooms to that stage and dims the
-others. Use the nav bar ("All stages") to return. Filters hide nonmatching
+others. Use "All stages" to return. Filters hide nonmatching
 stages in both views. Drag/scroll the map to pan/zoom; Reset view re-fits it. The map
 camera flies between pages with Mapbox (stage pages tilt the terrain and face the finish;
 set `FACE_DIRECTION = false` in `js/map-mapbox.js` to keep north up). The Leaflet fallback

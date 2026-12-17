@@ -5,7 +5,7 @@ import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
 import { editionStats } from '../stats.js';
 import { jerseyIcon } from '../jersey.js';
-import { hrefPanel, setQuery } from '../router.js';
+import { hrefOverview, hrefPanel, hrefTeams, parseHash, setQuery } from '../router.js';
 
 const d3 = window.d3;
 
@@ -15,10 +15,16 @@ export const id = 'overview';
 // beside and under it:
 //   stages  stage cards, with the jersey timeline under the map
 //   teams   team ranking, with the team success chart under the map
-const template = year => `
+const template = (year, tab) => `
   <div class="overview-head">
     <h1 tabindex="-1">The shape of the Tour ${year}</h1>
-    <div id="type-filters" role="group" aria-label="Filter by stage type" hidden></div>
+    <div class="overview-controls">
+      <nav class="tabs" aria-label="Show">
+        <a data-tab="stages" href="${hrefOverview(year)}"${tab === 'stages' ? ' aria-current="page"' : ''}>Stages</a>
+        <a data-tab="teams" href="${hrefTeams(year)}"${tab === 'teams' ? ' aria-current="page"' : ''}>Teams</a>
+      </nav>
+      <div id="type-filters" role="group" aria-label="Filter by stage type" hidden></div>
+    </div>
     <p id="status" class="error" role="status" aria-live="polite" hidden></p>
   </div>
   <section class="overview-main fingerprint-panel" data-tab="stages" aria-label="Stages">
@@ -39,7 +45,12 @@ export async function mount(pane, { year, tab }, isCurrent) {
   state.selectedStageId = null;
   state.hoveredStageId = null;
   state.stageType = 'All';
-  pane.innerHTML = template(year);
+  pane.innerHTML = template(year, tab);
+  // Switching keeps the side panel open.
+  pane.querySelector('.tabs').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link) link.href = (link.dataset.tab === 'teams' ? hrefTeams : hrefOverview)(year, parseHash().query);
+  });
   d3.selectAll('#pane > section').property('hidden', function() { return this.dataset.tab !== tab; });
   const content = d3.select('.fingerprint-panel').style('opacity', .35).attr('inert', '');
 

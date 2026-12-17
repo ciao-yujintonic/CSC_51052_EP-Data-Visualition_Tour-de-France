@@ -67,6 +67,7 @@ export async function mount(pane, { year, code }, isCurrent) {
   const link = (s, label, rel) => `<a href="${hrefStage(year, s.code)}" rel="${rel}" data-code="${esc(s.code)}">${label}</a>`;
   const sameType = stages.some(s => s !== stage && s.type === stage.type);
   const facts = [
+    `Stage ${esc(stage.code)}`,
     stage.distance === null ? '' : `${stage.distance.toFixed(1)} km`,
     stage.type === 'Unknown' ? '' : esc(stage.type),
     stats ? `${fmt(stats.min)} to ${fmt(stats.max)} m` : ''
@@ -74,7 +75,7 @@ export async function mount(pane, { year, code }, isCurrent) {
   pane.innerHTML = `
     <div class="stage-head">
       <h1 tabindex="-1">${esc(stage.start)} → ${esc(stage.finish)}</h1>
-      <nav class="stage-nav" aria-label="Neighbouring stages">${prev ? link(prev, `← Stage ${prev.code}`, 'prev') : ''}${next ? link(next, `Stage ${next.code} →`, 'next') : ''}</nav>
+      <nav class="stage-nav" aria-label="Other stages">${prev ? link(prev, `← Stage ${prev.code}`, 'prev') : ''}<a href="${hrefOverview(year)}">All stages</a>${next ? link(next, `Stage ${next.code} →`, 'next') : ''}</nav>
       <p class="stage-facts">${facts.map(f => `<span>${f}</span>`).join('')}</p>
     </div>
 
@@ -88,10 +89,10 @@ export async function mount(pane, { year, code }, isCurrent) {
     <div class="stage-results">${results(stage)}${topTen(stage)}</div>`;
   profile = drawProfile(pane.querySelector('#stage-profile'), stage, pane.querySelector('#profile-readout'), ctx.color(stage.type),
     stages, pane.querySelector('#profile-compare'));
-  // Moving to another stage keeps the side panel open.
+  // Moving to another stage, or back to all of them, keeps the side panel open.
   pane.querySelector('.stage-nav').addEventListener('click', event => {
     const a = event.target.closest('a');
-    if (a) a.href = hrefStage(year, a.dataset.code, parseHash().query);
+    if (a) a.href = a.dataset.code ? hrefStage(year, a.dataset.code, parseHash().query) : hrefOverview(year, parseHash().query);
   });
   document.addEventListener('keydown', onKey);
   ctx.refresh();
