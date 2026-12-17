@@ -130,7 +130,7 @@ h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.3px; }
 .profile-empty { font-size: 10px; fill: #46525a; }
 #map-empty { z-index: 500; pointer-events: none; position: absolute; top: 45%; width: 100%; text-align: center; color: #46525a; }
 #empty-filter { padding: 40px; text-align: center; color: var(--muted); }
-#tooltip { position: fixed; z-index: 20; pointer-events: none; background: #22343f; color: white; border-radius: 5px; padding: 12px 15px; font-size: 12px; line-height: 1.7; white-space: pre-line; max-width: 300px; box-shadow: 0 4px 16px #0002; }
+#tooltip { position: fixed; z-index: 50; pointer-events: none; background: #22343f; color: white; border-radius: 5px; padding: 12px 15px; font-size: 12px; line-height: 1.7; white-space: pre-line; max-width: 300px; box-shadow: 0 4px 16px #0002; }
 [hidden] { display: none !important; }
 
 /* Pane content: back link, facts, profile. */
@@ -192,6 +192,20 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 .finishes a { display: flex; flex-direction: column; align-items: center; min-width: 34px; padding: 2px 4px; border-radius: 4px; background: #e8edf0; color: #233039; font-size: 10px; text-decoration: none; }
 .finishes a span { font-size: 14px; font-weight: 700; }
 .finishes a.podium { background: #f5cc12; }
+.compare-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.compare-tabs .filter { padding: 4px 9px; font-size: 12px; }
+.compare-chart { height: 112px; }
+.compare-chart svg { display: block; width: 100%; height: auto; font-size: 11px; }
+.compare-chart text { fill: var(--muted); }
+.compare-chart .compare-value { fill: #233039; font-size: 13px; font-weight: 700; stroke: #fff; stroke-width: 3px; paint-order: stroke; }
+.compare-area { fill: #9fb0b9; fill-opacity: .3; }
+.compare-line { fill: none; stroke: #7d929d; stroke-width: 2; stroke-linejoin: round; }
+.compare-base { stroke: #b4bbc0; }
+.compare-tick { stroke: #7d929d; }
+.compare-tick.is-hovered { stroke: #233039; stroke-width: 2; }
+.compare-average { stroke: #47545e; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.compare-guide { stroke: #233039; }
+.compare-self { fill: #f5cc12; stroke: #233039; stroke-width: 2; }
 .matrix table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 1px; font-size: 10px; }
 .matrix th { padding: 0; font-weight: 400; color: var(--muted); }
 .matrix th:first-child { width: 118px; padding-right: 8px; text-align: left; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -50,6 +50,8 @@ export function buildIndex(startlists) {
       return byYear ? byYear.get(+year) || byYear.get(Math.max(...byYear.keys())) : null;
     },
     team: id => teamInfo.get(id) || null,
+    ridersIn: year => [...riderInfo.values()].map(byYear => byYear.get(+year)).filter(Boolean),
+    teamsIn: year => [...teamInfo.values()].filter(t => t.year === +year),
     // "Jonas Vingegaard Hansen" matches the startlist's "VINGEGAARD Jonas": same words,
     // or one name's words all inside the other's, and only one rider that year fits.
     riderId(name, year) {

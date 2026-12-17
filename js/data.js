@@ -28,8 +28,9 @@ export async function loadData() {
     if (stage.stage_type) stageTypes.set(`${stage.year}-${stage.stage}`, normalizeType(stage.stage_type));
   }
   const index = buildIndex(startlists);
-  // GC history per rider id, oldest first. rank is null when there is no final GC row.
-  const gc = d3.group(history.map(d => ({ id: d.rider_url.split('/').pop(), year: +d.year, rank: numberOrNull(d.gc_rank) }))
+  // GC history per rider id, oldest first. rank and gap (seconds behind
+  // the winner) are null when there is no final GC row.
+  const gc = d3.group(history.map(d => ({ id: d.rider_url.split('/').pop(), year: +d.year, rank: numberOrNull(d.gc_rank), gap: numberOrNull(d.gc_gap_seconds) }))
     .sort((a, b) => a.year - b.year), d => d.id);
   // Top 10 per stage (scripts/build_results.py), keyed "year-stage". Team time trials have no riders.
   const top10 = new Map(collected.stages.map(s => [`${s.year}-${s.stage}`, {

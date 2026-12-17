@@ -72,6 +72,8 @@ Clicking a fingerprint card or a route on the map opens its stage page.
   with approximate grade). The cursor also drops a marker on the map via `setProfileMarker`.
 - `js/drawer.js`: the side panel, opened by `?rider=` or `?team=`, closed by Esc or the
   button. Draws the rider; `js/team-panel.js` draws the team.
+- `js/stats.js`: one edition's wins, top 10s, jersey days and best rank for every rider and team.
+- `js/compare.js`: the side panel's distribution curve, drawn from `stats.js`.
 - `js/data.js`: read-only loading, GPX/GeoJSON parsing, distance and elevation extraction.
 - `js/map.js`: map facade. Picks the engine at start-up and re-exports `drawMap`,
   `updateMap`, `focusStage`, `resetMap`. Views only ever import from here.

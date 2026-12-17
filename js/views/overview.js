@@ -3,6 +3,7 @@
 import { ctx, ensureYear, interact, stageDescription, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
+import { editionStats } from '../stats.js';
 import { hrefOverview, hrefPanel, setQuery } from '../router.js';
 
 const d3 = window.d3;
@@ -73,32 +74,7 @@ export async function mount(pane, { year }, isCurrent) {
 }
 
 function teamSuccessStats(year) {
-  const teams = new Map();
-  const ensureTeam = (id, name) => {
-    if (!id) return null;
-    if (!teams.has(id)) teams.set(id, { id, name: ctx.data.index.team(id)?.name || name || id, stageWins: 0, jerseyLeads: 0, bestGcRank: null });
-    const team = teams.get(id);
-    if (name && (!team.name || team.name === id)) team.name = name;
-    return team;
-  };
-
-  ctx.data.results.filter(result => result.year === year).forEach(result => {
-    if (result.team?.id) ensureTeam(result.team.id, result.team.name).stageWins++;
-    JERSEYS.forEach(jersey => {
-      const holder = result[jersey.key];
-      const rider = holder?.id ? ctx.data.index.rider(holder.id, year) : null;
-      if (rider?.teamId) ensureTeam(rider.teamId, rider.teamName).jerseyLeads++;
-    });
-  });
-
-  for (const [riderId, history] of ctx.data.gc) {
-    const row = history.find(entry => entry.year === year && entry.rank !== null);
-    const rider = row ? ctx.data.index.rider(riderId, year) : null;
-    if (!row || !rider?.teamId) continue;
-    const team = ensureTeam(rider.teamId, rider.teamName);
-    team.bestGcRank = team.bestGcRank === null ? row.rank : Math.min(team.bestGcRank, row.rank);
-  }
-  return [...teams.values()].sort((a, b) => b.stageWins - a.stageWins || (a.bestGcRank ?? Infinity) - (b.bestGcRank ?? Infinity) || a.name.localeCompare(b.name));
+  return [...editionStats(year).teams].sort((a, b) => b.stageWins - a.stageWins || (a.bestGcRank ?? Infinity) - (b.bestGcRank ?? Infinity) || a.name.localeCompare(b.name));
 }
 
 function drawTeamSuccess(year) {

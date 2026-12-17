@@ -10,6 +10,8 @@ import { riderPhoto } from './photos.js';
 import { credit } from './riders.js';
 import { hrefPanel, hrefStage } from './router.js';
 import { teamPanel } from './team-panel.js';
+import { editionStats } from './stats.js';
+import { compareSection, drawCompare } from './compare.js';
 
 const drawer = () => document.getElementById('drawer');
 let returnFocus = null;
@@ -130,6 +132,7 @@ function riderBody(riderId, rider) {
       <div><dt>Nationality</dt><dd>${esc(country(rider.nationality))}</dd></div>
       <div><dt>Team in ${rider.year}</dt><dd><a href="${hrefPanel({ team: rider.teamId })}">${esc(rider.teamName)}</a></dd></div>
     </dl>
+    ${compareSection(rider.year, editionStats(rider.year).riders.length, 'riders')}
     <h3>Overall rank by year</h3>
     <div class="history"></div>
     ${achievements(riderId)}
@@ -164,13 +167,16 @@ export function syncDrawer({ rider: riderId, team: teamId }) {
   el.innerHTML = `
     <div class="drawer-head"><div>${riderId && team ? `<a class="drawer-back" href="${hrefPanel({ team: teamId })}">← ${esc(team.name)}</a>` : ''}<h2>${esc(title)}</h2></div><button class="drawer-close" type="button" aria-label="Close panel">✕</button></div>
     <div class="drawer-body">${body || ''}</div>`;
+  el.hidden = false;   // before drawing: the strips measure their width
   if (riderId && rider) {
+    drawCompare(el, editionStats(rider.year).riders, riderId, 'riders', id => setQuery({ rider: id, team: null }));
     showPhoto(el.querySelector('.rider-photo'), rider.name);
     drawHistory(el.querySelector('.history'), ctx.data.gc.get(riderId) ?? []);
     const winsChart = el.querySelector('.wins-by-type-chart');
     if (winsChart) drawWinsByType(winsChart, winsByType(riderId));
+  } else if (team && !riderId) {
+    drawCompare(el, editionStats(team.year).teams, team.id, 'teams', id => setQuery({ team: id }));
   }
-  el.hidden = false;
   el.scrollTop = scroll;
   if (key !== shown) el.querySelector('.drawer-close').focus({ preventScroll: true });
   shown = key;

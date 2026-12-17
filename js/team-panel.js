@@ -1,9 +1,11 @@
 // Team panel: the side panel's content for ?team=<id> (drawer.js shows it).
-// Roster from pcs_startlists.csv and a rider-by-stage matrix of top 10 finishes
+// Comparison with the edition's other teams, roster from pcs_startlists.csv and a rider-by-stage matrix of top 10 finishes
 // (collected from Wikipedia). Team ids include the year.
 import { ctx, esc } from './shell.js';
 import { hrefPanel, hrefStage } from './router.js';
 import { credit } from './riders.js';
+import { editionStats } from './stats.js';
+import { compareSection } from './compare.js';
 
 function matrix(teamId, year, riders) {
   const stages = [...ctx.data.top10.values()].filter(s => s.year === year).sort((a, b) => a.code - b.code);
@@ -24,7 +26,8 @@ function matrix(teamId, year, riders) {
 
 export function teamPanel(team) {
   const riders = [...team.riders].sort((a, b) => a.number - b.number);
-  return `${matrix(team.id, team.year, riders)}
+  return `${compareSection(team.year, editionStats(team.year).teams.length, 'teams')}
+    ${matrix(team.id, team.year, riders)}
     <h3>Riders</h3>
     <ul class="roster">${riders.map(r => `<li><span>${r.number}</span><a href="${hrefPanel({ team: team.id, rider: r.id })}">${esc(r.name)}</a></li>`).join('')}</ul>`;
 }
