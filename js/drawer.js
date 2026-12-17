@@ -13,6 +13,7 @@ import { teamPanel } from './team-panel.js';
 import { editionStats } from './stats.js';
 import { compareSection, drawCompare } from './compare.js';
 import { drawHistory } from './history.js';
+import { JERSEYS, jerseyIcon } from './jersey.js';
 
 const drawer = () => document.getElementById('drawer');
 let returnFocus = null;
@@ -20,8 +21,6 @@ let shown = null;   // what the open panel shows
 
 const countries = new Intl.DisplayNames(['en'], { type: 'region' });
 const country = code => /^[A-Z]{2}$/.test(code) ? countries.of(code) : code;
-
-const JERSEYS = [['yellow', 'Yellow'], ['green', 'Green'], ['polka', 'Polka-dot'], ['white', 'White']];
 
 function winsByType(riderId) {
   return [...window.d3.rollup(
@@ -62,7 +61,7 @@ function achievements(riderId) {
     ${wins.length ? `<ul class="wins">${wins.map(r => `<li>${link(r)}</li>`).join('')}</ul>` : ''}
     ${byType.length ? `<h3>Stage wins by stage type</h3><div class="wins-by-type-chart"></div>` : ''}
     ${jerseys.length ? `<h3>Days in a jersey since 2022</h3>
-      <dl class="details">${jerseys.map(j => `<div><dt><i class="jersey ${j.key}"></i>${j.label}</dt><dd>${j.days}</dd></div>`).join('')}</dl>` : ''}`;
+      <dl class="details">${jerseys.map(j => `<div><dt>${jerseyIcon(j.key)}${j.label}</dt><dd>${j.days}</dd></div>`).join('')}</dl>` : ''}`;
 }
 
 function finishes(riderId) {

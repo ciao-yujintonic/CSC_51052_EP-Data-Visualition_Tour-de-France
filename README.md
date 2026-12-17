@@ -74,6 +74,7 @@ Clicking a fingerprint card or a route on the map opens its stage page.
   button. Draws the rider; `js/team-panel.js` draws the team.
 - `js/stats.js`: one edition's wins, top 10s, jersey days and best rank for every rider and team.
 - `js/compare.js`: the side panel's distribution curve, drawn from `stats.js`.
+- `js/jersey.js`: the four leader jerseys and their shirt icon.
 - `js/history.js`: the rider panel's ranking history over each year's field
   (`data/processed/gc_gaps.json`, from `scripts/build_gc_gaps.py`).
 - `js/data.js`: read-only loading, GPX/GeoJSON parsing, distance and elevation extraction.

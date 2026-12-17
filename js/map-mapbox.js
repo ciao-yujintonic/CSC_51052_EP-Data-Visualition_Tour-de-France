@@ -50,7 +50,17 @@ export async function init(token) {
   addTerrainAndLayers();
   ready = true;
   map.on('movestart', () => d3.select('#tooltip').property('hidden', true));
-  observer = new ResizeObserver(() => map.resize());
+  // Keep the framed route in view when the layout changes, unless the user moved the map.
+  let height = map.getContainer().clientHeight, timer = 0;
+  observer = new ResizeObserver(() => {
+    map.resize();
+    const now = map.getContainer().clientHeight;
+    if (Math.abs(now - height) < 20) return;
+    height = now;
+    clearTimeout(timer);
+    timer = setTimeout(() => reframe?.(), 150);
+  });
+  map.on('movestart', event => { if (event.originalEvent) reframe = null; });
   observer.observe(map.getContainer());
 }
 
@@ -224,13 +234,17 @@ export function updateMap(state, color, stages) {
 }
 
 // Fly to a stage, tilted and (on point-to-point stages) facing the finish.
+let reframe = null;   // repeats the last framing after a resize
+
 export function focusStage(stage) {
   if (!ready) return;
   if (!stage?.route) return resetMap();
+  map.resize();   // the page layout may have just changed
+  reframe = () => focusStage(stage);
   const bounds = lngLatBounds(stage.route.geometry.coordinates.flat());
   const straightKm = d3.geoDistance(stage.first, stage.last) * 6371;
   map.fitBounds(bounds, {
-    padding: 56, maxZoom: 11.5, pitch: STAGE_PITCH, essential: true,
+    padding: Math.min(56, map.getContainer().clientHeight * .14), maxZoom: 11.5, pitch: STAGE_PITCH, essential: true,
     bearing: FACE_DIRECTION && straightKm > 25 ? bearing(stage.first, stage.last) : 0,
     duration: reduceMotion() ? 0 : 1800
   });
@@ -239,6 +253,8 @@ export function focusStage(stage) {
 // Whole race, flat and north-up.
 export function resetMap(duration = 1200) {
   if (!ready) return;
+  map.resize();
+  reframe = () => resetMap(0);
   const options = { padding: 35, maxZoom: 9, pitch: OVERVIEW_PITCH, bearing: 0, essential: true, duration: reduceMotion() ? 0 : duration };
   if (raceBounds) map.fitBounds(raceBounds, options);
   else map.jumpTo({ center: [2.5, 46.5], zoom: 4.6, pitch: OVERVIEW_PITCH, bearing: 0 });

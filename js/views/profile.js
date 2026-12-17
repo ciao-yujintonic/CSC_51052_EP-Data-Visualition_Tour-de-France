@@ -66,7 +66,7 @@ export function drawProfile(container, stage, readout, color, stages, toggle) {
 
   function layout() {
     const width = Math.max(260, container.clientWidth);
-    const height = 230;
+    const height = Math.max(90, container.clientHeight);
     const margin = { top: 10, right: 12, bottom: 28, left: 46 };
     const w = width - margin.left - margin.right;
     const h = height - margin.top - margin.bottom;
@@ -77,11 +77,12 @@ export function drawProfile(container, stage, readout, color, stages, toggle) {
     const low = min < 0 ? min - pad : Math.max(0, min - pad);
     const y = d3.scaleLinear().domain([low, max + pad]).nice().range([h, 0]);
     scales = { x, y, w, h };
+    const rows = Math.max(2, Math.min(5, Math.floor(h / 28)));
     svg.attr('width', width).attr('height', height);
     plot.attr('transform', `translate(${margin.left},${margin.top})`);
-    grid.selectAll('line').data(y.ticks(5)).join('line').attr('class', 'pf-grid')
+    grid.selectAll('line').data(y.ticks(rows)).join('line').attr('class', 'pf-grid')
       .attr('x1', 0).attr('x2', w).attr('y1', d => y(d)).attr('y2', d => y(d));
-    yAxis.call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(8).tickFormat(d => `${fmt(d)} m`)).select('.domain').remove();
+    yAxis.call(d3.axisLeft(y).ticks(rows).tickSize(0).tickPadding(8).tickFormat(d => `${fmt(d)} m`)).select('.domain').remove();
     xAxis.attr('transform', `translate(0,${h})`)
       .call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(w / 70))).tickSize(4).tickPadding(6).tickFormat(d => `${d}${d === 0 ? ' km' : ''}`));
     // Missing elevations break the shape; they are never interpolated.

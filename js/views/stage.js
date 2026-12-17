@@ -1,12 +1,14 @@
 // Stage page. The persistent map flies to the stage; this pane holds its details.
-// Facts, winner and jersey holders, top 10 (collected from Wikipedia), elevation
-// profile (views/profile.js, linked to the map).
+// Elevation profile (views/profile.js, linked to the map) first, then winner, jersey
+// holders and top 10 (collected from Wikipedia). On tablets and up the whole page fits
+// the window: the profile takes the height that is left.
 import { ctx, ensureYear, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
 import { hrefOverview, hrefStage } from '../router.js';
 import { drawProfile, profileStats } from './profile.js';
 import { credit } from '../riders.js';
+import { JERSEYS, jerseyIcon } from '../jersey.js';
 
 let profile = null;
 
@@ -18,8 +20,6 @@ export const crumbs = ({ year, code }) => [
   { label: `Stage ${code}` }
 ];
 
-const JERSEYS = [['yellow', 'Yellow'], ['green', 'Green'], ['polka', 'Polka-dot'], ['white', 'White']];
-
 function results(stage) {
   const r = stage.result;
   if (!r) return '';
@@ -29,7 +29,7 @@ function results(stage) {
   return `<section class="results" aria-label="Winner and jerseys">
     <div class="winner"><h2>Stage winner</h2>${winner}</div>
     <h2>Jerseys after the stage</h2>
-    <dl class="jerseys">${JERSEYS.map(([key, label]) => `<div><dt><i class="jersey ${key}"></i>${label}</dt><dd>${rider(r[key])}</dd></div>`).join('')}</dl>
+    <dl class="jerseys">${JERSEYS.map(([key, label]) => `<div><dt>${jerseyIcon(key)}${label}</dt><dd>${rider(r[key])}</dd></div>`).join('')}</dl>
   </section>`;
 }
 
@@ -68,30 +68,28 @@ export async function mount(pane, { year, code }, isCurrent) {
   const next = stages[index + 1];
   const stats = profileStats(stage);
   const fmt = d3.format(',.0f');
-  const link = (s, label) => s ? `<a href="${hrefStage(year, s.code)}">${label}</a>` : `<span class="disabled">${label}</span>`;
-  // The type is only worth a fact tile once stages are classified.
-  const type = stage.type !== 'Unknown' ? `<div><dt>Type</dt><dd>${esc(stage.type)}</dd></div>` : '';
+  const link = (s, label) => `<a href="${hrefStage(year, s.code)}">${label}</a>`;
+  const sameType = stages.some(s => s !== stage && s.type === stage.type);
+  const facts = [
+    stage.distance === null ? '' : `${stage.distance.toFixed(1)} km`,
+    stage.type === 'Unknown' ? '' : esc(stage.type),
+    stats ? `${fmt(stats.min)} to ${fmt(stats.max)} m` : ''
+  ].filter(Boolean);
   pane.innerHTML = `
-    <a class="back-link" href="${hrefOverview(year)}">← Back to overview</a>
-    <h1 tabindex="-1">${esc(stage.start)} → ${esc(stage.finish)}</h1>
-    <dl class="facts">
-      <div><dt>Route distance</dt><dd>${stage.distance === null ? 'n/a' : stage.distance.toFixed(1) + ' km'}</dd></div>
-      ${type}
-      <div><dt>Highest point</dt><dd>${stats ? fmt(stats.max) + ' m' : 'n/a'}</dd></div>
-      <div><dt>Lowest point</dt><dd>${stats ? fmt(stats.min) + ' m' : 'n/a'}</dd></div>
-    </dl>
-    <nav class="stage-nav" aria-label="Neighbouring stages">${link(prev, `← Stage ${prev?.code ?? ''}`)}${link(next, `Stage ${next?.code ?? ''} →`)}</nav>
-
-    ${results(stage)}
-    ${topTen(stage)}
+    <div class="stage-head">
+      <h1 tabindex="-1">${esc(stage.start)} → ${esc(stage.finish)}</h1>
+      <nav class="stage-nav" aria-label="Neighbouring stages">${prev ? link(prev, `← Stage ${prev.code}`) : ''}${next ? link(next, `Stage ${next.code} →`) : ''}</nav>
+      <p class="stage-facts">${facts.map(f => `<span>${f}</span>`).join('')}</p>
+    </div>
 
     <section class="profile-card" aria-labelledby="profile-title">
-      <div class="panel-heading"><h2 id="profile-title">Elevation profile</h2><button id="profile-compare" class="filter" type="button">Compare stages</button></div>
-      <p id="profile-readout" class="profile-readout" role="status"></p>
+      <div class="panel-heading"><h2 id="profile-title">Elevation profile</h2><p id="profile-readout" class="profile-readout" role="status"></p><button id="profile-compare" class="filter" type="button">Compare stages</button></div>
       <div id="stage-profile"></div>
-      <div class="profile-key" style="--type: ${ctx.color(stage.type)}"><span><i class="this"></i>Stage ${esc(stage.code)}</span>${stages.some(s => s !== stage && s.type === stage.type) ? `<span><i class="same"></i>Other ${esc(stage.type)} stages</span>` : ''}<span><i></i>${stages.some(s => s !== stage && s.type === stage.type) ? 'Other types' : 'Other stages'}</span></div>
+      <div class="profile-key" style="--type: ${ctx.color(stage.type)}"><span><i class="this"></i>Stage ${esc(stage.code)}</span>${sameType ? `<span><i class="same"></i>Other ${esc(stage.type)} stages</span>` : ''}<span><i></i>${sameType ? 'Other types' : 'Other stages'}</span></div>
       ${stage.missingElevation ? `<p class="note">${stage.missingElevation} elevation samples are missing and shown as gaps.</p>` : ''}
-    </section>`;
+    </section>
+
+    <div class="stage-results">${results(stage)}${topTen(stage)}</div>`;
   profile = drawProfile(pane.querySelector('#stage-profile'), stage, pane.querySelector('#profile-readout'), ctx.color(stage.type),
     stages, pane.querySelector('#profile-compare'));
   ctx.refresh();
