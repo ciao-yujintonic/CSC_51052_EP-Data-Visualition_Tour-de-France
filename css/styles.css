@@ -21,11 +21,15 @@ header { position: sticky; top: 0; z-index: 40; background: #fff; height: 74px; 
 #shell[data-mode=page] { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; grid-template-rows: auto; max-width: 1100px; }
 #shell[data-mode=page] #map-stage { display: none; }
 #map-stage { grid-area: map; height: min(68vh, 680px); min-height: 420px; display: flex; flex-direction: column; }
-#shell[data-mode=map] #pane { display: contents; }
-#shell[data-mode=map] .overview-top { grid-area: overview; min-width: 0; }
-#shell[data-mode=map] .team-success-panel { grid-area: team-success; min-width: 0; }
-#shell[data-mode=map] .team-success-content { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr); gap: 18px; align-items: start; }
-#shell[data-mode=map] .team-success-graph, #shell[data-mode=map] .team-summary { min-width: 0; }
+/* Stage page: the map stays in view beside the pane, so the profile cursor and its marker are seen together. */
+#shell[data-view=stage] { grid-template-areas: 'map pane'; grid-template-rows: auto; }
+#shell[data-view=stage] #pane { grid-area: pane; }
+#shell[data-view=stage] #map-stage { position: sticky; top: 98px; }
+#shell[data-view=overview] #pane { display: contents; }
+#shell[data-view=overview] .overview-top { grid-area: overview; min-width: 0; }
+#shell[data-view=overview] .team-success-panel { grid-area: team-success; min-width: 0; }
+#shell[data-view=overview] .team-success-content { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr); gap: 18px; align-items: start; }
+#shell[data-view=overview] .team-success-graph, #shell[data-view=overview] .team-summary { min-width: 0; }
 #pane { min-width: 0; }
 #pane h1:focus { outline: none; }
 .heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
@@ -209,6 +213,14 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 .pf-axis { font-size: 11px; color: #46525a; }
 .pf-axis line { stroke: #b4bbc0; }
 .pf-axis path { stroke: #b4bbc0; }
+.pf-other { fill: none; stroke: #aab3b9; stroke-width: 1; opacity: .4; }
+.pf-other.is-same { opacity: .6; stroke-width: 1.3; }
+.profile-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 10px; font-size: 12px; color: var(--muted); }
+.profile-key span { display: flex; align-items: center; gap: 6px; }
+.profile-key i { width: 18px; height: 1px; background: #aab3b9; }
+.profile-key i.same { height: 2px; background: var(--type); opacity: .6; }
+.profile-key i.this { height: 3px; background: var(--type); }
+.profile-card:has(#profile-compare[aria-pressed=false]) .profile-key { display: none; }
 .pf-area { opacity: .28; }
 .pf-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .pf-cursor line { stroke: #233039; stroke-width: 1; stroke-dasharray: 3 3; }
@@ -226,9 +238,11 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 @media (max-width: 1000px) {
   /* Collapse the 2×2 overview into one readable column. */
   #shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'map' 'overview' 'team-success'; grid-template-rows: auto; gap: 16px; padding-top: 0; }
+  #shell[data-view=stage] { grid-template-areas: 'map' 'pane'; }
+  #shell[data-view=stage] #map-stage { top: 74px; }
   #map-stage { z-index: 5; height: 38vh; min-height: 240px; background: #fff; padding: 10px 0 6px; }
   #map-stage .map-legend { display: none; }
   #fingerprints { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (max-width: 760px) { #shell[data-mode=map] .team-success-content, .team-success-content { grid-template-columns: 1fr; } .team-ranking-scroll { max-height: 220px; } }
+@media (max-width: 760px) { #shell[data-view=overview] .team-success-content, .team-success-content { grid-template-columns: 1fr; } .team-ranking-scroll { max-height: 220px; } }
 @media (max-width: 600px) { #shell { padding-left: 16px; padding-right: 16px; } header { padding: 0 16px; } .brand { font-size: 15px; gap: 5px; } .brand b { display: none; } #crumbs ol { font-size: 12px; } .heading { align-items: flex-start; } h1 { font-size: 26px; } #fingerprints { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fingerprint { padding: 6px 4px 2px; } .facts { grid-template-columns: 1fr; } .jersey-panel, .team-success-panel { overflow-x: auto; margin-left: -1px; margin-right: -1px; } .jersey-chart, .team-success-chart { min-width: 540px; } }

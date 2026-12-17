@@ -87,12 +87,14 @@ export async function mount(pane, { year, code }, isCurrent) {
     ${topTen(stage)}
 
     <section class="profile-card" aria-labelledby="profile-title">
-      <h2 id="profile-title">Elevation profile</h2>
+      <div class="panel-heading"><h2 id="profile-title">Elevation profile</h2><button id="profile-compare" class="filter" type="button">Compare stages</button></div>
       <p id="profile-readout" class="profile-readout" role="status"></p>
       <div id="stage-profile"></div>
+      <div class="profile-key" style="--type: ${ctx.color(stage.type)}"><span><i class="this"></i>Stage ${esc(stage.code)}</span>${stages.some(s => s !== stage && s.type === stage.type) ? `<span><i class="same"></i>Other ${esc(stage.type)} stages</span>` : ''}<span><i></i>${stages.some(s => s !== stage && s.type === stage.type) ? 'Other types' : 'Other stages'}</span></div>
       ${stage.missingElevation ? `<p class="note">${stage.missingElevation} elevation samples are missing and shown as gaps.</p>` : ''}
     </section>`;
-  profile = drawProfile(pane.querySelector('#stage-profile'), stage, pane.querySelector('#profile-readout'), ctx.color(stage.type));
+  profile = drawProfile(pane.querySelector('#stage-profile'), stage, pane.querySelector('#profile-readout'), ctx.color(stage.type),
+    stages, pane.querySelector('#profile-compare'));
   ctx.refresh();
   focusStage(stage);
 }

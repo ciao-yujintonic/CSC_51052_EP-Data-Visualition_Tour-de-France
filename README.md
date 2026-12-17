@@ -104,7 +104,9 @@ and a link builder in `js/router.js`.
 - Distance is the sum of spherical distances between successive coordinates within
   each segment, using a mean Earth radius of 6371.0088 km. It is not official race
   distance. The profile uses actual recorded elevation in meters without smoothing.
-- All profiles share distance and elevation domains within the selected edition.
+- The stage page draws the edition's other stages behind the profile on one shared scale;
+  **Compare stages** turns that off and fits the scale to the stage.
+- All fingerprints share distance and elevation domains within the selected edition.
   Domains are calculated before filtering, so filters cannot distort comparison.
   Changing editions recalculates both domains; the scale note displays their ranges.
 - Stage types are loaded from `data/processed/stage_types.csv`, keyed by edition and

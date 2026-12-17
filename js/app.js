@@ -45,6 +45,7 @@ async function dispatch(route) {
     currentKey = key;
     hideTooltip();
     document.getElementById('shell').dataset.mode = view.mode;
+    document.getElementById('shell').dataset.view = view.id;
     renderCrumbs(view.crumbs(params));
     const pane = document.getElementById('pane');
     try {
