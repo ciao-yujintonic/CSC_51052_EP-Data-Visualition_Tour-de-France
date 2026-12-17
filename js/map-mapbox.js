@@ -207,11 +207,14 @@ export function updateMap(state, color, stages) {
   const typeFilter = type === 'All' ? null : ['==', ['get', 'type'], type];
   ['routes-casing', 'routes-line', 'routes-hit', 'endpoints'].forEach(layer => set(`filter-${layer}`, typeFilter, f => map.setFilter(layer, f)));
   set('filter-transfers', type, () => map.setFilter('transfers', type === 'All' ? null : ['all', ['==', ['get', 'from'], type], ['==', ['get', 'to'], type]]));
-  set('dim', !!active, dim => {
-    map.setPaintProperty('routes-line', 'line-opacity', dim ? 0.16 : 1);
-    map.setPaintProperty('routes-casing', 'line-opacity', dim ? 0.1 : 0.85);
-    map.setPaintProperty('endpoints', 'circle-opacity', dim ? 0.25 : 1);
-    map.setPaintProperty('endpoints', 'circle-stroke-opacity', dim ? 0.25 : 1);
+  // Everything fades behind one active stage; with a panel open, only the stages
+  // outside its top 10s do.
+  set('dim', active ? [] : state.topTens ? [...state.topTens.keys()] : null, lit => {
+    const fade = (full, dim) => !lit ? full : !lit.length ? dim : ['case', ['in', ['get', 'id'], ['literal', lit]], full, dim];
+    map.setPaintProperty('routes-line', 'line-opacity', fade(1, 0.16));
+    map.setPaintProperty('routes-casing', 'line-opacity', fade(0.85, 0.1));
+    map.setPaintProperty('endpoints', 'circle-opacity', fade(1, 0.25));
+    map.setPaintProperty('endpoints', 'circle-stroke-opacity', fade(1, 0.25));
   });
   set('hover', state.hoveredStageId || '', id => {
     const filter = ['==', ['get', 'id'], id];

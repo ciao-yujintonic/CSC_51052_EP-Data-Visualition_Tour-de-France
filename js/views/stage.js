@@ -5,7 +5,7 @@
 import { ctx, ensureYear, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
-import { hrefOverview, hrefStage } from '../router.js';
+import { hrefOverview, hrefStage, parseHash } from '../router.js';
 import { drawProfile, profileStats } from './profile.js';
 import { credit } from '../riders.js';
 import { JERSEYS, jerseyIcon } from '../jersey.js';
@@ -68,7 +68,7 @@ export async function mount(pane, { year, code }, isCurrent) {
   const next = stages[index + 1];
   const stats = profileStats(stage);
   const fmt = d3.format(',.0f');
-  const link = (s, label) => `<a href="${hrefStage(year, s.code)}">${label}</a>`;
+  const link = (s, label, rel) => `<a href="${hrefStage(year, s.code)}" rel="${rel}" data-code="${esc(s.code)}">${label}</a>`;
   const sameType = stages.some(s => s !== stage && s.type === stage.type);
   const facts = [
     stage.distance === null ? '' : `${stage.distance.toFixed(1)} km`,
@@ -78,7 +78,7 @@ export async function mount(pane, { year, code }, isCurrent) {
   pane.innerHTML = `
     <div class="stage-head">
       <h1 tabindex="-1">${esc(stage.start)} → ${esc(stage.finish)}</h1>
-      <nav class="stage-nav" aria-label="Neighbouring stages">${prev ? link(prev, `← Stage ${prev.code}`) : ''}${next ? link(next, `Stage ${next.code} →`) : ''}</nav>
+      <nav class="stage-nav" aria-label="Neighbouring stages">${prev ? link(prev, `← Stage ${prev.code}`, 'prev') : ''}${next ? link(next, `Stage ${next.code} →`, 'next') : ''}</nav>
       <p class="stage-facts">${facts.map(f => `<span>${f}</span>`).join('')}</p>
     </div>
 
@@ -92,11 +92,27 @@ export async function mount(pane, { year, code }, isCurrent) {
     <div class="stage-results">${results(stage)}${topTen(stage)}</div>`;
   profile = drawProfile(pane.querySelector('#stage-profile'), stage, pane.querySelector('#profile-readout'), ctx.color(stage.type),
     stages, pane.querySelector('#profile-compare'));
+  // Moving to another stage keeps the side panel open.
+  pane.querySelector('.stage-nav').addEventListener('click', event => {
+    const a = event.target.closest('a');
+    if (a) a.href = hrefStage(year, a.dataset.code, parseHash().query);
+  });
+  document.addEventListener('keydown', onKey);
   ctx.refresh();
   focusStage(stage);
 }
 
+// Left and right arrows move between stages, except where they already do something:
+// form fields, the profile's cursor and the map.
+function onKey(event) {
+  const rel = { ArrowLeft: 'prev', ArrowRight: 'next' }[event.key];
+  if (!rel || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (event.target.closest?.('input, select, textarea, .pf, #route-map')) return;
+  document.querySelector(`.stage-nav a[rel=${rel}]`)?.click();
+}
+
 export function unmount() {
+  document.removeEventListener('keydown', onKey);
   ctx.refresh = () => {};
   profile?.destroy();
   profile = null;

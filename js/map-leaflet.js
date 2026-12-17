@@ -114,7 +114,7 @@ export function updateMap(state, color, stages) {
   const matches = d => state.stageType === 'All' || d.type === state.stageType;
   const active = state.hoveredStageId || state.selectedStageId;
   routeGroups.style('display', d => matches(d) ? null : 'none')
-    .style('opacity', d => active && d.id !== active && d.id !== state.selectedStageId ? .14 : 1);
+    .style('opacity', d => (active ? d.id !== active && d.id !== state.selectedStageId : state.topTens && !state.topTens.has(d.id)) ? .14 : 1);
   routeGroups.select('.route-casing').style('opacity', d => d.id === active || d.id === state.selectedStageId ? 1 : .72);
   routeGroups.select('.route').attr('stroke', d => d.id === state.selectedStageId || d.id === state.hoveredStageId ? '#ffd43b' : color(d.type))
     .style('stroke-width', d => d.id === active || d.id === state.selectedStageId ? 5 : 2.5);

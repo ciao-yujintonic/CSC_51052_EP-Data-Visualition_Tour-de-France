@@ -4,11 +4,13 @@
 // is the rider's own average, written in `caption`. Higher is better.
 import { ctx } from './shell.js';
 import { gapText, share } from './compare.js';
+import { toHash } from './router.js';
 
 const d3 = window.d3;
 const HEIGHT = 210, M = { top: 22, right: 4, bottom: 34, left: 44 };
 const BAND = 900;   // smoothing, in seconds
 
+// Editions we have pages for open on click, with this rider still in the panel.
 export function drawHistory(node, caption, rows) {
   const ranked = rows.filter(d => d.rank !== null && d.gap !== null);
   if (!ranked.length) { node.textContent = 'No final ranking on record.'; return; }
@@ -38,7 +40,9 @@ export function drawHistory(node, caption, rows) {
   axis.selectAll('text.gap').data(hours).join('text').attr('class', 'gap').attr('x', M.left - 6).attr('y', h => y(h * 3600) + 4)
     .attr('text-anchor', 'end').text(h => h ? `+${h}h` : 'winner');
   const step = Math.ceil(years.length / 14);
-  axis.selectAll('text.year').data(years.filter(t => (years.at(-1) - t) % step === 0)).join('text').attr('class', 'year')
+  const open = year => ctx.data.years.includes(year) ? toHash(['overview', year], { rider: rows[0].id }) : null;
+  axis.selectAll('a').data(years.filter(t => (years.at(-1) - t) % step === 0)).join('a').attr('href', open)
+    .append('text').attr('class', t => `year${t === ctx.year ? ' is-current' : ''}`)
     .attr('x', middle).attr('y', HEIGHT - 4).attr('text-anchor', 'middle').text(t => years.length > 8 ? `’${String(t).slice(2)}` : t);
 
   const shapes = years.map(year => {
@@ -70,10 +74,20 @@ export function drawHistory(node, caption, rows) {
     const year = d3.least(years, t => Math.abs(middle(t) - at));
     const d = byYear.get(year);
     fields.classed('is-hovered', s => s.year === year);
+    svg.style('cursor', open(year) ? 'pointer' : null);
     tooltip.text(finished(year) ? `${year}: ranked ${d.rank}\n${d.gap ? `${gapText(d.gap)} behind the winner` : 'Winner'}\n${standing(d)}`
       : d ? `${year}: on the startlist, no final ranking` : `${year}: no ranking on record`).property('hidden', false);
     const box = tooltip.node().getBoundingClientRect();
     tooltip.style('left', `${Math.max(8, Math.min(event.clientX + 15, innerWidth - box.width - 8))}px`)
       .style('top', `${Math.max(8, Math.min(event.clientY + 15, innerHeight - box.height - 8))}px`);
-  }).on('pointerleave', () => { fields.classed('is-hovered', false); tooltip.property('hidden', true); });
+  }).on('pointerleave', () => { fields.classed('is-hovered', false); tooltip.property('hidden', true); })
+    .on('click', event => {
+      if (event.target.closest('a[href]')) { tooltip.property('hidden', true); return; }   // the link does it
+      const at = d3.pointer(event, svg.node())[0];
+      const href = open(d3.least(years, t => Math.abs(middle(t) - at)));
+      if (!href) return;
+      event.preventDefault();
+      tooltip.property('hidden', true);
+      location.hash = href;
+    });
 }

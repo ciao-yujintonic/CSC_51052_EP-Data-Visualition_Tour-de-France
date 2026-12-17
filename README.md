@@ -56,7 +56,9 @@ Every screen has a URL (hash router), so the back button and shared links work.
 | any URL + `?rider=<rider-id>` | Rider over the current page | side panel |
 | any URL + `?team=<team-id>` | Team over the current page | side panel |
 
-Clicking a fingerprint card or a route on the map opens its stage page.
+Clicking a fingerprint card or a route on the map opens its stage page. On a stage page the
+left and right arrow keys move to the neighbouring stages. With a rider or team panel open, the
+overview highlights the stages where they finished in the top 10.
 
 ## Files
 

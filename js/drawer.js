@@ -114,10 +114,25 @@ function riderBody(riderId, rider) {
     ${finishes(riderId)}`;
 }
 
+// The overview (map and fingerprints) highlights the stages where the open rider, or
+// anyone in the open team, finished in the top 10.
+function highlight(isOne) {
+  const found = new Map();
+  if (isOne) {
+    for (const stage of ctx.stages) {
+      const ranks = (ctx.data.top10.get(`${stage.year}-${stage.code}`)?.rows ?? []).filter(isOne).map(r => r.rank);
+      if (ranks.length) found.set(stage.id, Math.min(...ranks));
+    }
+  }
+  state.topTens = found.size ? found : null;
+  ctx.refresh();
+}
+
 // Called on every route change with the URL's query.
 export function syncDrawer({ rider: riderId, team: teamId }) {
   const el = drawer();
   if (!riderId && !teamId) {
+    highlight(null);
     if (!el.hidden) {
       el.hidden = true;
       shown = null;
@@ -131,6 +146,8 @@ export function syncDrawer({ rider: riderId, team: teamId }) {
   state.selectedRiderId = riderId ?? null;
   const rider = riderId ? ctx.data.index.rider(riderId, ctx.year) : null;
   const team = teamId ? ctx.data.index.team(teamId) : null;
+  const ids = new Set(riderId ? [riderId] : team?.riders.map(r => r.id));
+  highlight(r => ids.has(r.id));
   const title = riderId ? rider?.name ?? 'Unknown rider' : team ? `${team.name} · ${team.year}` : 'Unknown team';
   const body = riderId ? rider && riderBody(riderId, rider) : team && teamPanel(team);
 

@@ -289,13 +289,15 @@ function drawFingerprints() {
 
 function updateSelection() {
   const visible = stage => state.stageType === 'All' || stage.type === state.stageType;
-  d3.selectAll('.filter').attr('aria-pressed', type => type === state.stageType);
+  d3.selectAll('#type-filters .filter').attr('aria-pressed', type => type === state.stageType);
   d3.selectAll('.fingerprint').property('hidden', d => !visible(d))
     .classed('is-hovered', d => d.id === state.hoveredStageId)
-    .classed('is-dimmed', d => state.hoveredStageId && d.id !== state.hoveredStageId)
+    .classed('is-dimmed', d => state.hoveredStageId ? d.id !== state.hoveredStageId : state.topTens && !state.topTens.has(d.id))
     .classed('is-selected', d => d.id === state.selectedStageId);
   updateMap(state, ctx.color, ctx.stages);
   const count = ctx.stages.filter(visible).length;
+  d3.selectAll('.fingerprint-heading').selectAll('.fingerprint-rank').data(d => state.topTens?.has(d.id) ? [state.topTens.get(d.id)] : [])
+    .join('i').attr('class', d => `fingerprint-rank${d <= 3 ? ' is-podium' : ''}`).text(d => `#${d}`);
   d3.select('#fingerprint-count').text(count < ctx.stages.length ? `${count} / ${ctx.stages.length} stages` : '');
   d3.select('#empty-filter').property('hidden', count > 0);
 }
