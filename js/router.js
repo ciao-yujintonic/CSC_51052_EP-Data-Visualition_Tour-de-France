@@ -1,12 +1,13 @@
 // Hash router. Every screen has a URL so the back button and shared links work.
 //
-//   #/overview/2025                 Overview (map + fingerprints)
+//   #/overview/2025                 Stages of an edition (map + fingerprints)
+//   #/teams/2025                    Teams of an edition (map + ranking)
 //   #/stage/2025/14                 Stage page (map stays, pane changes)
 //   any of the above + ?rider=tadej-pogacar              opens the rider panel
 //   any of the above + ?team=uae-team-emirates-xrg-2025  opens the team panel
 //   with both, the rider is shown with a link back to the team
 //
-// Pages (overview, stage) are path segments. The side panel is a query parameter,
+// Pages (overview, teams, stage) are path segments. The side panel is a query parameter,
 // so opening or closing it never remounts the page underneath.
 
 export function parseHash(hash = location.hash) {
@@ -24,7 +25,8 @@ export function toHash(segments, query = {}) {
 }
 
 // Link builders: use these instead of writing hashes by hand.
-export const hrefOverview = year => toHash(['overview', year]);
+export const hrefOverview = (year, query) => toHash(['overview', year], query);
+export const hrefTeams = (year, query) => toHash(['teams', year], query);
 export const hrefStage = (year, code, query) => toHash(['stage', year, code], query);
 // Opens a side panel on the page that is showing now: { rider }, { team } or both.
 export const hrefPanel = query => toHash(parseHash().segments, query);

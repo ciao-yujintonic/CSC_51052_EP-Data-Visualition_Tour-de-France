@@ -92,7 +92,17 @@ async function showPhoto(figure, name) {
   img.src = photo.src;
 }
 
+// A rider's name stands beside the photo; the bar at the top only takes it over once
+// that has scrolled away.
+function nameInBar() {
+  const el = drawer();
+  const name = el.querySelector('.rider-name h2');
+  const bar = el.querySelector('.drawer-head');
+  bar.classList.toggle('is-bare', !!name && name.getBoundingClientRect().bottom > el.getBoundingClientRect().top + 20);
+}
+
 export function initDrawer() {
+  drawer().addEventListener('scroll', nameInBar, { passive: true });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !drawer().hidden) setQuery({ rider: null, team: null });
   });
@@ -102,11 +112,11 @@ export function initDrawer() {
 }
 
 function riderBody(riderId, rider) {
-  return `<figure class="rider-photo"><div class="photo"><span>${esc(initials(rider.name))}</span></div><figcaption></figcaption></figure>
-    <dl class="details">
-      <div><dt>Nationality</dt><dd>${esc(country(rider.nationality))}</dd></div>
-      <div><dt>Team in ${rider.year}</dt><dd><a href="${hrefPanel({ team: rider.teamId })}">${esc(rider.teamName)}</a></dd></div>
-    </dl>
+  return `<div class="rider-intro">
+      <figure class="rider-photo"><div class="photo"><span>${esc(initials(rider.name))}</span></div><figcaption></figcaption></figure>
+      <div class="rider-name"><h2>${esc(rider.name)}</h2><p>${esc(country(rider.nationality))}</p>
+        <p><a href="${hrefPanel({ team: rider.teamId })}">${esc(rider.teamName)}</a> <span>· ${rider.year}</span></p></div>
+    </div>
     ${compareSection(rider.year, editionStats(rider.year).riders.length, 'riders')}
     <h3 class="history-title">Overall ranking by year <span></span></h3>
     <div class="history"></div>
@@ -156,6 +166,7 @@ export function syncDrawer({ rider: riderId, team: teamId }) {
   const key = `${riderId ?? ''}/${teamId ?? ''}`;
   const scroll = key === shown ? el.scrollTop : 0;
   el.classList.toggle('is-team', !riderId);
+  el.classList.toggle('is-rider', !!rider && !team);
   el.innerHTML = `
     <div class="drawer-head"><div>${riderId && team ? `<a class="drawer-back" href="${hrefPanel({ team: teamId })}">← ${esc(team.name)}</a>` : ''}<h2>${esc(title)}</h2></div><button class="drawer-close" type="button" aria-label="Close panel">✕</button></div>
     <div class="drawer-body">${body || ''}</div>`;
@@ -170,6 +181,7 @@ export function syncDrawer({ rider: riderId, team: teamId }) {
     drawCompare(el, editionStats(team.year).teams, team.id, 'teams', id => setQuery({ team: id }));
   }
   el.scrollTop = scroll;
+  nameInBar();
   if (key !== shown) el.querySelector('.drawer-close').focus({ preventScroll: true });
   shown = key;
 }

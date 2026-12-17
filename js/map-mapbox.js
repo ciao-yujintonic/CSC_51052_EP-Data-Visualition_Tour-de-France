@@ -34,7 +34,8 @@ export async function init(token) {
   mapboxgl.accessToken = token;
   map = new mapboxgl.Map({
     container: 'route-map', style: STYLE, center: [2.5, 46.5], zoom: 4.6,
-    maxPitch: 75, antialias: true, cooperativeGestures: false
+    maxPitch: 75, antialias: true, cooperativeGestures: false,
+    trackResize: false   // the observer below does it; Mapbox's own would look like the user moving the map
   });
   map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), 'top-left');
   await new Promise((resolve, reject) => {
@@ -258,7 +259,7 @@ export function resetMap(duration = 1200) {
   if (!ready) return;
   map.resize();
   reframe = () => resetMap(0);
-  const options = { padding: 35, maxZoom: 9, pitch: OVERVIEW_PITCH, bearing: 0, essential: true, duration: reduceMotion() ? 0 : duration };
+  const options = { padding: Math.min(35, map.getContainer().clientHeight * .08), maxZoom: 9, pitch: OVERVIEW_PITCH, bearing: 0, essential: true, duration: reduceMotion() ? 0 : duration };
   if (raceBounds) map.fitBounds(raceBounds, options);
   else map.jumpTo({ center: [2.5, 46.5], zoom: 4.6, pitch: OVERVIEW_PITCH, bearing: 0 });
 }

@@ -15,10 +15,6 @@ let profile = null;
 const d3 = window.d3;
 
 export const id = 'stage';
-export const crumbs = ({ year, code }) => [
-  { label: `Overview ${year}`, href: hrefOverview(year) },
-  { label: `Stage ${code}` }
-];
 
 function results(stage) {
   const r = stage.result;

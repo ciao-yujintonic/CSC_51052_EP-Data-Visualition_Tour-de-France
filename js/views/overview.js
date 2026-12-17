@@ -1,57 +1,46 @@
-// Overview page: year selector, stage-type filters and the fingerprint grid.
-// Pane view contract: { id, crumbs(params), mount(pane, params, isCurrent), unmount() }.
+// Overview of one edition: its stages (#/overview/<year>) or its teams (#/teams/<year>).
+// Pane view contract: { id, mount(pane, params, isCurrent), unmount() }.
 import { ctx, ensureYear, interact, stageDescription, esc } from '../shell.js';
 import { updateMap, focusStage } from '../map.js';
 import { state } from '../state.js';
 import { editionStats } from '../stats.js';
-import { hrefOverview, hrefPanel, setQuery } from '../router.js';
+import { jerseyIcon } from '../jersey.js';
+import { hrefPanel, setQuery } from '../router.js';
 
 const d3 = window.d3;
 
 export const id = 'overview';
-export const crumbs = ({ year }) => [{ label: `Overview ${year}` }];
 
+// The page fits the window. The map stays; the tab (from the URL) decides what is
+// beside and under it:
+//   stages  stage cards, with the jersey timeline under the map
+//   teams   team ranking, with the team success chart under the map
 const template = year => `
-  <div class="overview-top">
-    <div class="heading"><h1 tabindex="-1">The shape of the Tour <span>${year}</span></h1>
-      <label class="year-label">Edition<select id="year-select" aria-label="Edition"></select></label></div>
-    <section class="stage-overview-panel" aria-label="Stage overview and filters">
-      <div id="filter-bar" class="filter-bar" hidden><span class="filter-label">Stage type</span><div id="type-filters" role="group" aria-label="Filter by stage type"></div></div>
-      <p id="status" class="error" role="status" aria-live="polite" hidden></p>
-      <section class="fingerprint-panel" aria-labelledby="fingerprint-title">
-        <div class="panel-heading"><h2 id="fingerprint-title">Stage fingerprints</h2><span id="fingerprint-count"></span></div>
-        <p id="scale-note" class="scale-note"></p>
-        <div id="fingerprints" aria-label="Stage elevation profiles"></div>
-        <p id="empty-filter" hidden>No stages match this filter.</p>
-      </section>
-    </section>
-    <section class="jersey-panel" aria-labelledby="jersey-title">
-      <div class="panel-heading"><h2 id="jersey-title">Jersey timeline</h2><span id="jersey-summary"></span></div>
-      <p class="scale-note">Leaders by stage · markers show a change of owner</p>
-      <div id="jersey-timeline" aria-label="Jersey leaders by stage"></div>
-    </section>
+  <div class="overview-head">
+    <h1 tabindex="-1">The shape of the Tour ${year}</h1>
+    <div id="type-filters" role="group" aria-label="Filter by stage type" hidden></div>
+    <p id="status" class="error" role="status" aria-live="polite" hidden></p>
   </div>
-  <section class="team-success-panel" aria-labelledby="team-success-title">
-    <div class="panel-heading"><h2 id="team-success-title">Team success</h2></div>
-    <div class="team-success-content">
-      <div class="team-success-graph">
-        <p class="scale-note">Stage wins and the best final GC rank of each team · bubble size shows jersey leads</p>
-        <div id="team-success-chart" aria-label="Relationship between team stage wins and best final general classification rank"></div>
-        <p id="team-success-note" class="scale-note"></p>
-      </div>
-      <div id="team-summary" class="team-summary"></div>
-    </div>
+  <section class="overview-main fingerprint-panel" data-tab="stages" aria-label="Stages">
+    <div id="fingerprints" aria-label="Stage elevation profiles"></div>
+    <p id="scale-note" class="scale-note"></p>
+  </section>
+  <section class="overview-under" data-tab="stages" aria-labelledby="jersey-title">
+    <div class="panel-heading"><h2 id="jersey-title">Jersey timeline</h2><p id="jersey-summary"></p></div>
+    <div id="jersey-timeline" aria-label="Jersey leaders by stage"></div>
+  </section>
+  <section class="overview-main" data-tab="teams" aria-label="Team ranking"><div id="team-summary" class="team-summary"></div></section>
+  <section class="overview-under" data-tab="teams" aria-labelledby="team-success-title">
+    <div class="panel-heading"><h2 id="team-success-title">Team success</h2><p id="team-success-note">Bubble size: days in a jersey</p></div>
+    <div id="team-success-chart" aria-label="Relationship between team stage wins and best final general classification rank"></div>
   </section>`;
 
-export async function mount(pane, { year }, isCurrent) {
+export async function mount(pane, { year, tab }, isCurrent) {
   state.selectedStageId = null;
   state.hoveredStageId = null;
   state.stageType = 'All';
   pane.innerHTML = template(year);
-  d3.select('#year-select').selectAll('option').data(ctx.data.years).join('option')
-    .attr('value', d => d).text(d => d);
-  d3.select('#year-select').property('value', year)
-    .on('change', event => { location.hash = hrefOverview(+event.target.value); });
+  d3.selectAll('#pane > section').property('hidden', function() { return this.dataset.tab !== tab; });
   const content = d3.select('.fingerprint-panel').style('opacity', .35).attr('inert', '');
 
   const stages = await ensureYear(year);
@@ -65,8 +54,7 @@ export async function mount(pane, { year }, isCurrent) {
   updateSelection();
   focusStage(null);
   content.style('opacity', 1).attr('inert', null);
-  // Type filters only appear once stages are classified; until then they would all be dead buttons.
-  d3.select('#filter-bar').property('hidden', !stages.some(d => d.type !== 'Unknown'));
+  d3.select('#type-filters').property('hidden', tab !== 'stages' || !stages.some(d => d.type !== 'Unknown'));
   // The status line is for problems only.
   const routes = stages.filter(d => d.route).length;
   const problems = [...ctx.data.errors, ...(routes < stages.length ? ['Some routes are unavailable.'] : [])];
@@ -89,10 +77,10 @@ function drawTeamSuccess(year) {
     .attr('role', 'img')
     .attr('aria-label', `Team stage wins compared with best final GC rank in ${year}`);
   const x = d3.scaleLinear().domain([0, Math.max(2, d3.max(teams, d => d.stageWins) || 1)]).nice().range([margin.left, width - margin.right]);
-  const y = d3.scaleLinear().domain([Math.max(1, d3.max(teams, d => d.bestGcRank) || 1), 1]).nice().range([height - margin.bottom, margin.top]);
+  const y = d3.scaleLinear().domain([Math.max(1, d3.max(teams, d => d.bestGcRank) || 1), 1]).range([height - margin.bottom, margin.top]);
   const r = d3.scaleSqrt().domain([0, Math.max(1, d3.max(teams, d => d.jerseyLeads) || 1)]).range([5, 15]);
   const xAxis = d3.axisBottom(x).ticks(Math.min(6, x.domain()[1])).tickFormat(d3.format('d'));
-  const yAxis = d3.axisLeft(y).ticks(5).tickFormat(d => `#${d}`);
+  const yAxis = d3.axisLeft(y).tickValues([1, ...y.ticks(5).filter(t => t > 1)]).tickFormat(d => `#${d}`);
   svg.append('g').attr('class', 'team-axis').attr('transform', `translate(0,${height - margin.bottom})`).call(xAxis);
   svg.append('g').attr('class', 'team-axis').attr('transform', `translate(${margin.left},0)`).call(yAxis);
   svg.append('text').attr('class', 'team-axis-label').attr('x', (margin.left + width - margin.right) / 2).attr('y', height - 5).attr('text-anchor', 'middle').text('Stage wins');
@@ -120,10 +108,9 @@ function drawTeamSuccess(year) {
     .on('pointerenter focus', (event, d) => { d3.select(event.currentTarget.parentNode).classed('is-hovered', true); teamHover(event, d); })
     .on('pointermove', (event, d) => teamHover(event, d))
     .on('pointerleave blur', event => { d3.select(event.currentTarget.parentNode).classed('is-hovered', false); d3.select('#tooltip').property('hidden', true); });
-  if (!plotted.length) d3.select('#team-success-note').text('No teams have both a recorded stage win and a final GC rank for this edition.');
-  else d3.select('#team-success-note').text(`${plotted.length} teams plotted · a higher point means a better GC result; bubble size is the number of stage-level jersey leads.`);
+  if (!plotted.length) d3.select('#team-success-note').text('No team has both a stage win and a final ranking.');
   const teamRows = (rows, offset = 0) => rows.map((team, i) => `<tr><td>${offset + i + 1}</td><th scope="row"><a href="${hrefPanel({ team: team.id })}">${esc(team.name)}</a></th><td>${team.stageWins}</td><td>${team.jerseyLeads}</td><td>${team.bestGcRank === null ? '—' : `#${team.bestGcRank}`}</td></tr>`).join('');
-  d3.select('#team-summary').html(`<div class="team-summary-heading"><h3>Team ranking</h3><span id="team-success-count">${teams.length} teams</span></div><p class="team-summary-note">Sorted by stage wins</p><div class="team-ranking-scroll"><table><caption class="sr-only">Team summary for ${year}</caption><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Wins</th><th scope="col">Jerseys</th><th scope="col">Best GC</th></tr></thead><tbody>${teamRows(teams)}</tbody></table></div>`);
+  d3.select('#team-summary').html(`<div class="team-ranking-scroll"><table><caption class="sr-only">Team summary for ${year}</caption><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Wins</th><th scope="col">Jerseys</th><th scope="col">Best GC</th></tr></thead><tbody>${teamRows(teams)}</tbody></table></div>`);
 }
 
 function teamHover(event, team) {
@@ -151,28 +138,28 @@ function jerseyHolder(stage, jersey) {
 function drawJerseyTimeline() {
   const stages = ctx.stages;
   const width = 620;
-  const left = 112;
+  const left = 84;
   const right = 12;
-  const top = 36;
-  const rowHeight = 32;
+  const top = 20;
+  const rowHeight = 25;
   const bandHeight = 20;
   const plotWidth = width - left - right;
   const x = d3.scaleBand().domain(stages.map(d => d.id)).range([left, width - right]).paddingInner(.035);
   const svg = d3.select('#jersey-timeline').append('svg')
     .attr('class', 'jersey-chart')
-    .attr('viewBox', `0 0 ${width} ${top + JERSEYS.length * rowHeight + 10}`)
+    .attr('viewBox', `0 0 ${width} ${top + JERSEYS.length * rowHeight - 2}`)
     .attr('role', 'img')
     .attr('aria-labelledby', 'jersey-title');
 
   const tickStages = stages.filter((d, i) => i === 0 || i === stages.length - 1 || d.code === '5' || d.code === '10' || d.code === '15');
   svg.append('g').attr('class', 'jersey-axis').selectAll('text').data(tickStages).join('text')
-    .attr('x', d => x(d.id) + x.bandwidth() / 2).attr('y', 16).attr('text-anchor', 'middle').text(d => d.code);
-  svg.append('text').attr('class', 'jersey-axis-label').attr('x', left).attr('y', 29).text('Stage');
+    .attr('x', d => x(d.id) + x.bandwidth() / 2).attr('y', 11).attr('text-anchor', 'middle').text(d => d.code);
+  svg.append('text').attr('class', 'jersey-axis-label').attr('x', 0).attr('y', 11).text('Stage');
 
   const rows = svg.selectAll('.jersey-row').data(JERSEYS).join('g')
     .attr('class', 'jersey-row').attr('transform', (d, i) => `translate(0, ${top + i * rowHeight})`);
-  rows.append('text').attr('class', 'jersey-label').attr('x', 0).attr('y', 8).text(d => d.label);
-  rows.append('text').attr('class', 'jersey-detail').attr('x', 0).attr('y', 21).text(d => `(${d.detail})`);
+  rows.append('g').html(d => jerseyIcon(d.key)).select('svg').attr('width', 20).attr('height', 20);
+  rows.append('text').attr('class', 'jersey-label').attr('x', 27).attr('y', 14.5).text(d => d.label);
   rows.append('rect').attr('class', 'jersey-track').attr('x', left).attr('y', 0).attr('width', plotWidth).attr('height', bandHeight);
 
   rows.each(function(jersey) {
@@ -253,11 +240,11 @@ function drawFingerprints() {
       maxElevation = Math.max(maxElevation, point.elevation);
     }
   }));
-  const x = d3.scaleLinear().domain([0, maxDistance]).nice().range([6, 148]);
-  const y = d3.scaleLinear().domain([minElevation, maxElevation]).nice().range([64, 7]);
+  const x = d3.scaleLinear().domain([0, maxDistance]).nice().range([0, 156]);
+  const y = d3.scaleLinear().domain([minElevation, maxElevation]).nice().range([64, 4]);
   const area = d3.area().defined(d => d.elevation !== null)
     .x(d => x(d.distance)).y0(y(y.domain()[0])).y1(d => y(d.elevation));
-  d3.select('#scale-note').text(`Same scale on every card: 0–${x.domain()[1]} km · ${d3.format(',')(y.domain()[0])} to ${d3.format(',')(y.domain()[1])} m`);
+  d3.select('#scale-note').text(`Every card: 0–${x.domain()[1]} km · ${d3.format(',')(y.domain()[0])} to ${d3.format(',')(y.domain()[1])} m`);
   const cards = d3.select('#fingerprints').selectAll('button').data(ctx.stages, d => d.id).join('button')
     .attr('class', 'fingerprint').attr('type', 'button').attr('aria-label', stageDescription)
     .on('pointerenter', (event, d) => interact('hover', d, event))
@@ -270,21 +257,17 @@ function drawFingerprints() {
   const headings = cards.append('span').attr('class', 'fingerprint-heading');
   headings.append('b').text(d => `S${String(d.code).padStart(2, '0')}`);
   headings.append('span').text(d => d.distance === null ? 'No route' : `${d.distance.toFixed(1)} km`);
-  const charts = cards.append('svg').attr('viewBox', '0 0 156 80').attr('aria-hidden', true);
+  // Stretched to the card: every card has the same size, so the scale stays shared.
+  const charts = cards.append('svg').attr('viewBox', '0 0 156 65').attr('preserveAspectRatio', 'none').attr('aria-hidden', true);
   charts.each(function(stage) {
     const chart = d3.select(this);
     chart.selectAll('line').data([y.domain()[0], y.domain()[1] / 2, y.domain()[1]]).enter().append('line')
-      .attr('class', 'profile-grid').attr('x1', 6).attr('x2', 148).attr('y1', d => y(d)).attr('y2', d => y(d));
-    const hasElevation = stage.profile.some(d => d.elevation !== null);
-    if (hasElevation) chart.append('path').datum(stage.profile).attr('class', 'profile-area').attr('d', area).attr('fill', ctx.color(stage.type));
-    else if (stage.distance !== null) {
-      chart.append('rect').attr('class', 'distance-bar').attr('x', 6).attr('y', 54).attr('width', x(stage.distance) - 6).attr('height', 10).attr('fill', ctx.color(stage.type));
-      chart.append('text').attr('class', 'profile-empty').attr('x', 7).attr('y', 36).text('No elevation data');
-    } else chart.append('text').attr('class', 'profile-empty').attr('x', 7).attr('y', 36).text('Route unavailable');
-    chart.append('text').attr('class', 'profile-axis').attr('x', 6).attr('y', 77).text('0');
-    chart.append('text').attr('class', 'profile-axis').attr('x', 148).attr('y', 77).attr('text-anchor', 'end').text(`${x.domain()[1]} km`);
-    if (stage.missingElevation) chart.append('text').attr('class', 'profile-axis').attr('x', 148).attr('y', 14).attr('text-anchor', 'end').text('gaps');
+      .attr('class', 'profile-grid').attr('x1', 0).attr('x2', 156).attr('y1', d => y(d)).attr('y2', d => y(d));
+    if (stage.profile.some(d => d.elevation !== null)) chart.append('path').datum(stage.profile).attr('class', 'profile-area').attr('d', area).attr('fill', ctx.color(stage.type));
+    else if (stage.distance !== null) chart.append('rect').attr('class', 'distance-bar').attr('y', 54).attr('width', x(stage.distance)).attr('height', 10).attr('fill', ctx.color(stage.type));
   });
+  cards.filter(d => !d.profile.some(p => p.elevation !== null)).append('span').attr('class', 'fingerprint-empty')
+    .text(d => d.distance === null ? 'Route unavailable' : 'No elevation data');
 }
 
 function updateSelection() {
@@ -295,9 +278,6 @@ function updateSelection() {
     .classed('is-dimmed', d => state.hoveredStageId ? d.id !== state.hoveredStageId : state.topTens && !state.topTens.has(d.id))
     .classed('is-selected', d => d.id === state.selectedStageId);
   updateMap(state, ctx.color, ctx.stages);
-  const count = ctx.stages.filter(visible).length;
   d3.selectAll('.fingerprint-heading').selectAll('.fingerprint-rank').data(d => state.topTens?.has(d.id) ? [state.topTens.get(d.id)] : [])
     .join('i').attr('class', d => `fingerprint-rank${d <= 3 ? ' is-podium' : ''}`).text(d => `#${d}`);
-  d3.select('#fingerprint-count').text(count < ctx.stages.length ? `${count} / ${ctx.stages.length} stages` : '');
-  d3.select('#empty-filter').property('hidden', count > 0);
 }

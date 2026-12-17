@@ -51,11 +51,13 @@ Every screen has a URL (hash router), so the back button and shared links work.
 
 | URL | Page | Layout |
 |---|---|---|
-| `#/overview/2025` | Overview: year, type filters, fingerprint grid | map + pane |
+| `#/overview/2025` | Stages of an edition: type filters, fingerprint grid, jersey timeline | map + pane |
+| `#/teams/2025` | Teams of an edition: ranking and team success chart | map + pane |
 | `#/stage/2025/14` | Stage page: map flies to the stage | map + pane |
 | any URL + `?rider=<rider-id>` | Rider over the current page | side panel |
 | any URL + `?team=<team-id>` | Team over the current page | side panel |
 
+The nav bar switches between Stages and Teams and picks the edition and the stage.
 Clicking a fingerprint card or a route on the map opens its stage page. On a stage page the
 left and right arrow keys move to the neighbouring stages. With a rider or team panel open, the
 overview highlights the stages where they finished in the top 10.
@@ -69,7 +71,7 @@ overview highlights the stages where they finished in the top 10.
 - `js/shell.js`: shared context (`ctx`), `ensureYear`, `interact` (hover and click), colours.
 - `js/state.js`: year, selected and hovered stage, type filter, selected rider.
 - `js/views/overview.js`, `stage.js`: one file per page. A view exports
-  `{ id, crumbs(params), mount(pane, params, isCurrent), unmount() }`.
+  `{ id, mount(pane, params, isCurrent), unmount() }`.
 - `js/views/profile.js`: stage elevation profile (axes, hover and keyboard cursor, readout
   with approximate grade). The cursor also drops a marker on the map via `setProfileMarker`.
 - `js/drawer.js`: the side panel, opened by `?rider=` or `?team=`, closed by Esc or the
@@ -134,7 +136,7 @@ and a link builder in `js/router.js`.
 Hover or keyboard-focus a fingerprint or map route to highlight both linked views.
 Click either to open the stage page, which shows the elevation profile; hover it (or focus it
 and use the arrow keys, Home and End) to move a marker along the route on the map. The map zooms to that stage and dims the
-others. Use the breadcrumb or "Back to overview" to return. Filters hide nonmatching
+others. Use the nav bar ("All stages") to return. Filters hide nonmatching
 stages in both views. Drag/scroll the map to pan/zoom; Reset view re-fits it. The map
 camera flies between pages with Mapbox (stage pages tilt the terrain and face the finish;
 set `FACE_DIRECTION = false` in `js/map-mapbox.js` to keep north up). The Leaflet fallback
