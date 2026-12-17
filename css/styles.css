@@ -152,8 +152,8 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 .stage-results { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
 .results { border: 1px solid var(--border); border-radius: 5px; padding: 12px 14px; min-width: 0; font-size: 13px; }
 .results h2 { margin: 0 0 6px; font-size: 16px; }
-.results a, .details a, .roster a { color: #1f6b8a; text-decoration: none; }
-.results a:hover, .details a:hover, .roster a:hover { text-decoration: underline; }
+.results a, .details a { color: #1f6b8a; text-decoration: none; }
+.results a:hover, .details a:hover { text-decoration: underline; }
 .winner { display: flex; flex-direction: column; gap: 3px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
 .winner strong { font-size: 17px; }
 .jerseys, .details { margin: 0; display: grid; gap: 8px; }
@@ -221,16 +221,25 @@ code { background: #f0f3f5; padding: 1px 4px; border-radius: 3px; font-size: .92
 .compare-self { fill: #f5cc12; stroke: #233039; stroke-width: 2; }
 .matrix table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 1px; font-size: 10px; }
 .matrix th { padding: 0; font-weight: 400; color: var(--muted); }
-.matrix th:first-child { width: 118px; padding-right: 8px; text-align: left; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.matrix th:first-child { width: 134px; padding-right: 8px; text-align: left; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .matrix th a { color: #1f6b8a; text-decoration: none; font-weight: 600; }
 .matrix td { height: 24px; padding: 0; text-align: center; background: #f2f4f5; border-radius: 2px; }
 .matrix td.ten { background: #cfdbe2; }
 .matrix td.podium { background: #f5cc12; font-weight: 700; }
 .matrix td a { display: block; line-height: 24px; color: #233039; text-decoration: none; }
 .matrix td a:hover { outline: 2px solid #233039; border-radius: 2px; }
-.roster { list-style: none; padding: 0; margin: 0; }
-.roster li { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--border); }
-.roster span { width: 32px; color: var(--muted); }
+.matrix thead i { display: block; width: 6px; height: 6px; margin: 2px auto 3px; border-radius: 50%; }
+.matrix .final { width: 38px; background: none; font-size: 11px; font-weight: 700; color: #233039; text-align: right; }
+.matrix thead .final { font-size: 10px; font-weight: 400; }
+.matrix .team-win a { height: 100%; margin: auto; writing-mode: vertical-rl; line-height: 1; display: inline-block; letter-spacing: .5px; }
+.type-bars { display: grid; gap: 7px; font-size: 12px; }
+.type-bars > div { display: grid; grid-template-columns: 134px minmax(0, 1fr) 24px; gap: 8px; align-items: center; }
+.type-bars small { color: var(--muted); font-size: 11px; }
+.type-bars > div > div { position: relative; height: 14px; background: #f2f4f5; border-radius: 0 3px 3px 0; }
+.type-bars i { display: block; height: 100%; border-radius: 0 3px 3px 0; }
+.type-bars em { position: absolute; top: -3px; bottom: -3px; border-left: 1.5px dashed #233039; }
+.type-bars b { text-align: right; }
+.team-jerseys { font-size: 13px; }
 .profile-readout { flex: 1; min-width: 0; min-height: 17px; margin: 0; text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #stage-profile { position: relative; flex: 1; min-height: 90px; margin-top: 6px; }
 .pf { position: absolute; inset: 0; overflow: visible; }
