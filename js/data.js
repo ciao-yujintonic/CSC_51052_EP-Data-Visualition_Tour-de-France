@@ -14,14 +14,15 @@ export function normalizeType(value) {
 
 export async function loadData() {
   const errors = [];
-  const [metadata, files, countries, startlists, history, collected, typeRows] = await Promise.all([
+  const [metadata, files, countries, startlists, history, collected, typeRows, gcGaps] = await Promise.all([
     d3.csv('data/raw/TDF_Stages_History.csv').catch(() => { errors.push('Stage metadata could not be loaded.'); return []; }),
     d3.json('js/route-files.json'),
     d3.json('data/geography/countries.geojson').catch(() => { errors.push('Country map could not be loaded.'); return { features: [] }; }),
     d3.csv('data/riders/pcs_startlists.csv').catch(() => { errors.push('Rider list could not be loaded.'); return []; }),
     d3.csv('data/riders/rider_tdf_history.csv').catch(() => { errors.push('Rider history could not be loaded.'); return []; }),
     d3.json('data/processed/stage_results.json').catch(() => { errors.push('Stage results could not be loaded.'); return { stages: [] }; }),
-    d3.csv('data/processed/stage_types.csv').catch(() => [])
+    d3.csv('data/processed/stage_types.csv').catch(() => []),
+    d3.json('data/processed/gc_gaps.json').catch(() => { errors.push('Final time gaps could not be loaded.'); return {}; })
   ]);
   const stageTypes = new Map(typeRows.map(d => [`${d.Year}-${d.Stage}`, normalizeType(d.StageType)]));
   for (const stage of collected.stages || []) {
@@ -37,7 +38,7 @@ export async function loadData() {
     year: s.year, code: String(s.stage), url: s.url,
     rows: s.results.filter(r => r.name).map(r => ({ ...r, id: index.riderId(r.name, s.year) }))
   }]));
-  return { metadata, files, countries, index, gc, top10, stageTypes, results: allResults(metadata, index, stageTypes), errors, years: Object.keys(files).map(Number).sort(d3.ascending) };
+  return { metadata, files, countries, index, gc, gcGaps, top10, stageTypes, results: allResults(metadata, index, stageTypes), errors, years: Object.keys(files).map(Number).sort(d3.ascending) };
 }
 
 export async function loadStages(data, year) {

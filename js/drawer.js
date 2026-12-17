@@ -12,6 +12,7 @@ import { hrefPanel, hrefStage } from './router.js';
 import { teamPanel } from './team-panel.js';
 import { editionStats } from './stats.js';
 import { compareSection, drawCompare } from './compare.js';
+import { drawHistory } from './history.js';
 
 const drawer = () => document.getElementById('drawer');
 let returnFocus = null;
@@ -21,31 +22,6 @@ const countries = new Intl.DisplayNames(['en'], { type: 'region' });
 const country = code => /^[A-Z]{2}$/.test(code) ? countries.of(code) : code;
 
 const JERSEYS = [['yellow', 'Yellow'], ['green', 'Green'], ['polka', 'Polka-dot'], ['white', 'White']];
-
-// Final GC rank by year: higher on the chart is better. Years without a rank are gaps.
-function drawHistory(node, rows) {
-  const d3 = window.d3;
-  const ranked = rows.filter(d => d.rank !== null);
-  if (!ranked.length) { node.textContent = 'No final classification on record.'; return; }
-  const width = 360, height = 170, m = { top: 18, right: 12, bottom: 22, left: 34 };
-  const [first, last] = d3.extent(ranked, d => d.year);
-  const x = d3.scalePoint(d3.range(first, last + 1), [m.left, width - m.right]).padding(.4);
-  const y = d3.scaleLinear([1, Math.max(10, d3.max(ranked, d => d.rank))], [m.top, height - m.bottom]);
-  const svg = d3.select(node).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('role', 'img')
-    .attr('aria-label', 'Final overall rank by year: ' + ranked.map(d => `${d.year}, ${d.rank}`).join('; '));
-  const ticks = [1, ...y.ticks(4).filter(t => t > y.domain()[1] * .15)];
-  const axis = svg.append('g').attr('class', 'history-axis');
-  axis.selectAll('line').data(ticks).join('line').attr('x1', m.left).attr('x2', width - m.right).attr('y1', y).attr('y2', y);
-  axis.selectAll('text.rank').data(ticks).join('text').attr('class', 'rank').attr('x', m.left - 6).attr('y', t => y(t) + 4).attr('text-anchor', 'end').text(t => t);
-  axis.selectAll('text.year').data(x.domain()).join('text').attr('class', 'year').attr('x', x).attr('y', height - 5).attr('text-anchor', 'middle')
-    .text(t => x.domain().length > 8 ? `’${String(t).slice(2)}` : t);
-  const byYear = new Map(ranked.map(d => [d.year, d.rank]));
-  svg.append('path').attr('class', 'history-line')
-    .attr('d', d3.line().defined(t => byYear.has(t)).x(x).y(t => y(byYear.get(t)))(x.domain()));
-  const point = svg.selectAll('g.point').data(ranked).join('g').attr('class', 'point').attr('transform', d => `translate(${x(d.year)},${y(d.rank)})`);
-  point.append('circle').attr('r', 4);
-  point.append('text').attr('y', -8).attr('text-anchor', 'middle').text(d => d.rank);
-}
 
 function winsByType(riderId) {
   return [...window.d3.rollup(
@@ -133,7 +109,7 @@ function riderBody(riderId, rider) {
       <div><dt>Team in ${rider.year}</dt><dd><a href="${hrefPanel({ team: rider.teamId })}">${esc(rider.teamName)}</a></dd></div>
     </dl>
     ${compareSection(rider.year, editionStats(rider.year).riders.length, 'riders')}
-    <h3>Overall rank by year</h3>
+    <h3 class="history-title">Overall ranking by year <span></span></h3>
     <div class="history"></div>
     ${achievements(riderId)}
     ${finishes(riderId)}`;
@@ -171,7 +147,7 @@ export function syncDrawer({ rider: riderId, team: teamId }) {
   if (riderId && rider) {
     drawCompare(el, editionStats(rider.year).riders, riderId, 'riders', id => setQuery({ rider: id, team: null }));
     showPhoto(el.querySelector('.rider-photo'), rider.name);
-    drawHistory(el.querySelector('.history'), ctx.data.gc.get(riderId) ?? []);
+    drawHistory(el.querySelector('.history'), el.querySelector('.history-title span'), ctx.data.gc.get(riderId) ?? []);
     const winsChart = el.querySelector('.wins-by-type-chart');
     if (winsChart) drawWinsByType(winsChart, winsByType(riderId));
   } else if (team && !riderId) {

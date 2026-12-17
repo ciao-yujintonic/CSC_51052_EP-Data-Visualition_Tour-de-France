@@ -7,7 +7,7 @@ import { esc } from './shell.js';
 const d3 = window.d3;
 const HEIGHT = 112, TOP = 34, BASE = 84, SIDE = 10;
 
-function gapText(seconds) {
+export function gapText(seconds) {
   if (!seconds) return 'winner';
   const h = Math.floor(seconds / 3600), m = Math.floor(seconds % 3600 / 60), s = Math.round(seconds % 60);
   return h ? `+${h}h ${String(m).padStart(2, '0')}m` : `+${m}m ${String(s).padStart(2, '0')}s`;
@@ -25,6 +25,9 @@ const MEASURES = {
 const SHOWN = { riders: ['topTens', 'stageWins', 'jerseyLeads', 'gcGap'], teams: ['topTens', 'stageWins', 'jerseyLeads', 'bestGcRank'] };
 const chosen = { riders: 'topTens', teams: 'topTens' };   // kept from one panel to the next
 
+// "74% of", or "1 of 140" when the share would round down to 0%.
+export const share = (part, total) => part / total < .01 ? `${part} of ${total}` : `${Math.floor(part / total * 100)}% of`;
+
 // Where `value` stands, in words. `noun` is "riders" or "teams".
 function standing(value, values, low, noun) {
   const worse = values.filter(v => low ? v > value : v < value).length;
@@ -33,7 +36,7 @@ function standing(value, values, low, noun) {
   const who = low && noun === 'riders' ? 'riders who finished' : noun;
   if (!better) return same === 1 ? `Best of ${values.length} ${who}` : `Best, shared by ${same} ${noun}`;
   if (!worse) return same === 1 ? `Lowest of ${values.length} ${who}` : `Same as ${same - 1} other ${noun}`;
-  return `Better than ${Math.floor(worse / values.length * 100)}% of ${who}`;
+  return `Better than ${share(worse, values.length)} ${who}`;
 }
 
 export const compareSection = (year, total, noun) => `<h3>${year} Tour against all ${total} ${esc(noun)}</h3>
